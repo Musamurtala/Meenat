@@ -4,37 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MEENAT</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #142b4b; }
-header { background: #142b4b; color: white; padding: 20px; font-size: 25px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
-.hero { background: #142b4b; color: white; text-align: center; padding: 65px 20px; }
-.hero h1 { font-size: 38px; margin-top: 0; }
+header { background: #142b4b; color: white; padding: 16px 20px; font-size: 22px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nav-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.hero { background: #142b4b; color: white; text-align: center; padding: 55px 20px; }
+.hero h1 { font-size: 36px; margin-top: 0; }
 .hero span { color: #8fc6ff; }
-button { background: #ffffff; color: #142b4b; padding: 13px 22px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+button { background: #ffffff; color: #142b4b; padding: 11px 18px; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; }
 .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
 .btn-outline { background: transparent; color: #ffffff; border: 2px solid #8fc6ff; }
-.features { text-align: center; padding: 30px 15px; }
-.card { background: white; margin: 15px auto; padding: 20px; max-width: 420px; border-radius: 12px; box-shadow: 0 2px 10px #00000010; text-align: left; }
-.features .card { text-align: center; }
+.features { text-align: center; padding: 24px 15px; }
+.card { background: white; margin: 14px auto; padding: 18px; max-width: 460px; border-radius: 12px; box-shadow: 0 2px 10px #00000010; text-align: left; }
+.features .card { text-align: center; max-width: 420px; }
 .auth-box { display: none; background: white; max-width: 420px; margin: 25px auto; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px #00000010; }
-.auth-box input, textarea { width: 100%; padding: 13px; margin: 9px 0 15px; border: 1px solid #ccc; border-radius: 7px; font-family: inherit; }
-.auth-box .primary-btn, #feed .primary-btn { background: #142b4b; color: white; width: 100%; }
-.secondary-btn { background: #e9eef6; color: #142b4b; margin-top: 10px; width: 100%; }
-.status-msg { margin-top: 12px; font-size: 14px; text-align: center; font-weight: bold; }
-#feed { display: none; max-width: 460px; margin: 25px auto; padding: 0 15px; }
-.logout-btn { background: #8fc6ff; color: #142b4b; padding: 8px 14px; font-size: 13px; display: none; }
+.auth-box input, textarea, input[type="file"], select { width: 100%; padding: 11px; margin: 7px 0 13px; border: 1px solid #ccc; border-radius: 7px; font-family: inherit; background: #fff; }
+.auth-box .primary-btn, #appShell .primary-btn { background: #142b4b; color: white; width: 100%; }
+.secondary-btn { background: #e9eef6; color: #142b4b; margin-top: 8px; width: 100%; }
+.status-msg { margin-top: 10px; font-size: 14px; text-align: center; font-weight: bold; }
+#appShell { display: none; max-width: 490px; margin: 20px auto; padding: 0 14px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.tabs button { flex: 1; background: #e9eef6; color: #142b4b; padding: 10px; }
+.tabs button.active { background: #142b4b; color: #fff; }
+.logout-btn { background: #8fc6ff; color: #142b4b; padding: 8px 13px; font-size: 13px; }
+.post-media { width: 100%; max-height: 380px; border-radius: 10px; margin-top: 10px; background: #000; }
+.post-img { object-fit: cover; }
+.meta-time { color: #6b7f96; font-size: 12px; margin-top: 2px; }
+.shared-tag { background: #eef2ff; color: #1e3a8a; font-size: 12px; padding: 5px 8px; border-radius: 6px; margin-bottom: 8px; }
+.comments-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e9eef6; }
+.comment-item { background: #f5f7fb; padding: 8px 10px; border-radius: 8px; margin-bottom: 7px; font-size: 13px; }
+.comment-row { display: flex; gap: 6px; margin-top: 8px; }
+.comment-row input { flex: 1; padding: 8px 10px; margin: 0; border: 1px solid #ccc; border-radius: 7px; font-size: 13px; }
+.comment-row button { padding: 8px 12px; font-size: 13px; background: #142b4b; color: #fff; }
+.chat-box { max-height: 300px; overflow-y: auto; background: #f5f7fb; padding: 12px; border-radius: 10px; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.msg-bubble { max-width: 82%; padding: 9px 12px; border-radius: 10px; font-size: 13px; }
+.msg-me { align-self: flex-end; background: #142b4b; color: #fff; }
+.msg-them { align-self: flex-start; background: #e9eef6; color: #142b4b; }
 footer { background: #142b4b; color: white; text-align: center; padding: 25px; margin-top: 40px; }
 </style>
 </head>
-
 <body>
 <header>
   <span>MEENAT</span>
-  <button id="logoutBtn" class="logout-btn" onclick="signOutUser()">Sign Out</button>
+  <div class="nav-actions">
+    <button id="headerAuthBtn" class="logout-btn" onclick="showSection('login')">Sign In</button>
+    <button id="logoutBtn" class="logout-btn" style="display:none;" onclick="signOutUser()">Sign Out</button>
+  </div>
 </header>
 
 <section class="hero" id="home">
@@ -43,14 +60,15 @@ footer { background: #142b4b; color: white; text-align: center; padding: 25px; m
   <div class="hero-actions">
     <button onclick="showSection('register')">Join MEENAT</button>
     <button class="btn-outline" onclick="showSection('login')">Sign In</button>
+    <button class="btn-outline" onclick="openPublicFeed()">Browse Feed</button>
   </div>
 </section>
 
 <section class="features" id="features">
   <h2>Discover MEENAT</h2>
-  <div class="card"><h3>📸 Share Moments</h3><p>Share photos and memories.</p></div>
-  <div class="card"><h3>🎬 Watch Videos</h3><p>Discover exciting videos.</p></div>
-  <div class="card"><h3>💬 Connect</h3><p>Connect with people worldwide.</p></div>
+  <div class="card"><h3>📸 Photos & Videos</h3><p>Share moments and short clips.</p></div>
+  <div class="card"><h3>💬 Direct Chat</h3><p>Message people in real time.</p></div>
+  <div class="card"><h3>🌍 Public Feed</h3><p>Posts are visible to everyone.</p></div>
 </section>
 
 <section id="register" class="auth-box">
@@ -85,14 +103,56 @@ footer { background: #142b4b; color: white; text-align: center; padding: 25px; m
   <button type="button" class="secondary-btn" onclick="showSection('home')">Back to Home</button>
 </section>
 
-<section id="feed">
-  <div class="card">
-    <h2 id="welcomeUser">Welcome to MEENAT</h2>
-    <p id="userMeta" style="color: #52677d; font-size: 14px;"></p>
-    <textarea id="postInput" rows="3" placeholder="Share a moment or thought with your people..."></textarea>
-    <button type="button" class="primary-btn" onclick="addLocalPost()">Post Update</button>
+<section id="appShell">
+  <div class="tabs">
+    <button id="tabFeed" class="active" onclick="switchTab('feed')">Feed</button>
+    <button id="tabChat" onclick="switchTab('chat')">Chat</button>
+    <button id="tabProfile" onclick="switchTab('profile')">Profile</button>
   </div>
-  <div id="postsList"></div>
+
+  <div id="feedTab">
+    <div id="composerCard" class="card">
+      <h2 id="welcomeUser" style="margin-top:0;">Welcome to MEENAT</h2>
+      <p id="userMeta" style="color:#52677d;font-size:13px;"></p>
+      <textarea id="postInput" rows="3" placeholder="Share a moment, thought, photo, or short video..."></textarea>
+      <label style="font-size:12px;color:#52677d;">Photo (max 5MB):</label>
+      <input type="file" id="postImage" accept="image/*">
+      <label style="font-size:12px;color:#52677d;">Video (max 25MB, MP4/WEBM):</label>
+      <input type="file" id="postVideo" accept="video/*">
+      <button type="button" id="postBtn" class="primary-btn" onclick="addLocalPost()">Post Update</button>
+    </div>
+
+    <div class="card" style="padding:12px;">
+      <input type="text" id="searchInput" placeholder="Search posts or authors..." oninput="renderFilteredPosts()" style="margin:0;">
+    </div>
+
+    <div id="postsList"></div>
+  </div>
+
+  <div id="chatTab" style="display:none;">
+    <div class="card">
+      <h3 style="margin-top:0;">Direct Messages</h3>
+      <label for="chatPartnerSelect" style="font-size:12px;color:#52677d;">Choose user (from community):</label>
+      <select id="chatPartnerSelect" onchange="loadMessages()"></select>
+      <div id="chatMessages" class="chat-box"></div>
+      <div class="comment-row">
+        <input type="text" id="chatInput" placeholder="Type a message...">
+        <button type="button" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="profileTab" style="display:none;">
+    <div class="card">
+      <h3 style="margin-top:0;">Edit Profile</h3>
+      <label for="profileName">Full Name</label>
+      <input type="text" id="profileName" placeholder="Your full name">
+      <label for="profileUsername">Username</label>
+      <input type="text" id="profileUsername" placeholder="Your username">
+      <button type="button" class="primary-btn" onclick="saveProfile()">Save Profile</button>
+      <div id="profileMsg" class="status-msg"></div>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -107,6 +167,10 @@ const SUPABASE_ANON_KEY = "sb_publishable_Gl_7J8WBrTFXEQQZ83kvjg_wcwTKhNa";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let currentUser = null;
+let allPostsCache = [];
+let likesCache = [];
+let commentsCache = [];
+let chatChannel = null;
 
 function escapeHtml(text) {
   const div = document.createElement("div");
@@ -114,14 +178,42 @@ function escapeHtml(text) {
   return div.innerHTML;
 }
 
+function formatTime(iso) {
+  try { return new Date(iso).toLocaleString(); } catch { return ""; }
+}
+
 function showSection(sectionName) {
-  const isLoggedIn = Boolean(currentUser);
-  document.getElementById("home").style.display = (!isLoggedIn && sectionName === "home") ? "block" : "none";
-  document.getElementById("features").style.display = (!isLoggedIn && sectionName === "home") ? "block" : "none";
-  document.getElementById("register").style.display = (!isLoggedIn && sectionName === "register") ? "block" : "none";
-  document.getElementById("login").style.display = (!isLoggedIn && sectionName === "login") ? "block" : "none";
-  document.getElementById("feed").style.display = isLoggedIn ? "block" : "none";
-  document.getElementById("logoutBtn").style.display = isLoggedIn ? "inline-block" : "none";
+  const loggedIn = Boolean(currentUser);
+  const inApp = sectionName === "app";
+  document.getElementById("home").style.display = (!inApp && sectionName === "home") ? "block" : "none";
+  document.getElementById("features").style.display = (!inApp && sectionName === "home") ? "block" : "none";
+  document.getElementById("register").style.display = (!inApp && sectionName === "register") ? "block" : "none";
+  document.getElementById("login").style.display = (!inApp && sectionName === "login") ? "block" : "none";
+  document.getElementById("appShell").style.display = inApp ? "block" : "none";
+  document.getElementById("logoutBtn").style.display = loggedIn ? "inline-block" : "none";
+  document.getElementById("headerAuthBtn").style.display = loggedIn ? "none" : "inline-block";
+  document.getElementById("composerCard").style.display = loggedIn ? "block" : "none";
+  document.getElementById("tabChat").style.display = loggedIn ? "block" : "none";
+  document.getElementById("tabProfile").style.display = loggedIn ? "block" : "none";
+}
+
+function switchTab(tab) {
+  document.getElementById("feedTab").style.display = tab === "feed" ? "block" : "none";
+  document.getElementById("chatTab").style.display = tab === "chat" ? "block" : "none";
+  document.getElementById("profileTab").style.display = tab === "profile" ? "block" : "none";
+  document.getElementById("tabFeed").classList.toggle("active", tab === "feed");
+  document.getElementById("tabChat").classList.toggle("active", tab === "chat");
+  document.getElementById("tabProfile").classList.toggle("active", tab === "profile");
+  if (tab === "chat" && currentUser) {
+    populateChatUsers();
+    loadMessages();
+  }
+}
+
+function openPublicFeed() {
+  showSection("app");
+  switchTab("feed");
+  loadPosts();
 }
 
 function renderUserFeed(user) {
@@ -130,8 +222,25 @@ function renderUserFeed(user) {
   const displayName = meta.full_name || meta.username || user.email;
   document.getElementById("welcomeUser").textContent = "Welcome, " + displayName;
   document.getElementById("userMeta").textContent = meta.username ? "@" + meta.username + " • " + user.email : user.email;
-  showSection("feed");
+  document.getElementById("profileName").value = meta.full_name || "";
+  document.getElementById("profileUsername").value = meta.username || "";
+  showSection("app");
+  switchTab("feed");
+  subscribeRealtimeChat();
   loadPosts();
+}
+
+async function saveProfile() {
+  if (!currentUser) return;
+  const fullName = document.getElementById("profileName").value.trim();
+  const username = document.getElementById("profileUsername").value.trim();
+  const msg = document.getElementById("profileMsg");
+  const { data, error } = await supabaseClient.auth.updateUser({ data: { full_name: fullName, username } });
+  if (error) { msg.style.color = "crimson"; msg.textContent = "Error: " + error.message; return; }
+  currentUser = data.user;
+  msg.style.color = "green";
+  msg.textContent = "Profile updated!";
+  renderUserFeed(currentUser);
 }
 
 async function registerUser(event) {
@@ -142,30 +251,12 @@ async function registerUser(event) {
   const password = document.getElementById("password").value;
   const statusMsg = document.getElementById("regStatusMsg");
   const submitBtn = document.getElementById("submitBtn");
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Creating account...";
-  statusMsg.textContent = "";
-
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: { data: { full_name: fullName, username } }
-  });
-
-  submitBtn.disabled = false;
-  submitBtn.textContent = "Create Account";
-
-  if (error) {
-    statusMsg.style.color = "crimson";
-    statusMsg.textContent = "Error: " + error.message;
-  } else if (data.session) {
-    renderUserFeed(data.user);
-  } else {
-    statusMsg.style.color = "green";
-    statusMsg.textContent = "Welcome to MEENAT! Please check your email to confirm your account.";
-    event.target.reset();
-  }
+  submitBtn.disabled = true; submitBtn.textContent = "Creating account..."; statusMsg.textContent = "";
+  const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { full_name: fullName, username } } });
+  submitBtn.disabled = false; submitBtn.textContent = "Create Account";
+  if (error) { statusMsg.style.color = "crimson"; statusMsg.textContent = "Error: " + error.message; }
+  else if (data.session) { renderUserFeed(data.user); }
+  else { statusMsg.style.color = "green"; statusMsg.textContent = "Welcome to MEENAT! Check your email to confirm."; event.target.reset(); }
 }
 
 async function loginUser(event) {
@@ -174,28 +265,17 @@ async function loginUser(event) {
   const password = document.getElementById("loginPassword").value;
   const statusMsg = document.getElementById("loginStatusMsg");
   const loginBtn = document.getElementById("loginBtn");
-
-  loginBtn.disabled = true;
-  loginBtn.textContent = "Signing in...";
-  statusMsg.textContent = "";
-
+  loginBtn.disabled = true; loginBtn.textContent = "Signing in..."; statusMsg.textContent = "";
   const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-
-  loginBtn.disabled = false;
-  loginBtn.textContent = "Sign In";
-
-  if (error) {
-    statusMsg.style.color = "crimson";
-    statusMsg.textContent = "Error: " + error.message;
-  } else {
-    renderUserFeed(data.user);
-  }
+  loginBtn.disabled = false; loginBtn.textContent = "Sign In";
+  if (error) { statusMsg.style.color = "crimson"; statusMsg.textContent = "Error: " + error.message; }
+  else { renderUserFeed(data.user); }
 }
 
 async function signOutUser() {
+  if (chatChannel) { await supabaseClient.removeChannel(chatChannel); chatChannel = null; }
   await supabaseClient.auth.signOut();
   currentUser = null;
-  document.getElementById("postsList").innerHTML = "";
   showSection("home");
 }
 
@@ -203,7 +283,7 @@ async function loadPosts() {
   const postsList = document.getElementById("postsList");
   const { data: posts, error } = await supabaseClient
     .from("posts")
-    .select("id, user_id, author_name, username, content, created_at")
+    .select("id, user_id, author_name, username, content, image_url, video_url, shared_from, created_at")
     .order("created_at", { ascending: false });
 
   if (error) {
@@ -211,35 +291,78 @@ async function loadPosts() {
     return;
   }
 
-  const { data: likes } = await supabaseClient
-    .from("post_likes")
-    .select("post_id, user_id");
+  const [{ data: likes }, { data: comments }] = await Promise.all([
+    supabaseClient.from("post_likes").select("post_id, user_id"),
+    supabaseClient.from("post_comments").select("id, post_id, user_id, author_name, username, content, created_at").order("created_at", { ascending: true })
+  ]);
 
-  const likesList = likes || [];
+  allPostsCache = posts || [];
+  likesCache = likes || [];
+  commentsCache = comments || [];
+  renderFilteredPosts();
+}
+
+function renderFilteredPosts() {
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const postsList = document.getElementById("postsList");
+  const filtered = q
+    ? allPostsCache.filter((p) => (p.content || "").toLowerCase().includes(q) || (p.author_name || "").toLowerCase().includes(q) || (p.username || "").toLowerCase().includes(q))
+    : allPostsCache;
+
   postsList.innerHTML = "";
+  if (!filtered.length) { postsList.innerHTML = "<div class='card' style='text-align:center;color:#52677d;'>No posts found.</div>"; return; }
 
-  (posts || []).forEach((post) => {
-    const postLikes = likesList.filter((l) => l.post_id === post.id);
+  filtered.forEach((post) => {
+    const postLikes = likesCache.filter((l) => l.post_id === post.id);
+    const postComments = commentsCache.filter((c) => c.post_id === post.id);
     const likedByMe = Boolean(currentUser && postLikes.some((l) => l.user_id === currentUser.id));
     const isOwner = Boolean(currentUser && post.user_id === currentUser.id);
-
     const card = document.createElement("div");
     card.className = "card";
+    card.dataset.content = post.content || "";
 
     const handle = post.username ? " @" + escapeHtml(post.username) : "";
-    const deleteBtn = isOwner
-      ? `<button type="button" onclick="deletePost('${post.id}')" style="margin-left:auto;background:#fee2e2;color:#991b1b;padding:6px 12px;font-size:13px;">Delete</button>`
-      : "";
+    const sharedHtml = post.shared_from ? `<div class="shared-tag">Shared from ${escapeHtml(post.shared_from)}</div>` : "";
+    const imageHtml = post.image_url ? `<img src="${escapeHtml(post.image_url)}" alt="Post photo" class="post-media post-img">` : "";
+    const videoHtml = post.video_url ? `<video src="${escapeHtml(post.video_url)}" controls playsinline preload="metadata" class="post-media"></video>` : "";
+
+    const editBtn = isOwner ? `<button type="button" onclick="editPost('${post.id}')" style="background:#e9eef6;color:#142b4b;padding:6px 12px;font-size:13px;">Edit</button>` : "";
+    const deleteBtn = isOwner ? `<button type="button" onclick="deletePost('${post.id}')" style="margin-left:auto;background:#fee2e2;color:#991b1b;padding:6px 12px;font-size:13px;">Delete</button>` : "";
+    const dmBtn = (currentUser && !isOwner) ? `<button type="button" onclick="startChatWith('${post.user_id}')" style="background:#e0f2fe;color:#0369a1;padding:6px 12px;font-size:13px;">Message</button>` : "";
+    const repostBtn = currentUser ? `<button type="button" onclick="repostPost('${post.id}')" style="background:#eef2ff;color:#1e3a8a;padding:6px 12px;font-size:13px;">Repost</button>` : "";
+
+    const commentsHtml = postComments.map((c) => {
+      const cHandle = c.username ? " @" + escapeHtml(c.username) : "";
+      const delComment = (currentUser && c.user_id === currentUser.id) ? `<button type="button" onclick="deleteComment('${c.id}')" style="background:none;color:#991b1b;padding:0 4px;font-size:12px;margin-left:6px;">x</button>` : "";
+      return `<div class="comment-item"><strong>${escapeHtml(c.author_name)}</strong><span style="color:#52677d;">${cHandle}</span>${delComment}<div style="margin-top:4px;">${escapeHtml(c.content)}</div></div>`;
+    }).join("");
+
+    const commentForm = currentUser
+      ? `<div class="comment-row"><input type="text" id="commentInput-${post.id}" placeholder="Write a comment..."><button type="button" onclick="addComment('${post.id}')">Send</button></div>`
+      : `<div style="font-size:12px;color:#52677d;">Sign in to like or comment.</div>`;
 
     card.innerHTML = `
+      ${sharedHtml}
       <strong>${escapeHtml(post.author_name)}</strong>
       <span style="color:#52677d;font-size:13px;">${handle}</span>
+      <div class="meta-time">${escapeHtml(formatTime(post.created_at))}</div>
       <p style="margin-top:8px;white-space:pre-wrap;">${escapeHtml(post.content)}</p>
-      <div style="margin-top:12px;display:flex;align-items:center;gap:8px;">
+      ${imageHtml}
+      ${videoHtml}
+      <div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button type="button" onclick="toggleLike('${post.id}', ${likedByMe})" style="background:${likedByMe ? "#142b4b" : "#e9eef6"};color:${likedByMe ? "#fff" : "#142b4b"};padding:6px 14px;font-size:13px;">
           ${likedByMe ? "Liked" : "Like"} (${postLikes.length})
         </button>
+        <button type="button" onclick="sharePost('${post.id}')" style="background:#e9eef6;color:#142b4b;padding:6px 12px;font-size:13px;">Share</button>
+        ${repostBtn}
+        ${dmBtn}
+        ${editBtn}
         ${deleteBtn}
+      </div>
+      <div class="comments-box">
+        <div style="font-size:13px;font-weight:bold;margin-bottom:8px;">Comments (${postComments.length})</div>
+        ${commentsHtml}
+        ${commentForm}
       </div>
     `;
     postsList.appendChild(card);
@@ -247,82 +370,197 @@ async function loadPosts() {
 }
 
 async function addLocalPost() {
+  if (!currentUser) return alert("Please sign in first.");
   const input = document.getElementById("postInput");
+  const imgInput = document.getElementById("postImage");
+  const vidInput = document.getElementById("postVideo");
+  const postBtn = document.getElementById("postBtn");
   const text = input.value.trim();
-  if (!text || !currentUser) return;
+  const imgFile = imgInput.files && imgInput.files[0];
+  const vidFile = vidInput.files && vidInput.files[0];
+  if (!text && !imgFile && !vidFile) return;
+  if (imgFile && imgFile.size > 5 * 1024 * 1024) return alert("Photo must be 5MB or smaller.");
+  if (vidFile && vidFile.size > 25 * 1024 * 1024) return alert("Video must be 25MB or smaller.");
 
-  const meta = currentUser.user_metadata || {};
-  const authorName = meta.full_name || meta.username || currentUser.email;
-  const username = meta.username || null;
+  postBtn.disabled = true; postBtn.textContent = "Uploading...";
+  let imageUrl = null, videoUrl = null;
 
-  const { error } = await supabaseClient
-    .from("posts")
-    .insert({
-      user_id: currentUser.id,
-      author_name: authorName,
-      username,
-      content: text
-    });
-
-  if (error) {
-    alert("Error posting: " + error.message);
-    return;
+  if (imgFile) {
+    const ext = (imgFile.name.split(".").pop() || "jpg").toLowerCase();
+    const path = `${currentUser.id}/${Date.now()}.${ext}`;
+    const { error } = await supabaseClient.storage.from("post-images").upload(path, imgFile);
+    if (error) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Image error: " + error.message); }
+    imageUrl = supabaseClient.storage.from("post-images").getPublicUrl(path).data.publicUrl;
   }
 
+  if (vidFile) {
+    const ext = (vidFile.name.split(".").pop() || "mp4").toLowerCase();
+    const path = `${currentUser.id}/${Date.now()}.${ext}`;
+    const { error } = await supabaseClient.storage.from("post-videos").upload(path, vidFile);
+    if (error) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Video error: " + error.message); }
+    videoUrl = supabaseClient.storage.from("post-videos").getPublicUrl(path).data.publicUrl;
+  }
+
+  const meta = currentUser.user_metadata || {};
+  const { error } = await supabaseClient.from("posts").insert({
+    user_id: currentUser.id,
+    author_name: meta.full_name || meta.username || currentUser.email,
+    username: meta.username || null,
+    content: text || "",
+    image_url: imageUrl,
+    video_url: videoUrl
+  });
+
+  postBtn.disabled = false; postBtn.textContent = "Post Update";
+  if (error) return alert("Error posting: " + error.message);
+  input.value = ""; imgInput.value = ""; vidInput.value = "";
+  await loadPosts();
+}
+
+async function sharePost(postId) {
+  const post = allPostsCache.find((p) => p.id === postId);
+  if (!post) return;
+  const shareUrl = `https://musamurtala.github.io/Meenat/#post-${postId}`;
+  const text = `${post.author_name}: ${post.content || ""}`.trim();
+  if (navigator.share) {
+    try { await navigator.share({ title: "MEENAT", text, url: shareUrl }); return; } catch {}
+  }
+  if (navigator.clipboard) { await navigator.clipboard.writeText(shareUrl); alert("Link copied!"); }
+}
+
+async function repostPost(postId) {
+  if (!currentUser) return;
+  const post = allPostsCache.find((p) => p.id === postId);
+  if (!post) return;
+  const meta = currentUser.user_metadata || {};
+  const { error } = await supabaseClient.from("posts").insert({
+    user_id: currentUser.id,
+    author_name: meta.full_name || meta.username || currentUser.email,
+    username: meta.username || null,
+    content: post.content || "",
+    image_url: post.image_url || null,
+    video_url: post.video_url || null,
+    shared_from: post.author_name
+  });
+  if (error) return alert("Repost error: " + error.message);
+  await loadPosts();
+}
+
+function populateChatUsers() {
+  const select = document.getElementById("chatPartnerSelect");
+  const prev = select.value;
+  const usersMap = new Map();
+  allPostsCache.forEach((p) => {
+    if (currentUser && p.user_id !== currentUser.id && !usersMap.has(p.user_id)) {
+      usersMap.set(p.user_id, p.author_name + (p.username ? " (@" + p.username + ")" : ""));
+    }
+  });
+  select.innerHTML = "";
+  usersMap.forEach((label, uid) => {
+    const opt = document.createElement("option"); opt.value = uid; opt.textContent = label; select.appendChild(opt);
+  });
+  if (prev && usersMap.has(prev)) select.value = prev;
+}
+
+function startChatWith(userId) {
+  switchTab("chat"); populateChatUsers();
+  const select = document.getElementById("chatPartnerSelect");
+  if (select) { select.value = userId; loadMessages(); }
+}
+
+async function loadMessages() {
+  if (!currentUser) return;
+  const partnerId = document.getElementById("chatPartnerSelect").value;
+  const box = document.getElementById("chatMessages");
+  if (!partnerId) { box.innerHTML = "<div style='color:#52677d;font-size:13px;'>No other users yet.</div>"; return; }
+  const { data, error } = await supabaseClient.from("messages")
+    .select("id, sender_id, receiver_id, sender_name, content, created_at")
+    .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`)
+    .order("created_at", { ascending: true });
+  if (error) { box.innerHTML = "<div style='color:crimson;font-size:13px;'>" + escapeHtml(error.message) + "</div>"; return; }
+  box.innerHTML = (data || []).map((m) => {
+    const mine = m.sender_id === currentUser.id;
+    return `<div class="msg-bubble ${mine ? "msg-me" : "msg-them"}"><div>${escapeHtml(m.content)}</div><div style="font-size:10px;opacity:.75;margin-top:3px;">${escapeHtml(formatTime(m.created_at))}</div></div>`;
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendMessage() {
+  if (!currentUser) return;
+  const partnerId = document.getElementById("chatPartnerSelect").value;
+  const input = document.getElementById("chatInput");
+  const content = input.value.trim();
+  if (!partnerId || !content) return;
+  const meta = currentUser.user_metadata || {};
+  const { error } = await supabaseClient.from("messages").insert({
+    sender_id: currentUser.id, receiver_id: partnerId,
+    sender_name: meta.full_name || meta.username || currentUser.email, content
+  });
+  if (error) return alert("Chat error: " + error.message);
   input.value = "";
+  await loadMessages();
+}
+
+function subscribeRealtimeChat() {
+  if (chatChannel) return;
+  chatChannel = supabaseClient.channel("meenat-chat")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, () => {
+      if (document.getElementById("chatTab").style.display === "block") loadMessages();
+    }).subscribe();
+}
+
+async function editPost(postId) {
+  if (!currentUser) return;
+  const btn = document.querySelector(`button[onclick="editPost('${postId}')"]`);
+  const card = btn ? btn.closest(".card") : null;
+  const updated = prompt("Edit your post:", card ? card.dataset.content : "");
+  if (updated === null || !updated.trim()) return;
+  const { error } = await supabaseClient.from("posts").update({ content: updated.trim() }).eq("id", postId).eq("user_id", currentUser.id);
+  if (error) return alert("Error editing post: " + error.message);
+  await loadPosts();
+}
+
+async function addComment(postId) {
+  if (!currentUser) return alert("Please sign in first.");
+  const input = document.getElementById("commentInput-" + postId);
+  const text = input ? input.value.trim() : "";
+  if (!text) return;
+  const meta = currentUser.user_metadata || {};
+  const { error } = await supabaseClient.from("post_comments").insert({
+    post_id: postId, user_id: currentUser.id,
+    author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: text
+  });
+  if (error) return alert("Error commenting: " + error.message);
+  await loadPosts();
+}
+
+async function deleteComment(commentId) {
+  if (!currentUser) return;
+  const { error } = await supabaseClient.from("post_comments").delete().eq("id", commentId).eq("user_id", currentUser.id);
+  if (error) return alert("Error deleting comment: " + error.message);
   await loadPosts();
 }
 
 async function toggleLike(postId, alreadyLiked) {
-  if (!currentUser) return;
-
-  if (alreadyLiked) {
-    const { error } = await supabaseClient
-      .from("post_likes")
-      .delete()
-      .eq("post_id", postId)
-      .eq("user_id", currentUser.id);
-
-    if (error) {
-      alert("Error unliking: " + error.message);
-      return;
-    }
-  } else {
-    const { error } = await supabaseClient
-      .from("post_likes")
-      .insert({ post_id: postId, user_id: currentUser.id });
-
-    if (error) {
-      alert("Error liking: " + error.message);
-      return;
-    }
-  }
-
+  if (!currentUser) return alert("Please sign in first.");
+  const query = alreadyLiked
+    ? supabaseClient.from("post_likes").delete().eq("post_id", postId).eq("user_id", currentUser.id)
+    : supabaseClient.from("post_likes").insert({ post_id: postId, user_id: currentUser.id });
+  const { error } = await query;
+  if (error) return alert("Like error: " + error.message);
   await loadPosts();
 }
 
 async function deletePost(postId) {
   if (!currentUser) return;
-  const { error } = await supabaseClient
-    .from("posts")
-    .delete()
-    .eq("id", postId)
-    .eq("user_id", currentUser.id);
-
-  if (error) {
-    alert("Error deleting post: " + error.message);
-    return;
-  }
-
+  const { error } = await supabaseClient.from("posts").delete().eq("id", postId).eq("user_id", currentUser.id);
+  if (error) return alert("Delete error: " + error.message);
   await loadPosts();
 }
 
 supabaseClient.auth.getSession().then(({ data }) => {
-  if (data.session && data.session.user) {
-    renderUserFeed(data.session.user);
-  } else {
-    showSection("home");
-  }
+  if (data.session && data.session.user) renderUserFeed(data.session.user);
+  else showSection("home");
 });
 </script>
 </body>
