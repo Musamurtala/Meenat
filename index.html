@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEENAT</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f5f7fb; color: #142b4b; }
+header { background: #142b4b; color: white; padding: 20px; font-size: 25px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+.hero { background: #142b4b; color: white; text-align: center; padding: 65px 20px; }
+.hero h1 { font-size: 38px; margin-top: 0; }
+.hero span { color: #8fc6ff; }
+button { background: #ffffff; color: #142b4b; padding: 13px 22px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+.btn-outline { background: transparent; color: #ffffff; border: 2px solid #8fc6ff; }
+.features { text-align: center; padding: 30px 15px; }
+.card { background: white; margin: 15px auto; padding: 20px; max-width: 420px; border-radius: 12px; box-shadow: 0 2px 10px #00000010; text-align: left; }
+.features .card { text-align: center; }
+.auth-box { display: none; background: white; max-width: 420px; margin: 25px auto; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px #00000010; }
+.auth-box input, textarea { width: 100%; padding: 13px; margin: 9px 0 15px; border: 1px solid #ccc; border-radius: 7px; font-family: inherit; }
+.auth-box .primary-btn, #feed .primary-btn { background: #142b4b; color: white; width: 100%; }
+.secondary-btn { background: #e9eef6; color: #142b4b; margin-top: 10px; width: 100%; }
+.status-msg { margin-top: 12px; font-size: 14px; text-align: center; font-weight: bold; }
+#feed { display: none; max-width: 460px; margin: 25px auto; padding: 0 15px; }
+.logout-btn { background: #8fc6ff; color: #142b4b; padding: 8px 14px; font-size: 13px; display: none; }
+footer { background: #142b4b; color: white; text-align: center; padding: 25px; margin-top: 40px; }
+</style>
+</head>
+
+<body>
+<header>
+  <span>MEENAT</span>
+  <button id="logoutBtn" class="logout-btn" onclick="signOutUser()">Sign Out</button>
+</header>
+
+<section class="hero" id="home">
+  <h1>Your World.<br><span>Your People.</span></h1>
+  <p>Connect. Share. Belong.</p>
+  <div class="hero-actions">
+    <button onclick="showSection('register')">Join MEENAT</button>
+    <button class="btn-outline" onclick="showSection('login')">Sign In</button>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <h2>Discover MEENAT</h2>
+  <div class="card"><h3>📸 Share Moments</h3><p>Share photos and memories.</p></div>
+  <div class="card"><h3>🎬 Watch Videos</h3><p>Discover exciting videos.</p></div>
+  <div class="card"><h3>💬 Connect</h3><p>Connect with people worldwide.</p></div>
+</section>
+
+<section id="register" class="auth-box">
+  <h2>Create Your Account</h2>
+  <form onsubmit="registerUser(event)">
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" placeholder="Your full name" required>
+    <label for="username">Username</label>
+    <input type="text" id="username" placeholder="Choose username" required>
+    <label for="email">Email</label>
+    <input type="email" id="email" placeholder="Your email" required>
+    <label for="password">Password</label>
+    <input type="password" id="password" minlength="8" placeholder="Create password" required>
+    <button type="submit" id="submitBtn" class="primary-btn">Create Account</button>
+  </form>
+  <div id="regStatusMsg" class="status-msg"></div>
+  <button type="button" class="secondary-btn" onclick="showSection('login')">Already have an account? Sign In</button>
+  <button type="button" class="secondary-btn" onclick="showSection('home')">Back to Home</button>
+</section>
+
+<section id="login" class="auth-box">
+  <h2>Sign In to MEENAT</h2>
+  <form onsubmit="loginUser(event)">
+    <label for="loginEmail">Email</label>
+    <input type="email" id="loginEmail" placeholder="Your email" required>
+    <label for="loginPassword">Password</label>
+    <input type="password" id="loginPassword" placeholder="Your password" required>
+    <button type="submit" id="loginBtn" class="primary-btn">Sign In</button>
+  </form>
+  <div id="loginStatusMsg" class="status-msg"></div>
+  <button type="button" class="secondary-btn" onclick="showSection('register')">Need an account? Join MEENAT</button>
+  <button type="button" class="secondary-btn" onclick="showSection('home')">Back to Home</button>
+</section>
+
+<section id="feed">
+  <div class="card">
+    <h2 id="welcomeUser">Welcome to MEENAT</h2>
+    <p id="userMeta" style="color: #52677d; font-size: 14px;"></p>
+    <textarea id="postInput" rows="3" placeholder="Share a moment or thought with your people..."></textarea>
+    <button type="button" class="primary-btn" onclick="addLocalPost()">Post Update</button>
+  </div>
+  <div id="postsList"></div>
+</section>
+
+<footer>
+  <h3>MEENAT</h3>
+  <p>Your World, Your People.</p>
+  <p>© 2026 MEENAT</p>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://zpaklbefgyuhgqhjeupl.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Gl_7J8WBrTFXEQQZ83kvjg_wcwTKhNa";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let currentUser = null;
+
+function showSection(sectionName) {
+  const isLoggedIn = Boolean(currentUser);
+  document.getElementById("home").style.display = (!isLoggedIn && sectionName === "home") ? "block" : "none";
+  document.getElementById("features").style.display = (!isLoggedIn && sectionName === "home") ? "block" : "none";
+  document.getElementById("register").style.display = (!isLoggedIn && sectionName === "register") ? "block" : "none";
+  document.getElementById("login").style.display = (!isLoggedIn && sectionName === "login") ? "block" : "none";
+  document.getElementById("feed").style.display = isLoggedIn ? "block" : "none";
+  document.getElementById("logoutBtn").style.display = isLoggedIn ? "inline-block" : "none";
+}
+
+function renderUserFeed(user) {
+  currentUser = user;
+  const meta = user.user_metadata || {};
+  const displayName = meta.full_name || meta.username || user.email;
+  document.getElementById("welcomeUser").textContent = "Welcome, " + displayName;
+  document.getElementById("userMeta").textContent = meta.username ? "@" + meta.username + " • " + user.email : user.email;
+  showSection("feed");
+}
+
+async function registerUser(event) {
+  event.preventDefault();
+  const fullName = document.getElementById("fullName").value.trim();
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const statusMsg = document.getElementById("regStatusMsg");
+  const submitBtn = document.getElementById("submitBtn");
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Creating account...";
+  statusMsg.textContent = "";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: { data: { full_name: fullName, username } }
+  });
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Create Account";
+
+  if (error) {
+    statusMsg.style.color = "crimson";
+    statusMsg.textContent = "Error: " + error.message;
+  } else if (data.session) {
+    renderUserFeed(data.user);
+  } else {
+    statusMsg.style.color = "green";
+    statusMsg.textContent = "Welcome to MEENAT! Please check your email to confirm your account.";
+    event.target.reset();
+  }
+}
+
+async function loginUser(event) {
+  event.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const statusMsg = document.getElementById("loginStatusMsg");
+  const loginBtn = document.getElementById("loginBtn");
+
+  loginBtn.disabled = true;
+  loginBtn.textContent = "Signing in...";
+  statusMsg.textContent = "";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+  loginBtn.disabled = false;
+  loginBtn.textContent = "Sign In";
+
+  if (error) {
+    statusMsg.style.color = "crimson";
+    statusMsg.textContent = "Error: " + error.message;
+  } else {
+    renderUserFeed(data.user);
+  }
+}
+
+async function signOutUser() {
+  await supabaseClient.auth.signOut();
+  currentUser = null;
+  showSection("home");
+}
+
+function addLocalPost() {
+  const input = document.getElementById("postInput");
+  const text = input.value.trim();
+  if (!text || !currentUser) return;
+
+  const meta = currentUser.user_metadata || {};
+  const author = meta.full_name || meta.username || currentUser.email;
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = "<strong>" + author + "</strong><p style='margin-top:8px;'>" + text + "</p>";
+  document.getElementById("postsList").prepend(card);
+  input.value = "";
+}
+
+supabaseClient.auth.getSession().then(({ data }) => {
+  if (data.session && data.session.user) {
+    renderUserFeed(data.session.user);
+  } else {
+    showSection("home");
+  }
+});
+</script>
+</body>
+</html>
