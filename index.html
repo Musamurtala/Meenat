@@ -108,6 +108,12 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let currentUser = null;
 
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text || "";
+  return div.innerHTML;
+}
+
 function showSection(sectionName) {
   const isLoggedIn = Boolean(currentUser);
   document.getElementById("home").style.display = (!isLoggedIn && sectionName === "home") ? "block" : "none";
@@ -125,6 +131,7 @@ function renderUserFeed(user) {
   document.getElementById("welcomeUser").textContent = "Welcome, " + displayName;
   document.getElementById("userMeta").textContent = meta.username ? "@" + meta.username + " • " + user.email : user.email;
   showSection("feed");
+  loadPosts();
 }
 
 async function registerUser(event) {
@@ -188,21 +195,126 @@ async function loginUser(event) {
 async function signOutUser() {
   await supabaseClient.auth.signOut();
   currentUser = null;
+  document.getElementById("postsList").innerHTML = "";
   showSection("home");
 }
 
-function addLocalPost() {
+async function loadPosts() {
+  const postsList = document.getElementById("postsList");
+  const { data: posts, error } = await supabaseClient
+    .from("posts")
+    .select("id, user_id, author_name, username, content, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    postsList.innerHTML = "<div class='card' style='color:crimson;'>Failed to load posts: " + escapeHtml(error.message) + "</div>";
+    return;
+  }
+
+  const { data: likes } = await supabaseClient
+    .from("post_likes")
+    .select("post_id, user_id");
+
+  const likesList = likes || [];
+  postsList.innerHTML = "";
+
+  (posts || []).forEach((post) => {
+    const postLikes = likesList.filter((l) => l.post_id === post.id);
+    const likedByMe = Boolean(currentUser && postLikes.some((l) => l.user_id === currentUser.id));
+    const isOwner = Boolean(currentUser && post.user_id === currentUser.id);
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const handle = post.username ? " @" + escapeHtml(post.username) : "";
+    const deleteBtn = isOwner
+      ? `<button type="button" onclick="deletePost('${post.id}')" style="margin-left:auto;background:#fee2e2;color:#991b1b;padding:6px 12px;font-size:13px;">Delete</button>`
+      : "";
+
+    card.innerHTML = `
+      <strong>${escapeHtml(post.author_name)}</strong>
+      <span style="color:#52677d;font-size:13px;">${handle}</span>
+      <p style="margin-top:8px;white-space:pre-wrap;">${escapeHtml(post.content)}</p>
+      <div style="margin-top:12px;display:flex;align-items:center;gap:8px;">
+        <button type="button" onclick="toggleLike('${post.id}', ${likedByMe})" style="background:${likedByMe ? "#142b4b" : "#e9eef6"};color:${likedByMe ? "#fff" : "#142b4b"};padding:6px 14px;font-size:13px;">
+          ${likedByMe ? "Liked" : "Like"} (${postLikes.length})
+        </button>
+        ${deleteBtn}
+      </div>
+    `;
+    postsList.appendChild(card);
+  });
+}
+
+async function addLocalPost() {
   const input = document.getElementById("postInput");
   const text = input.value.trim();
   if (!text || !currentUser) return;
 
   const meta = currentUser.user_metadata || {};
-  const author = meta.full_name || meta.username || currentUser.email;
-  const card = document.createElement("div");
-  card.className = "card";
-  card.innerHTML = "<strong>" + author + "</strong><p style='margin-top:8px;'>" + text + "</p>";
-  document.getElementById("postsList").prepend(card);
+  const authorName = meta.full_name || meta.username || currentUser.email;
+  const username = meta.username || null;
+
+  const { error } = await supabaseClient
+    .from("posts")
+    .insert({
+      user_id: currentUser.id,
+      author_name: authorName,
+      username,
+      content: text
+    });
+
+  if (error) {
+    alert("Error posting: " + error.message);
+    return;
+  }
+
   input.value = "";
+  await loadPosts();
+}
+
+async function toggleLike(postId, alreadyLiked) {
+  if (!currentUser) return;
+
+  if (alreadyLiked) {
+    const { error } = await supabaseClient
+      .from("post_likes")
+      .delete()
+      .eq("post_id", postId)
+      .eq("user_id", currentUser.id);
+
+    if (error) {
+      alert("Error unliking: " + error.message);
+      return;
+    }
+  } else {
+    const { error } = await supabaseClient
+      .from("post_likes")
+      .insert({ post_id: postId, user_id: currentUser.id });
+
+    if (error) {
+      alert("Error liking: " + error.message);
+      return;
+    }
+  }
+
+  await loadPosts();
+}
+
+async function deletePost(postId) {
+  if (!currentUser) return;
+  const { error } = await supabaseClient
+    .from("posts")
+    .delete()
+    .eq("id", postId)
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    alert("Error deleting post: " + error.message);
+    return;
+  }
+
+  await loadPosts();
 }
 
 supabaseClient.auth.getSession().then(({ data }) => {
