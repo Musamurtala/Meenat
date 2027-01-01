@@ -8,11 +8,14 @@
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; background: #eef3f9; color: #102642; padding-bottom: 84px; }
-header { position: sticky; top: 0; z-index: 20; background: #102642; color: white; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 10px #00000022; }
-.brand { display: flex; align-items: center; gap: 8px; font-size: 21px; font-weight: bold; letter-spacing: .5px; }
+header { position: sticky; top: 0; z-index: 25; background: #102642; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 10px #00000022; }
+.brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: bold; letter-spacing: .5px; }
 .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #56b4ff; }
 .nav-actions { display: flex; gap: 8px; align-items: center; }
-.toast-banner { display: none; position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 50; width: calc(100% - 24px); max-width: 500px; background: #0f172a; color: #ffffff; border-left: 5px solid #56b4ff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 25px #00000040; align-items: center; justify-content: space-between; gap: 10px; }
+.top-tabs { display: none; position: sticky; top: 54px; z-index: 20; background: #ffffff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; gap: 6px; overflow-x: auto; box-shadow: 0 2px 6px #1026420d; }
+.top-tabs button { flex: 1; min-width: 74px; background: #f1f5f9; color: #102642; padding: 8px 6px; font-size: 12px; border-radius: 9px; white-space: nowrap; }
+.top-tabs button.active { background: #102642; color: #ffffff; }
+.toast-banner { display: none; position: fixed; top: 104px; left: 50%; transform: translateX(-50%); z-index: 50; width: calc(100% - 24px); max-width: 500px; background: #0f172a; color: #ffffff; border-left: 5px solid #56b4ff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 25px #00000040; align-items: center; justify-content: space-between; gap: 10px; }
 .toast-title { font-size: 13px; font-weight: bold; color: #7cc4ff; }
 .toast-body { font-size: 13px; margin-top: 2px; }
 .hero { background: linear-gradient(160deg, #102642, #1d4270); color: white; text-align: center; padding: 54px 20px; }
@@ -22,20 +25,27 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
 .btn-outline { background: transparent; color: #ffffff; border: 2px solid #7cc4ff; }
 .features { text-align: center; padding: 24px 15px; }
-.card { background: white; margin: 12px auto; padding: 16px; max-width: 500px; border-radius: 14px; box-shadow: 0 2px 12px #10264212; text-align: left; }
+.card { background: white; margin: 10px auto; padding: 14px; max-width: 500px; border-radius: 14px; box-shadow: 0 2px 12px #10264212; text-align: left; }
 .features .card { text-align: center; max-width: 420px; }
 .auth-box { display: none; background: white; max-width: 420px; margin: 24px auto; padding: 24px; border-radius: 14px; box-shadow: 0 2px 12px #10264212; }
-.auth-box input, textarea, input[type="file"], select { width: 100%; padding: 11px; margin: 6px 0 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-family: inherit; background: #fff; }
+.auth-box input, textarea, input[type="file"], select { width: 100%; padding: 10px; margin: 6px 0 10px; border: 1px solid #cbd5e1; border-radius: 9px; font-family: inherit; background: #fff; }
 .primary-btn { background: #102642; color: white; width: 100%; }
 .secondary-btn { background: #e6eef8; color: #102642; margin-top: 8px; width: 100%; }
 .danger-btn { background: #fee2e2; color: #991b1b; width: 100%; }
 .status-msg { margin-top: 10px; font-size: 13px; text-align: center; font-weight: bold; }
-#appShell { display: none; max-width: 520px; margin: 14px auto; padding: 0 12px; }
+#appShell { display: none; max-width: 520px; margin: 10px auto; padding: 0 12px; }
 .menu-btn { background: #7cc4ff; color: #102642; padding: 7px 13px; font-size: 12px; }
 .menu-backdrop { display: none; position: fixed; inset: 0; z-index: 40; background: #00000066; }
 .menu-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 290px; max-width: 88vw; background: #ffffff; padding: 18px; overflow-y: auto; box-shadow: -4px 0 20px #00000033; }
 .menu-item { display: block; width: 100%; text-align: left; background: #f1f5f9; color: #102642; margin-bottom: 8px; padding: 11px 12px; border-radius: 10px; }
-.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+.composer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.composer-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.tool-btn { background: #e6eef8; color: #102642; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+.tool-btn.active { background: #dbeafe; color: #0369a1; }
+.media-panel { display: none; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
+.media-panel.open { display: block; }
+.file-hint { font-size: 11px; color: #64748b; margin-top: -4px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 4px; }
 .chip { background: #e2e8f0; color: #102642; padding: 6px 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
 .chip.active { background: #102642; color: #fff; }
 .badge-pill { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-weight: bold; margin-left: 6px; }
@@ -47,14 +57,20 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .comments-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
 .comment-item { background: #f8fafc; padding: 8px 10px; border-radius: 9px; margin-bottom: 7px; font-size: 13px; }
 .comment-row { display: flex; gap: 6px; margin-top: 8px; }
-.comment-row input { flex: 1; padding: 8px 10px; margin: 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
-.comment-row button { padding: 8px 12px; font-size: 13px; background: #102642; color: #fff; }
-.chat-box { max-height: 300px; overflow-y: auto; background: #f8fafc; padding: 12px; border-radius: 12px; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+.comment-row input { flex: 1; padding: 9px 12px; margin: 0; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 13px; }
+.comment-row button { padding: 9px 14px; font-size: 13px; background: #102642; color: #fff; border-radius: 999px; }
+.chat-box { height: 54vh; min-height: 280px; max-height: 520px; overflow-y: auto; background: #e7eef6; padding: 12px; border-radius: 12px; margin: 8px 0; display: flex; flex-direction: column; gap: 8px; }
 .msg-bubble { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
 .msg-me { align-self: flex-end; background: #102642; color: #fff; }
-.msg-them { align-self: flex-start; background: #e2e8f0; color: #102642; }
+.msg-them { align-self: flex-start; background: #ffffff; color: #102642; box-shadow: 0 1px 3px #10264214; }
 .msg-label { font-size: 11px; font-weight: bold; margin-bottom: 2px; opacity: .85; }
 .msg-time { font-size: 10px; opacity: .75; margin-top: 3px; }
+.wa-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+.wa-title { font-size: 15px; font-weight: bold; }
+.wa-sub { font-size: 11px; color: #0369a1; font-weight: bold; }
+.group-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; background: #f8fafc; border-radius: 12px; margin-bottom: 8px; }
+.group-info-panel { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; margin: 8px 0; font-size: 12px; }
+.group-info-panel.open { display: block; }
 .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #ffffff; border-top: 1px solid #cbd5e1; padding: 6px 8px; justify-content: space-around; gap: 4px; }
 .bottom-nav button { flex: 1; background: transparent; color: #475569; padding: 8px 4px; font-size: 12px; position: relative; border-radius: 10px; }
 .bottom-nav button.active { background: #e6eef8; color: #102642; }
@@ -73,6 +89,13 @@ footer { background: #102642; color: white; text-align: center; padding: 24px; m
     <button id="menuBtn" class="menu-btn" style="display:none;" onclick="openMenu()">Menu</button>
   </div>
 </header>
+
+<div class="top-tabs" id="topTabs">
+  <button id="topFeed" class="active" onclick="switchTab('feed')">Feed</button>
+  <button id="topFriends" onclick="switchTab('friends')">Friends<span id="topFriendBadge" class="count-dot" style="display:none;">0</span></button>
+  <button id="topChat" onclick="switchTab('chat')">Chat<span id="topChatBadge" class="count-dot" style="display:none;">0</span></button>
+  <button id="topProfile" onclick="switchTab('profile')">Profile</button>
+</div>
 
 <div id="toastBanner" class="toast-banner" onclick="handleToastClick()">
   <div>
@@ -161,24 +184,38 @@ footer { background: #102642; color: white; text-align: center; padding: 24px; m
 <section id="appShell">
   <div id="feedTab">
     <div id="composerCard" class="card">
-      <h2 id="welcomeUser" style="margin:0;">Welcome to MEENAT</h2>
-      <p id="userMeta" style="color:#64748b;font-size:13px;margin:4px 0 10px;"></p>
-      <textarea id="postInput" rows="3" placeholder="Share a moment, thought, photo, or short video..."></textarea>
-      <label for="postCategory" style="font-size:12px;color:#64748b;">Category:</label>
-      <select id="postCategory">
-        <option value="General">General</option>
-        <option value="Education">Education</option>
-        <option value="Optical & Web">Optical & Web</option>
-        <option value="Tech">Tech</option>
-      </select>
-      <label style="font-size:12px;color:#64748b;">Photo (max 5MB):</label>
-      <input type="file" id="postImage" accept="image/*">
-      <label style="font-size:12px;color:#64748b;">Video (max 25MB, MP4/WEBM):</label>
-      <input type="file" id="postVideo" accept="video/mp4,video/webm">
-      <button type="button" id="postBtn" class="primary-btn" onclick="addLocalPost()">Post Update</button>
+      <div class="composer-head">
+        <div>
+          <strong id="welcomeUser" style="font-size:15px;">Welcome to MEENAT</strong>
+          <div id="userMeta" style="color:#64748b;font-size:12px;"></div>
+        </div>
+        <button type="button" class="tool-btn" id="toggleComposerBtn" onclick="toggleComposer()">Hide</button>
+      </div>
+      <div id="composerBody">
+        <textarea id="postInput" rows="2" placeholder="Share a moment or thought..."></textarea>
+        <div class="composer-tools">
+          <button type="button" class="tool-btn" id="photoToolBtn" onclick="toggleMediaPanel('photo')">+ Photo</button>
+          <button type="button" class="tool-btn" id="videoToolBtn" onclick="toggleMediaPanel('video')">+ Video</button>
+          <select id="postCategory" style="width:auto;margin:0;padding:6px 10px;font-size:12px;">
+            <option value="General">General</option>
+            <option value="Education">Education</option>
+            <option value="Optical & Web">Optical & Web</option>
+            <option value="Tech">Tech</option>
+          </select>
+        </div>
+        <div id="photoPanel" class="media-panel">
+          <input type="file" id="postImage" accept="image/*" style="margin:0 0 4px;">
+          <div class="file-hint">Photo • max 5MB</div>
+        </div>
+        <div id="videoPanel" class="media-panel">
+          <input type="file" id="postVideo" accept="video/mp4,video/webm" style="margin:0 0 4px;">
+          <div class="file-hint">MP4 / WEBM • max 25MB</div>
+        </div>
+        <button type="button" id="postBtn" class="primary-btn" onclick="addLocalPost()">Post Update</button>
+      </div>
     </div>
 
-    <div class="card" style="padding:12px;">
+    <div class="card" style="padding:10px 12px;">
       <input type="text" id="searchInput" placeholder="Search posts, topics, or authors..." oninput="renderFilteredPosts()" style="margin:0 0 8px;">
       <div class="chips" id="categoryChips">
         <button type="button" class="chip active" onclick="setCategoryFilter('All', this)">All</button>
@@ -207,44 +244,64 @@ footer { background: #102642; color: white; text-align: center; padding: 24px; m
     </div>
 
     <div id="privateChatBox" class="card">
-      <h3 style="margin-top:0;">Private Messages</h3>
+      <div class="wa-header" style="margin-bottom:8px;">
+        <div>
+          <div class="wa-title">Private Messages</div>
+          <div class="wa-sub">Friends-only chat</div>
+        </div>
+      </div>
       <label for="chatPartnerSelect" style="font-size:12px;color:#64748b;">Choose accepted friend:</label>
       <select id="chatPartnerSelect" onchange="loadMessages()"></select>
       <div id="chatMessages" class="chat-box"></div>
       <div class="comment-row">
-        <input type="text" id="chatInput" placeholder="Type a private message...">
+        <input type="text" id="chatInput" placeholder="Type a message...">
         <button type="button" onclick="sendMessage()">Send</button>
       </div>
     </div>
 
     <div id="groupsChatBox" style="display:none;">
-      <div class="card">
-        <h3 style="margin-top:0;">Create Group (You = Admin)</h3>
-        <input type="text" id="newGroupName" placeholder="Group name (e.g. MEENAT Study Group)" style="margin:0 0 8px;">
-        <button type="button" class="primary-btn" onclick="createGroup()">Create Group</button>
+      <div id="groupsListView" class="card">
+        <div class="wa-header" style="margin-bottom:10px;">
+          <div class="wa-title">Groups</div>
+          <button type="button" class="tool-btn" onclick="toggleCreateGroupPanel()">+ New Group</button>
+        </div>
+        <div id="createGroupPanel" class="media-panel">
+          <input type="text" id="newGroupName" placeholder="Group name (e.g. MEENAT Study Group)" style="margin:0 0 8px;">
+          <button type="button" class="primary-btn" onclick="createGroup()">Create Group</button>
+        </div>
+        <div id="groupsListContainer"></div>
       </div>
 
-      <div class="card">
-        <h3 style="margin-top:0;">Groups & Join Requests</h3>
-        <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
-          <select id="groupSelect" onchange="onGroupChanged()" style="margin:0;flex:1;"></select>
-          <button type="button" id="joinGroupBtn" onclick="requestJoinGroup()" style="background:#dcfce7;color:#166534;">Request Join</button>
-        </div>
-        <div id="groupRoleInfo" style="font-size:12px;color:#0369a1;font-weight:bold;margin-bottom:8px;"></div>
-
-        <div id="adminControls" style="display:none;background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:10px;">
-          <div style="font-size:12px;font-weight:bold;margin-bottom:6px;">Pending Join Requests</div>
-          <div id="groupRequestsList" style="margin-bottom:8px;font-size:12px;color:#64748b;"></div>
-          <div class="comment-row" style="margin-top:0;">
-            <select id="addMemberSelect" style="margin:0;"></select>
-            <button type="button" onclick="addMemberToGroup()">Add Friend</button>
+      <div id="groupRoomView" class="card" style="display:none;padding:12px;">
+        <div class="wa-header">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <button type="button" class="tool-btn" onclick="backToGroupsList()">← Back</button>
+            <div style="min-width:0;">
+              <div id="activeGroupTitle" class="wa-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Group</div>
+              <div id="groupRoleInfo" class="wa-sub"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="joinGroupBtn" onclick="requestJoinGroup()" style="background:#dcfce7;color:#166534;padding:6px 10px;font-size:11px;">Join</button>
+            <button type="button" class="tool-btn" onclick="toggleGroupInfoPanel()">Info</button>
           </div>
         </div>
 
-        <div id="groupMembersList" style="font-size:12px;color:#64748b;margin-bottom:8px;"></div>
+        <div id="groupInfoPanel" class="group-info-panel">
+          <div id="groupMembersList" style="color:#475569;margin-bottom:8px;"></div>
+          <div id="adminControls" style="display:none;border-top:1px solid #e2e8f0;padding-top:8px;">
+            <div style="font-weight:bold;margin-bottom:6px;">Pending Join Requests</div>
+            <div id="groupRequestsList" style="margin-bottom:8px;color:#64748b;"></div>
+            <div class="comment-row" style="margin-top:0;">
+              <select id="addMemberSelect" style="margin:0;border-radius:9px;"></select>
+              <button type="button" onclick="addMemberToGroup()">Add</button>
+            </div>
+          </div>
+        </div>
+
         <div id="groupMessagesBox" class="chat-box"></div>
         <div id="groupComposerRow" class="comment-row">
-          <input type="text" id="groupInput" placeholder="Type a group message...">
+          <input type="text" id="groupInput" placeholder="Message...">
           <button type="button" onclick="sendGroupMessage()">Send</button>
         </div>
       </div>
@@ -298,6 +355,8 @@ let likesCache = [];
 let commentsCache = [];
 let friendshipsCache = [];
 let groupsCache = [];
+let groupMembershipsCache = [];
+let activeGroupId = null;
 let currentGroupMembers = [];
 let activeCategory = "All";
 let chatChannel = null;
@@ -314,6 +373,46 @@ function escapeHtml(text) {
 
 function formatTime(iso) {
   try { return new Date(iso).toLocaleString(); } catch { return ""; }
+}
+
+function toggleComposer() {
+  const body = document.getElementById("composerBody");
+  const btn = document.getElementById("toggleComposerBtn");
+  const hidden = body.style.display === "none";
+  body.style.display = hidden ? "block" : "none";
+  btn.textContent = hidden ? "Hide" : "Write";
+}
+
+function toggleMediaPanel(type) {
+  const photoPanel = document.getElementById("photoPanel");
+  const videoPanel = document.getElementById("videoPanel");
+  const photoBtn = document.getElementById("photoToolBtn");
+  const videoBtn = document.getElementById("videoToolBtn");
+  if (type === "photo") {
+    const open = !photoPanel.classList.contains("open");
+    photoPanel.classList.toggle("open", open);
+    photoBtn.classList.toggle("active", open);
+  } else {
+    const open = !videoPanel.classList.contains("open");
+    videoPanel.classList.toggle("open", open);
+    videoBtn.classList.toggle("active", open);
+  }
+}
+
+function toggleCreateGroupPanel() {
+  document.getElementById("createGroupPanel").classList.toggle("open");
+}
+
+function toggleGroupInfoPanel() {
+  document.getElementById("groupInfoPanel").classList.toggle("open");
+}
+
+function backToGroupsList() {
+  activeGroupId = null;
+  document.getElementById("groupInfoPanel").classList.remove("open");
+  document.getElementById("groupRoomView").style.display = "none";
+  document.getElementById("groupsListView").style.display = "block";
+  loadGroups();
 }
 
 function playAlertTone() {
@@ -424,6 +523,7 @@ function showSection(sectionName) {
   document.getElementById("register").style.display = (!inApp && sectionName === "register") ? "block" : "none";
   document.getElementById("login").style.display = (!inApp && sectionName === "login") ? "block" : "none";
   document.getElementById("appShell").style.display = inApp ? "block" : "none";
+  document.getElementById("topTabs").style.display = loggedIn ? "flex" : "none";
   document.getElementById("bottomNav").style.display = loggedIn ? "flex" : "none";
   document.getElementById("menuBtn").style.display = loggedIn ? "inline-block" : "none";
   document.getElementById("headerAuthBtn").style.display = loggedIn ? "none" : "inline-block";
@@ -436,6 +536,12 @@ function switchTab(tab) {
   document.getElementById("friendsTab").style.display = tab === "friends" ? "block" : "none";
   document.getElementById("chatTab").style.display = tab === "chat" ? "block" : "none";
   document.getElementById("profileTab").style.display = tab === "profile" ? "block" : "none";
+
+  document.getElementById("topFeed").classList.toggle("active", tab === "feed");
+  document.getElementById("topFriends").classList.toggle("active", tab === "friends");
+  document.getElementById("topChat").classList.toggle("active", tab === "chat");
+  document.getElementById("topProfile").classList.toggle("active", tab === "profile");
+
   document.getElementById("navFeed").classList.toggle("active", tab === "feed");
   document.getElementById("navFriends").classList.toggle("active", tab === "friends");
   document.getElementById("navChat").classList.toggle("active", tab === "chat");
@@ -445,7 +551,8 @@ function switchTab(tab) {
     loadFriends().then(() => {
       populateChatUsers();
       loadMessages();
-      loadGroups();
+      if (activeGroupId) openGroupRoom(activeGroupId);
+      else loadGroups();
     });
   }
 }
@@ -456,7 +563,10 @@ function switchChatMode(mode) {
   document.getElementById("groupsChatBox").style.display = isPrivate ? "none" : "block";
   document.getElementById("subPrivate").classList.toggle("active", isPrivate);
   document.getElementById("subGroups").classList.toggle("active", !isPrivate);
-  if (!isPrivate) loadGroups();
+  if (!isPrivate) {
+    if (activeGroupId) openGroupRoom(activeGroupId);
+    else loadGroups();
+  }
 }
 
 function setCategoryFilter(cat, el) {
@@ -538,6 +648,7 @@ async function signOutUser() {
   if (alertsChannel) { await supabaseClient.removeChannel(alertsChannel); alertsChannel = null; }
   await supabaseClient.auth.signOut();
   currentUser = null;
+  activeGroupId = null;
   showSection("home");
 }
 
@@ -550,10 +661,14 @@ async function refreshBadges() {
   if (reqErr || msgErr) return;
   const fCount = (reqs || []).length;
   const mCount = (unread || []).length;
-  const fEl = document.getElementById("friendBadge");
-  const mEl = document.getElementById("chatBadge");
-  fEl.textContent = fCount; fEl.style.display = fCount ? "inline-block" : "none";
-  mEl.textContent = mCount; mEl.style.display = mCount ? "inline-block" : "none";
+  ["friendBadge", "topFriendBadge"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.textContent = fCount; el.style.display = fCount ? "inline-block" : "none";
+  });
+  ["chatBadge", "topChatBadge"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.textContent = mCount; el.style.display = mCount ? "inline-block" : "none";
+  });
 }
 
 function subscribeRealtimeAlerts() {
@@ -563,8 +678,9 @@ function subscribeRealtimeAlerts() {
       refreshBadges();
       const m = payload.new || {};
       const chatVisible = document.getElementById("chatTab").style.display === "block";
+      const privateVisible = document.getElementById("privateChatBox").style.display !== "none";
       const selectedPartner = document.getElementById("chatPartnerSelect").value;
-      if (chatVisible && selectedPartner === m.sender_id) {
+      if (chatVisible && privateVisible && selectedPartner === m.sender_id) {
         loadMessages();
       } else {
         showTopAlert("New Message • " + (m.sender_name || "Friend"), m.content || "You received a message.", "chat");
@@ -844,26 +960,49 @@ async function createGroup() {
     .insert({ name, created_by: currentUser.id }).select("id, name, created_by").single();
   if (error) return alert("Group error: " + error.message);
   input.value = "";
+  document.getElementById("createGroupPanel").classList.remove("open");
   await loadGroups();
-  document.getElementById("groupSelect").value = group.id;
-  await onGroupChanged();
+  openGroupRoom(group.id);
 }
 
 async function loadGroups() {
   if (!currentUser) return;
-  const select = document.getElementById("groupSelect");
-  const prev = select.value;
-  const { data, error } = await supabaseClient.from("chat_groups")
-    .select("id, name, created_by").order("created_at", { ascending: false });
+  const container = document.getElementById("groupsListContainer");
+  const [{ data: groups, error }, { data: myMemberships }] = await Promise.all([
+    supabaseClient.from("chat_groups").select("id, name, created_by").order("created_at", { ascending: false }),
+    supabaseClient.from("chat_group_members").select("group_id").eq("user_id", currentUser.id)
+  ]);
   if (error) return;
-  groupsCache = data || [];
-  select.innerHTML = "";
-  groupsCache.forEach((g) => {
-    const opt = document.createElement("option"); opt.value = g.id; opt.textContent = g.name; select.appendChild(opt);
-  });
-  if (prev && groupsCache.some((g) => g.id === prev)) select.value = prev;
+  groupsCache = groups || [];
+  groupMembershipsCache = (myMemberships || []).map((m) => m.group_id);
   populateAddMemberSelect();
-  await onGroupChanged();
+
+  if (!groupsCache.length) {
+    container.innerHTML = "<div style='color:#64748b;font-size:13px;'>No groups yet. Tap + New Group to create one.</div>";
+    return;
+  }
+
+  container.innerHTML = "";
+  groupsCache.forEach((g) => {
+    const isAdmin = g.created_by === currentUser.id;
+    const isMember = isAdmin || groupMembershipsCache.includes(g.id);
+    const row = document.createElement("div");
+    row.className = "group-row";
+
+    const info = document.createElement("div");
+    info.innerHTML = `<strong>${escapeHtml(g.name)}</strong><div style="font-size:11px;color:#64748b;">${isAdmin ? "Admin" : (isMember ? "Member" : "Tap to request join")}</div>`;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = isMember ? "Open" : "View";
+    btn.style.cssText = isMember
+      ? "background:#102642;color:#fff;padding:7px 12px;font-size:12px;"
+      : "background:#dcfce7;color:#166534;padding:7px 12px;font-size:12px;";
+    btn.onclick = () => openGroupRoom(g.id);
+
+    row.append(info, btn);
+    container.appendChild(row);
+  });
 }
 
 function populateAddMemberSelect() {
@@ -875,29 +1014,41 @@ function populateAddMemberSelect() {
   });
 }
 
+async function openGroupRoom(groupId) {
+  activeGroupId = groupId;
+  const group = groupsCache.find((g) => g.id === groupId);
+  if (!group) {
+    const { data } = await supabaseClient.from("chat_groups").select("id, name, created_by").eq("id", groupId).single();
+    if (!data) return backToGroupsList();
+    groupsCache.push(data);
+  }
+  const activeGroup = groupsCache.find((g) => g.id === groupId);
+  document.getElementById("groupsListView").style.display = "none";
+  document.getElementById("groupRoomView").style.display = "block";
+  document.getElementById("activeGroupTitle").textContent = activeGroup ? activeGroup.name : "Group";
+  await onGroupChanged();
+}
+
 async function requestJoinGroup() {
-  if (!currentUser) return;
-  const groupId = document.getElementById("groupSelect").value;
-  if (!groupId) return;
+  if (!currentUser || !activeGroupId) return;
   const meta = currentUser.user_metadata || {};
   const myName = meta.full_name || meta.username || currentUser.email;
   const { error } = await supabaseClient.from("chat_group_requests")
-    .insert({ group_id: groupId, user_id: currentUser.id, requester_name: myName });
+    .insert({ group_id: activeGroupId, user_id: currentUser.id, requester_name: myName });
   if (error) return alert(error.message.includes("duplicate") ? "Join request already sent." : "Error: " + error.message);
   alert("Join request sent! Wait for admin approval.");
   await onGroupChanged();
 }
 
 async function addMemberToGroup() {
-  if (!currentUser) return;
-  const groupId = document.getElementById("groupSelect").value;
+  if (!currentUser || !activeGroupId) return;
   const select = document.getElementById("addMemberSelect");
   const userId = select.value;
   const opt = select.options[select.selectedIndex];
   const memberName = opt ? (opt.dataset.name || opt.textContent) : "Friend";
-  if (!groupId || !userId) return alert("Select a group and an accepted friend.");
+  if (!userId) return alert("Select an accepted friend.");
   const { error } = await supabaseClient.from("chat_group_members")
-    .insert({ group_id: groupId, user_id: userId, member_name: memberName });
+    .insert({ group_id: activeGroupId, user_id: userId, member_name: memberName });
   if (error) return alert(error.message.includes("duplicate") ? "Already in group." : "Only group admin can add members.");
   alert("Friend added to group!");
   await onGroupChanged();
@@ -971,26 +1122,26 @@ async function loadGroupRequests(groupId, isAdmin) {
 }
 
 async function onGroupChanged() {
-  const groupId = document.getElementById("groupSelect").value;
+  const groupId = activeGroupId;
+  if (!groupId) return;
   const group = groupsCache.find((g) => g.id === groupId);
   const isAdmin = Boolean(group && currentUser && group.created_by === currentUser.id);
   document.getElementById("adminControls").style.display = isAdmin ? "block" : "none";
 
-  const { data: members } = groupId
-    ? await supabaseClient.from("chat_group_members").select("user_id, member_name").eq("group_id", groupId)
-    : { data: [] };
+  const { data: members } = await supabaseClient
+    .from("chat_group_members").select("user_id, member_name").eq("group_id", groupId);
   currentGroupMembers = members || [];
   const isMember = Boolean(currentUser && (isAdmin || currentGroupMembers.some((m) => m.user_id === currentUser.id)));
 
-  document.getElementById("joinGroupBtn").style.display = (!groupId || isMember) ? "none" : "inline-block";
+  document.getElementById("joinGroupBtn").style.display = isMember ? "none" : "inline-block";
   document.getElementById("groupComposerRow").style.display = isMember ? "flex" : "none";
-  document.getElementById("groupRoleInfo").textContent = !groupId
-    ? ""
-    : (isAdmin ? "Role: Group Admin" : (isMember ? "Role: Approved Member" : "Request join to chat in this group"));
+  document.getElementById("groupRoleInfo").textContent = isAdmin
+    ? "Admin • " + currentGroupMembers.length + " members"
+    : (isMember ? "Member • " + currentGroupMembers.length + " members" : "Request join to chat");
 
   document.getElementById("groupMembersList").textContent = currentGroupMembers.length
     ? "Members: " + currentGroupMembers.map((m) => m.member_name).join(", ")
-    : "";
+    : "No members listed yet.";
 
   await loadGroupRequests(groupId, isAdmin);
   await loadGroupMessages(groupId, isMember);
@@ -1000,7 +1151,7 @@ async function loadGroupMessages(groupId, isMember) {
   const box = document.getElementById("groupMessagesBox");
 
   if (!groupId) {
-    box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Create or select a group.</div>";
+    box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Select a group.</div>";
     return;
   }
 
@@ -1023,7 +1174,7 @@ async function loadGroupMessages(groupId, isMember) {
   box.innerHTML = "";
 
   if (!data || !data.length) {
-    box.innerHTML = "<div style='text-align:center;color:#64748b;font-size:13px;'>No group messages yet. Start the conversation!</div>";
+    box.innerHTML = "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet. Start the conversation!</div>";
     return;
   }
 
@@ -1052,14 +1203,13 @@ async function loadGroupMessages(groupId, isMember) {
 }
 
 async function sendGroupMessage() {
-  if (!currentUser) return;
-  const groupId = document.getElementById("groupSelect").value;
+  if (!currentUser || !activeGroupId) return;
   const input = document.getElementById("groupInput");
   const content = input.value.trim();
-  if (!groupId || !content) return;
+  if (!content) return;
   const meta = currentUser.user_metadata || {};
   const { error } = await supabaseClient.from("group_messages").insert({
-    group_id: groupId, sender_id: currentUser.id,
+    group_id: activeGroupId, sender_id: currentUser.id,
     sender_name: meta.full_name || meta.username || currentUser.email, content
   });
   if (error) return alert("Group chat error: " + error.message);
@@ -1071,8 +1221,7 @@ function subscribeRealtimeGroups() {
   if (groupChannel) return;
   groupChannel = supabaseClient.channel("meenat-groups")
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "group_messages" }, (payload) => {
-      const activeGroup = document.getElementById("groupSelect").value;
-      if (payload.new && payload.new.group_id === activeGroup) onGroupChanged();
+      if (payload.new && payload.new.group_id === activeGroupId) onGroupChanged();
     }).subscribe();
 }
 
@@ -1122,6 +1271,10 @@ async function addLocalPost() {
   postBtn.disabled = false; postBtn.textContent = "Post Update";
   if (error) return alert("Error posting: " + error.message);
   input.value = ""; imgInput.value = ""; vidInput.value = "";
+  document.getElementById("photoPanel").classList.remove("open");
+  document.getElementById("videoPanel").classList.remove("open");
+  document.getElementById("photoToolBtn").classList.remove("active");
+  document.getElementById("videoToolBtn").classList.remove("active");
   await loadPosts();
 }
 
