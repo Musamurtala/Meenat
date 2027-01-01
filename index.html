@@ -9,18 +9,21 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; background: #eef3f9; color: #102642; padding-bottom: 24px; }
 header { position: sticky; top: 0; z-index: 25; background: #102642; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 10px #00000022; }
+.brand-wrap { display: flex; flex-direction: column; gap: 2px; }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: bold; letter-spacing: .5px; }
 .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #56b4ff; }
+.brand-credit { font-size: 10px; color: #bae6fd; letter-spacing: .2px; }
 .nav-actions { display: flex; gap: 8px; align-items: center; }
-.top-tabs { display: none; position: sticky; top: 54px; z-index: 20; background: #ffffff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; gap: 6px; overflow-x: auto; box-shadow: 0 2px 6px #1026420d; }
+.top-tabs { display: none; position: sticky; top: 58px; z-index: 20; background: #ffffff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; gap: 6px; overflow-x: auto; box-shadow: 0 2px 6px #1026420d; }
 .top-tabs button { flex: 1; min-width: 74px; background: #f1f5f9; color: #102642; padding: 8px 6px; font-size: 12px; border-radius: 9px; white-space: nowrap; }
 .top-tabs button.active { background: #102642; color: #ffffff; }
-.toast-banner { display: none; position: fixed; top: 104px; left: 50%; transform: translateX(-50%); z-index: 50; width: calc(100% - 24px); max-width: 500px; background: #0f172a; color: #ffffff; border-left: 5px solid #56b4ff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 25px #00000040; align-items: center; justify-content: space-between; gap: 10px; }
+.toast-banner { display: none; position: fixed; top: 108px; left: 50%; transform: translateX(-50%); z-index: 50; width: calc(100% - 24px); max-width: 500px; background: #0f172a; color: #ffffff; border-left: 5px solid #56b4ff; border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 25px #00000040; align-items: center; justify-content: space-between; gap: 10px; }
 .toast-title { font-size: 13px; font-weight: bold; color: #7cc4ff; }
 .toast-body { font-size: 13px; margin-top: 2px; }
 .hero { background: linear-gradient(160deg, #102642, #1d4270); color: white; text-align: center; padding: 54px 20px; }
 .hero h1 { font-size: 36px; margin: 0 0 8px; }
 .hero span { color: #7cc4ff; }
+.hero-credit { margin-top: 12px; font-size: 12px; color: #cbd5e1; }
 button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; border-radius: 9px; font-size: 13px; font-weight: bold; cursor: pointer; }
 .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
 .btn-outline { background: transparent; color: #ffffff; border: 2px solid #7cc4ff; }
@@ -37,6 +40,7 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .menu-btn { background: #7cc4ff; color: #102642; padding: 7px 13px; font-size: 12px; }
 .menu-backdrop { display: none; position: fixed; inset: 0; z-index: 40; background: #00000066; }
 .menu-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 290px; max-width: 88vw; background: #ffffff; padding: 18px; overflow-y: auto; box-shadow: -4px 0 20px #00000033; }
+.menu-creator { background: #f1f5f9; border-left: 3px solid #102642; padding: 8px 10px; border-radius: 8px; font-size: 12px; color: #102642; margin-bottom: 12px; }
 .menu-item { display: block; width: 100%; text-align: left; background: #f1f5f9; color: #102642; margin-bottom: 8px; padding: 11px 12px; border-radius: 10px; }
 .composer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
 .composer-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
@@ -75,12 +79,15 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .sub-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
 .sub-tabs button { flex: 1; background: #e6eef8; color: #102642; }
 .sub-tabs button.active { background: #102642; color: #fff; }
-footer { background: #102642; color: white; text-align: center; padding: 24px; margin-top: 36px; }
+footer { background: #102642; color: white; text-align: center; padding: 24px 14px; margin-top: 36px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="brand"><span class="brand-dot"></span><span>MEENAT</span></div>
+  <div class="brand-wrap">
+    <div class="brand"><span class="brand-dot"></span><span>MEENAT</span></div>
+    <div class="brand-credit">Created by Ropt. Musa Murtala Salihu</div>
+  </div>
   <div class="nav-actions">
     <button id="headerAuthBtn" class="menu-btn" onclick="showSection('login')">Sign In</button>
     <button id="menuBtn" class="menu-btn" style="display:none;" onclick="openMenu()">Menu</button>
@@ -104,10 +111,11 @@ footer { background: #102642; color: white; text-align: center; padding: 24px; m
 
 <div id="menuBackdrop" class="menu-backdrop" onclick="closeMenu()">
   <aside class="menu-drawer" onclick="event.stopPropagation()">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <strong>MEENAT Menu</strong>
       <button type="button" onclick="closeMenu()" style="background:#e2e8f0;padding:5px 10px;font-size:12px;">Close</button>
     </div>
+    <div class="menu-creator">Created by <strong>Ropt. Musa Murtala Salihu</strong></div>
     <div id="menuUserInfo" style="font-size:12px;color:#64748b;margin-bottom:12px;"></div>
 
     <button type="button" class="menu-item" onclick="menuGoTab('feed')">Feed</button>
@@ -132,6 +140,7 @@ footer { background: #102642; color: white; text-align: center; padding: 24px; m
 <section class="hero" id="home">
   <h1>Your World.<br><span>Your People.</span></h1>
   <p>Community Feed • Friends • Private & Admin Group Chat</p>
+  <div class="hero-credit">Created by Ropt. Musa Murtala Salihu</div>
   <div class="hero-actions">
     <button onclick="showSection('register')">Join MEENAT</button>
     <button class="btn-outline" onclick="showSection('login')">Sign In</button>
@@ -331,7 +340,8 @@ footer { background: #102642; color: white; text-align: center; padding: 24px; m
 <footer>
   <h3>MEENAT</h3>
   <p>Your World, Your People.</p>
-  <p>© 2026 MEENAT</p>
+  <p>Created by Ropt. Musa Murtala Salihu</p>
+  <p>© 2027 MEENAT. All rights reserved.</p>
 </footer>
 
 <script>
@@ -445,6 +455,7 @@ function handleToastClick() {
   const target = toastTarget;
   hideToast();
   if (target === "friends") switchTab("friends");
+  else if (target === "groups") { switchTab("chat"); switchChatMode("groups"); }
   else { switchTab("chat"); switchChatMode("private"); }
 }
 
@@ -627,6 +638,7 @@ async function loginUser(event) {
 }
 
 async function signOutUser() {
+  if (!confirm("Are you sure you want to logout?")) return;
   closeMenu();
   if (chatChannel) { await supabaseClient.removeChannel(chatChannel); chatChannel = null; }
   if (groupChannel) { await supabaseClient.removeChannel(groupChannel); groupChannel = null; }
@@ -672,7 +684,21 @@ function subscribeRealtimeAlerts() {
       loadFriends();
       showTopAlert("Friend Request", (f.requester_name || "Someone") + " sent you a friend request.", "friends");
     })
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "chat_group_requests" }, (payload) => {
+      const r = payload.new || {};
+      const adminGroup = groupsCache.find((g) => g.id === r.group_id && g.created_by === currentUser.id);
+      if (!adminGroup) return;
+      if (activeGroupId === r.group_id) onGroupChanged();
+      else showTopAlert("Group Join Request", (r.requester_name || "Someone") + " requested to join " + adminGroup.name + ".", "groups");
+    })
     .subscribe();
+}
+
+function scrollToHashPost() {
+  const hash = window.location.hash || "";
+  if (!hash.startsWith("#post-")) return;
+  const target = document.getElementById(hash.slice(1));
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 async function loadPosts() {
@@ -697,6 +723,7 @@ async function loadPosts() {
   likesCache = likes || [];
   commentsCache = comments || [];
   renderFilteredPosts();
+  scrollToHashPost();
 }
 
 function renderFilteredPosts() {
@@ -727,6 +754,7 @@ function renderFilteredPosts() {
     const isFriend = getAcceptedFriends().some((f) => f.id === post.user_id);
     const card = document.createElement("div");
     card.className = "card";
+    card.id = "post-" + post.id;
     card.dataset.content = post.content || "";
 
     const handle = post.username ? " @" + escapeHtml(post.username) : "";
@@ -1318,58 +1346,4 @@ async function repostPost(postId) {
 }
 
 async function editPost(postId) {
-  if (!currentUser) return;
-  const btn = document.querySelector(`button[onclick="editPost('${postId}')"]`);
-  const card = btn ? btn.closest(".card") : null;
-  const updated = prompt("Edit your post:", card ? card.dataset.content : "");
-  if (updated === null || !updated.trim()) return;
-  const { error } = await supabaseClient.from("posts").update({ content: updated.trim() }).eq("id", postId).eq("user_id", currentUser.id);
-  if (error) return alert("Error editing post: " + error.message);
-  await loadPosts();
-}
-
-async function addComment(postId) {
-  if (!currentUser) return alert("Please sign in first.");
-  const input = document.getElementById("commentInput-" + postId);
-  const text = input ? input.value.trim() : "";
-  if (!text) return;
-  const meta = currentUser.user_metadata || {};
-  const { error } = await supabaseClient.from("post_comments").insert({
-    post_id: postId, user_id: currentUser.id,
-    author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: text
-  });
-  if (error) return alert("Error commenting: " + error.message);
-  await loadPosts();
-}
-
-async function deleteComment(commentId) {
-  if (!currentUser) return;
-  const { error } = await supabaseClient.from("post_comments").delete().eq("id", commentId).eq("user_id", currentUser.id);
-  if (error) return alert("Error deleting comment: " + error.message);
-  await loadPosts();
-}
-
-async function toggleLike(postId, alreadyLiked) {
-  if (!currentUser) return alert("Please sign in first.");
-  const query = alreadyLiked
-    ? supabaseClient.from("post_likes").delete().eq("post_id", postId).eq("user_id", currentUser.id)
-    : supabaseClient.from("post_likes").insert({ post_id: postId, user_id: currentUser.id });
-  const { error } = await query;
-  if (error) return alert("Like error: " + error.message);
-  await loadPosts();
-}
-
-async function deletePost(postId) {
-  if (!currentUser) return;
-  const { error } = await supabaseClient.from("posts").delete().eq("id", postId).eq("user_id", currentUser.id);
-  if (error) return alert("Delete error: " + error.message);
-  await loadPosts();
-}
-
-supabaseClient.auth.getSession().then(({ data }) => {
-  if (data.session && data.session.user) renderUserFeed(data.session.user);
-  else showSection("home");
-});
-</script>
-</body>
-</html>
+  if (!currentUser)
