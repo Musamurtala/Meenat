@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; background: #eef3f9; color: #102642; padding-bottom: 84px; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef3f9; color: #102642; padding-bottom: 24px; }
 header { position: sticky; top: 0; z-index: 25; background: #102642; color: white; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 2px 10px #00000022; }
 .brand { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: bold; letter-spacing: .5px; }
 .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: #56b4ff; }
@@ -71,9 +71,6 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .group-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; background: #f8fafc; border-radius: 12px; margin-bottom: 8px; }
 .group-info-panel { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; margin: 8px 0; font-size: 12px; }
 .group-info-panel.open { display: block; }
-.bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #ffffff; border-top: 1px solid #cbd5e1; padding: 6px 8px; justify-content: space-around; gap: 4px; }
-.bottom-nav button { flex: 1; background: transparent; color: #475569; padding: 8px 4px; font-size: 12px; position: relative; border-radius: 10px; }
-.bottom-nav button.active { background: #e6eef8; color: #102642; }
 .count-dot { background: #dc2626; color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 10px; margin-left: 3px; }
 .sub-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
 .sub-tabs button { flex: 1; background: #e6eef8; color: #102642; }
@@ -331,13 +328,6 @@ footer { background: #102642; color: white; text-align: center; padding: 24px; m
   </div>
 </section>
 
-<nav class="bottom-nav" id="bottomNav">
-  <button id="navFeed" class="active" onclick="switchTab('feed')">Feed</button>
-  <button id="navFriends" onclick="switchTab('friends')">Friends<span id="friendBadge" class="count-dot" style="display:none;">0</span></button>
-  <button id="navChat" onclick="switchTab('chat')">Chat<span id="chatBadge" class="count-dot" style="display:none;">0</span></button>
-  <button id="navProfile" onclick="switchTab('profile')">Profile</button>
-</nav>
-
 <footer>
   <h3>MEENAT</h3>
   <p>Your World, Your People.</p>
@@ -524,7 +514,6 @@ function showSection(sectionName) {
   document.getElementById("login").style.display = (!inApp && sectionName === "login") ? "block" : "none";
   document.getElementById("appShell").style.display = inApp ? "block" : "none";
   document.getElementById("topTabs").style.display = loggedIn ? "flex" : "none";
-  document.getElementById("bottomNav").style.display = loggedIn ? "flex" : "none";
   document.getElementById("menuBtn").style.display = loggedIn ? "inline-block" : "none";
   document.getElementById("headerAuthBtn").style.display = loggedIn ? "none" : "inline-block";
   document.getElementById("composerCard").style.display = loggedIn ? "block" : "none";
@@ -542,10 +531,6 @@ function switchTab(tab) {
   document.getElementById("topChat").classList.toggle("active", tab === "chat");
   document.getElementById("topProfile").classList.toggle("active", tab === "profile");
 
-  document.getElementById("navFeed").classList.toggle("active", tab === "feed");
-  document.getElementById("navFriends").classList.toggle("active", tab === "friends");
-  document.getElementById("navChat").classList.toggle("active", tab === "chat");
-  document.getElementById("navProfile").classList.toggle("active", tab === "profile");
   if (tab === "friends" && currentUser) loadFriends();
   if (tab === "chat" && currentUser) {
     loadFriends().then(() => {
@@ -661,14 +646,10 @@ async function refreshBadges() {
   if (reqErr || msgErr) return;
   const fCount = (reqs || []).length;
   const mCount = (unread || []).length;
-  ["friendBadge", "topFriendBadge"].forEach((id) => {
-    const el = document.getElementById(id);
-    el.textContent = fCount; el.style.display = fCount ? "inline-block" : "none";
-  });
-  ["chatBadge", "topChatBadge"].forEach((id) => {
-    const el = document.getElementById(id);
-    el.textContent = mCount; el.style.display = mCount ? "inline-block" : "none";
-  });
+  const fEl = document.getElementById("topFriendBadge");
+  const mEl = document.getElementById("topChatBadge");
+  fEl.textContent = fCount; fEl.style.display = fCount ? "inline-block" : "none";
+  mEl.textContent = mCount; mEl.style.display = mCount ? "inline-block" : "none";
 }
 
 function subscribeRealtimeAlerts() {
@@ -1055,8 +1036,41 @@ async function addMemberToGroup() {
 }
 
 async function approveGroupRequest(reqId) {
-  const { error } = await supabaseClient.from("chat_group_requests").update({ status: "approved" }).eq("id", reqId);
-  if (error) return alert("Approve error: " + error.message);
+  const { data: request, error: fetchError } =
+    await supabaseClient
+      .from("chat_group_requests")
+      .select("group_id, user_id, requester_name")
+      .eq("id", reqId)
+      .eq("status", "pending")
+      .single();
+
+  if (fetchError || !request) {
+    return alert("Request not found.");
+  }
+
+  const { error: memberError } =
+    await supabaseClient
+      .from("chat_group_members")
+      .insert({
+        group_id: request.group_id,
+        user_id: request.user_id,
+        member_name: request.requester_name
+      });
+
+  if (memberError) {
+    return alert("Membership error: " + memberError.message);
+  }
+
+  const { error } = await supabaseClient
+    .from("chat_group_requests")
+    .update({ status: "approved" })
+    .eq("id", reqId);
+
+  if (error) {
+    return alert("Approval error: " + error.message);
+  }
+
+  alert("Member approved successfully!");
   await onGroupChanged();
 }
 
