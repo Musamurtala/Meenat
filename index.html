@@ -89,16 +89,16 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
     <div class="brand-credit">Created by Ropt. Musa Murtala Salihu</div>
   </div>
   <div class="nav-actions">
-    <button id="headerAuthBtn" class="menu-btn" onclick="showSection('login')">Sign In</button>
-    <button id="menuBtn" class="menu-btn" style="display:none;" onclick="openMenu()">Menu</button>
+    <button type="button" id="headerAuthBtn" class="menu-btn" onclick="showSection('login')">Sign In</button>
+    <button type="button" id="menuBtn" class="menu-btn" style="display:none;" onclick="openMenu()">Menu</button>
   </div>
 </header>
 
 <div class="top-tabs" id="topTabs">
-  <button id="topFeed" class="active" onclick="switchTab('feed')">Feed</button>
-  <button id="topFriends" onclick="switchTab('friends')">Friends<span id="topFriendBadge" class="count-dot" style="display:none;">0</span></button>
-  <button id="topChat" onclick="switchTab('chat')">Chat<span id="topChatBadge" class="count-dot" style="display:none;">0</span></button>
-  <button id="topProfile" onclick="switchTab('profile')">Profile</button>
+  <button type="button" id="topFeed" class="active" onclick="switchTab('feed')">Feed</button>
+  <button type="button" id="topFriends" onclick="switchTab('friends')">Friends<span id="topFriendBadge" class="count-dot" style="display:none;">0</span></button>
+  <button type="button" id="topChat" onclick="switchTab('chat')">Chat<span id="topChatBadge" class="count-dot" style="display:none;">0</span></button>
+  <button type="button" id="topProfile" onclick="switchTab('profile')">Profile</button>
 </div>
 
 <div id="toastBanner" class="toast-banner" onclick="handleToastClick()">
@@ -142,9 +142,9 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
   <p>Community Feed • Friends • Private & Admin Group Chat</p>
   <div class="hero-credit">Created by Ropt. Musa Murtala Salihu</div>
   <div class="hero-actions">
-    <button onclick="showSection('register')">Join MEENAT</button>
-    <button class="btn-outline" onclick="showSection('login')">Sign In</button>
-    <button class="btn-outline" onclick="openPublicFeed()">Browse Feed</button>
+    <button type="button" onclick="showSection('register')">Join MEENAT</button>
+    <button type="button" class="btn-outline" onclick="showSection('login')">Sign In</button>
+    <button type="button" class="btn-outline" onclick="openPublicFeed()">Browse Feed</button>
   </div>
 </section>
 
@@ -245,8 +245,8 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
 
   <div id="chatTab" style="display:none;">
     <div class="sub-tabs">
-      <button id="subPrivate" class="active" onclick="switchChatMode('private')">Private (Friends)</button>
-      <button id="subGroups" onclick="switchChatMode('groups')">Groups</button>
+      <button type="button" id="subPrivate" class="active" onclick="switchChatMode('private')">Private (Friends)</button>
+      <button type="button" id="subGroups" onclick="switchChatMode('groups')">Groups</button>
     </div>
 
     <div id="privateChatBox" class="card">
@@ -345,9 +345,15 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
 </footer>
 
 <script>
+window.addEventListener("error", (e) => {
+  console.error("MEENAT JS Error:", e.message);
+});
+
 const SUPABASE_URL = "https://zpaklbefgyuhgqhjeupl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Gl_7J8WBrTFXEQQZ83kvjg_wcwTKhNa";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 
 let currentUser = null;
 let allPostsCache = [];
@@ -488,7 +494,7 @@ function menuGoChat(mode) {
 }
 
 async function changePassword(source) {
-  if (!currentUser) return;
+  if (!currentUser || !supabaseClient) return;
   const isMenu = source === "menu";
   const p1 = document.getElementById(isMenu ? "menuNewPassword" : "profileNewPassword").value;
   const p2 = document.getElementById(isMenu ? "menuConfirmPassword" : "profileConfirmPassword").value;
@@ -528,6 +534,7 @@ function showSection(sectionName) {
   document.getElementById("menuBtn").style.display = loggedIn ? "inline-block" : "none";
   document.getElementById("headerAuthBtn").style.display = loggedIn ? "none" : "inline-block";
   document.getElementById("composerCard").style.display = loggedIn ? "block" : "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function switchTab(tab) {
@@ -596,7 +603,7 @@ function renderUserFeed(user) {
 }
 
 async function saveProfile() {
-  if (!currentUser) return;
+  if (!currentUser || !supabaseClient) return;
   const fullName = document.getElementById("profileName").value.trim();
   const username = document.getElementById("profileUsername").value.trim();
   const msg = document.getElementById("profileMsg");
@@ -610,6 +617,7 @@ async function saveProfile() {
 
 async function registerUser(event) {
   event.preventDefault();
+  if (!supabaseClient) return alert("Connection library failed to load. Check internet.");
   const fullName = document.getElementById("fullName").value.trim();
   const username = document.getElementById("username").value.trim();
   const email = document.getElementById("email").value.trim();
@@ -626,6 +634,7 @@ async function registerUser(event) {
 
 async function loginUser(event) {
   event.preventDefault();
+  if (!supabaseClient) return alert("Connection library failed to load. Check internet.");
   const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
   const statusMsg = document.getElementById("loginStatusMsg");
@@ -640,17 +649,19 @@ async function loginUser(event) {
 async function signOutUser() {
   if (!confirm("Are you sure you want to logout?")) return;
   closeMenu();
-  if (chatChannel) { await supabaseClient.removeChannel(chatChannel); chatChannel = null; }
-  if (groupChannel) { await supabaseClient.removeChannel(groupChannel); groupChannel = null; }
-  if (alertsChannel) { await supabaseClient.removeChannel(alertsChannel); alertsChannel = null; }
-  await supabaseClient.auth.signOut();
+  if (supabaseClient) {
+    if (chatChannel) { await supabaseClient.removeChannel(chatChannel); chatChannel = null; }
+    if (groupChannel) { await supabaseClient.removeChannel(groupChannel); groupChannel = null; }
+    if (alertsChannel) { await supabaseClient.removeChannel(alertsChannel); alertsChannel = null; }
+    await supabaseClient.auth.signOut();
+  }
   currentUser = null;
   activeGroupId = null;
   showSection("home");
 }
 
 async function refreshBadges() {
-  if (!currentUser) return;
+  if (!currentUser || !supabaseClient) return;
   const [{ data: reqs, error: reqErr }, { data: unread, error: msgErr }] = await Promise.all([
     supabaseClient.from("friendships").select("id").eq("addressee_id", currentUser.id).eq("status", "pending"),
     supabaseClient.from("messages").select("id").eq("receiver_id", currentUser.id).eq("is_read", false)
@@ -665,7 +676,7 @@ async function refreshBadges() {
 }
 
 function subscribeRealtimeAlerts() {
-  if (!currentUser || alertsChannel) return;
+  if (!currentUser || !supabaseClient || alertsChannel) return;
   alertsChannel = supabaseClient.channel("meenat-alerts-" + currentUser.id)
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `receiver_id=eq.${currentUser.id}` }, (payload) => {
       refreshBadges();
@@ -702,6 +713,7 @@ function scrollToHashPost() {
 }
 
 async function loadPosts() {
+  if (!supabaseClient) return;
   const postsList = document.getElementById("postsList");
   const { data: posts, error } = await supabaseClient
     .from("posts")
@@ -814,7 +826,7 @@ function renderFilteredPosts() {
 }
 
 async function sendFriendRequest(targetUserId, targetName) {
-  if (!currentUser || currentUser.id === targetUserId) return;
+  if (!currentUser || !supabaseClient || currentUser.id === targetUserId) return;
   const meta = currentUser.user_metadata || {};
   const myName = meta.full_name || meta.username || currentUser.email;
   const { error } = await supabaseClient.from("friendships").insert({
@@ -827,7 +839,7 @@ async function sendFriendRequest(targetUserId, targetName) {
 }
 
 async function loadFriends() {
-  if (!currentUser) return;
+  if (!currentUser || !supabaseClient) return;
   const box = document.getElementById("friendsList");
   const { data, error } = await supabaseClient.from("friendships")
     .select("*").or(`requester_id.eq.${currentUser.id},addressee_id.eq.${currentUser.id}`)
@@ -854,6 +866,7 @@ async function loadFriends() {
 }
 
 async function respondFriend(id, status) {
+  if (!supabaseClient) return;
   const { error } = await supabaseClient.from("friendships").update({ status }).eq("id", id).eq("addressee_id", currentUser.id);
   if (error) return alert("Error: " + error.message);
   await loadFriends();
@@ -880,7 +893,7 @@ function startChatWith(userId) {
 }
 
 async function loadMessages() {
-  if (!currentUser) return;
+  if (!currentUser || !supabaseClient) return;
 
   const partnerId = document.getElementById("chatPartnerSelect").value;
   const box = document.getElementById("chatMessages");
@@ -921,21 +934,16 @@ async function loadMessages() {
 
   data.forEach(m => {
     const mine = m.sender_id === currentUser.id;
-
     const bubble = document.createElement("div");
     bubble.className = "msg-bubble " + (mine ? "msg-me" : "msg-them");
-
     const label = document.createElement("div");
     label.className = "msg-label";
     label.textContent = mine ? "You" : (m.sender_name || "Friend");
-
     const content = document.createElement("div");
     content.textContent = m.content;
-
     const time = document.createElement("div");
     time.className = "msg-time";
     time.textContent = formatTime(m.created_at);
-
     bubble.append(label, content, time);
     box.appendChild(bubble);
   });
@@ -944,7 +952,7 @@ async function loadMessages() {
 }
 
 async function sendMessage() {
-  if (!currentUser) return;
+  if (!currentUser || !supabaseClient) return;
   const partnerId = document.getElementById("chatPartnerSelect").value;
   if (!getAcceptedFriends().some((f) => f.id === partnerId)) return alert("Private chat is only for accepted friends.");
   const input = document.getElementById("chatInput");
@@ -961,7 +969,7 @@ async function sendMessage() {
 }
 
 async function createGroup() {
-  if (!currentUser) return;
+  if (!currentUser || !supabaseClient) return;
   const input = document.getElementById("newGroupName");
   const name = input.value.trim();
   if (!name) return;
@@ -975,7 +983,7 @@ async function createGroup() {
 }
 
 async function loadGroups() {
-  if (!currentUser) return;
+  if (!currentUser || !supabaseClient) return;
   const container = document.getElementById("groupsListContainer");
   const [{ data: groups, error }, { data: myMemberships }] = await Promise.all([
     supabaseClient.from("chat_groups").select("id, name, created_by").order("created_at", { ascending: false }),
@@ -997,10 +1005,8 @@ async function loadGroups() {
     const isMember = isAdmin || groupMembershipsCache.includes(g.id);
     const row = document.createElement("div");
     row.className = "group-row";
-
     const info = document.createElement("div");
     info.innerHTML = `<strong>${escapeHtml(g.name)}</strong><div style="font-size:11px;color:#64748b;">${isAdmin ? "Admin" : (isMember ? "Member" : "Tap to request join")}</div>`;
-
     const btn = document.createElement("button");
     btn.type = "button";
     btn.textContent = isMember ? "Open" : "View";
@@ -1008,7 +1014,6 @@ async function loadGroups() {
       ? "background:#102642;color:#fff;padding:7px 12px;font-size:12px;"
       : "background:#dcfce7;color:#166534;padding:7px 12px;font-size:12px;";
     btn.onclick = () => openGroupRoom(g.id);
-
     row.append(info, btn);
     container.appendChild(row);
   });
@@ -1024,6 +1029,7 @@ function populateAddMemberSelect() {
 }
 
 async function openGroupRoom(groupId) {
+  if (!supabaseClient) return;
   activeGroupId = groupId;
   const group = groupsCache.find((g) => g.id === groupId);
   if (!group) {
@@ -1039,7 +1045,7 @@ async function openGroupRoom(groupId) {
 }
 
 async function requestJoinGroup() {
-  if (!currentUser || !activeGroupId) return;
+  if (!currentUser || !activeGroupId || !supabaseClient) return;
   const meta = currentUser.user_metadata || {};
   const myName = meta.full_name || meta.username || currentUser.email;
   const { error } = await supabaseClient.from("chat_group_requests")
@@ -1050,7 +1056,7 @@ async function requestJoinGroup() {
 }
 
 async function addMemberToGroup() {
-  if (!currentUser || !activeGroupId) return;
+  if (!currentUser || !activeGroupId || !supabaseClient) return;
   const select = document.getElementById("addMemberSelect");
   const userId = select.value;
   const opt = select.options[select.selectedIndex];
@@ -1064,45 +1070,29 @@ async function addMemberToGroup() {
 }
 
 async function approveGroupRequest(reqId) {
-  const { data: request, error: fetchError } =
-    await supabaseClient
-      .from("chat_group_requests")
-      .select("group_id, user_id, requester_name")
-      .eq("id", reqId)
-      .eq("status", "pending")
-      .single();
-
-  if (fetchError || !request) {
-    return alert("Request not found.");
-  }
-
-  const { error: memberError } =
-    await supabaseClient
-      .from("chat_group_members")
-      .insert({
-        group_id: request.group_id,
-        user_id: request.user_id,
-        member_name: request.requester_name
-      });
-
-  if (memberError) {
-    return alert("Membership error: " + memberError.message);
-  }
-
-  const { error } = await supabaseClient
+  if (!supabaseClient) return;
+  const { data: request, error: fetchError } = await supabaseClient
     .from("chat_group_requests")
-    .update({ status: "approved" })
-    .eq("id", reqId);
+    .select("group_id, user_id, requester_name")
+    .eq("id", reqId)
+    .eq("status", "pending")
+    .single();
+  if (fetchError || !request) return alert("Request not found.");
 
-  if (error) {
-    return alert("Approval error: " + error.message);
-  }
+  const { error: memberError } = await supabaseClient
+    .from("chat_group_members")
+    .insert({ group_id: request.group_id, user_id: request.user_id, member_name: request.requester_name });
+  if (memberError) return alert("Membership error: " + memberError.message);
+
+  const { error } = await supabaseClient.from("chat_group_requests").update({ status: "approved" }).eq("id", reqId);
+  if (error) return alert("Approval error: " + error.message);
 
   alert("Member approved successfully!");
   await onGroupChanged();
 }
 
 async function rejectGroupRequest(reqId) {
+  if (!supabaseClient) return;
   const { error } = await supabaseClient.from("chat_group_requests").update({ status: "rejected" }).eq("id", reqId);
   if (error) return alert("Reject error: " + error.message);
   await onGroupChanged();
@@ -1110,11 +1100,7 @@ async function rejectGroupRequest(reqId) {
 
 async function loadGroupRequests(groupId, isAdmin) {
   const box = document.getElementById("groupRequestsList");
-
-  if (!isAdmin || !groupId) {
-    box.innerHTML = "";
-    return;
-  }
+  if (!isAdmin || !groupId || !supabaseClient) { box.innerHTML = ""; return; }
 
   const { data, error } = await supabaseClient
     .from("chat_group_requests")
@@ -1122,41 +1108,28 @@ async function loadGroupRequests(groupId, isAdmin) {
     .eq("group_id", groupId)
     .eq("status", "pending");
 
-  if (error) {
-    box.textContent = "Unable to load requests: " + error.message;
-    return;
-  }
-
+  if (error) { box.textContent = "Unable to load requests: " + error.message; return; }
   box.innerHTML = "";
-
-  if (!data || !data.length) {
-    box.textContent = "No pending requests.";
-    return;
-  }
+  if (!data || !data.length) { box.textContent = "No pending requests."; return; }
 
   data.forEach(r => {
     const item = document.createElement("div");
     item.className = "comment-item";
     item.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;";
-
     const name = document.createElement("span");
     name.textContent = r.requester_name || "User";
-
     const actions = document.createElement("span");
     actions.style.cssText = "display:flex;gap:6px;";
-
     const accept = document.createElement("button");
     accept.type = "button";
     accept.textContent = "Accept";
     accept.style.cssText = "background:#102642;color:white;padding:4px 9px;font-size:11px;";
     accept.onclick = () => approveGroupRequest(r.id);
-
     const decline = document.createElement("button");
     decline.type = "button";
     decline.textContent = "Decline";
     decline.style.cssText = "background:#fee2e2;color:#991b1b;padding:4px 9px;font-size:11px;";
     decline.onclick = () => rejectGroupRequest(r.id);
-
     actions.append(accept, decline);
     item.append(name, actions);
     box.appendChild(item);
@@ -1165,7 +1138,7 @@ async function loadGroupRequests(groupId, isAdmin) {
 
 async function onGroupChanged() {
   const groupId = activeGroupId;
-  if (!groupId) return;
+  if (!groupId || !supabaseClient) return;
   const group = groupsCache.find((g) => g.id === groupId);
   const isAdmin = Boolean(group && currentUser && group.created_by === currentUser.id);
   document.getElementById("adminControls").style.display = isAdmin ? "block" : "none";
@@ -1191,16 +1164,8 @@ async function onGroupChanged() {
 
 async function loadGroupMessages(groupId, isMember) {
   const box = document.getElementById("groupMessagesBox");
-
-  if (!groupId) {
-    box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Select a group.</div>";
-    return;
-  }
-
-  if (!isMember || !currentUser) {
-    box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Only approved members can read and send group messages.</div>";
-    return;
-  }
+  if (!groupId || !supabaseClient) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Select a group.</div>"; return; }
+  if (!isMember || !currentUser) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Only approved members can read and send group messages.</div>"; return; }
 
   const { data, error } = await supabaseClient
     .from("group_messages")
@@ -1208,35 +1173,22 @@ async function loadGroupMessages(groupId, isMember) {
     .eq("group_id", groupId)
     .order("created_at", { ascending: true });
 
-  if (error) {
-    box.textContent = "Unable to load group messages: " + error.message;
-    return;
-  }
-
+  if (error) { box.textContent = "Unable to load group messages: " + error.message; return; }
   box.innerHTML = "";
-
-  if (!data || !data.length) {
-    box.innerHTML = "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet. Start the conversation!</div>";
-    return;
-  }
+  if (!data || !data.length) { box.innerHTML = "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet. Start the conversation!</div>"; return; }
 
   data.forEach(m => {
     const mine = m.sender_id === currentUser.id;
-
     const bubble = document.createElement("div");
     bubble.className = "msg-bubble " + (mine ? "msg-me" : "msg-them");
-
     const label = document.createElement("div");
     label.className = "msg-label";
     label.textContent = mine ? "You" : (m.sender_name || "Group member");
-
     const content = document.createElement("div");
     content.textContent = m.content;
-
     const time = document.createElement("div");
     time.className = "msg-time";
     time.textContent = formatTime(m.created_at);
-
     bubble.append(label, content, time);
     box.appendChild(bubble);
   });
@@ -1245,7 +1197,7 @@ async function loadGroupMessages(groupId, isMember) {
 }
 
 async function sendGroupMessage() {
-  if (!currentUser || !activeGroupId) return;
+  if (!currentUser || !activeGroupId || !supabaseClient) return;
   const input = document.getElementById("groupInput");
   const content = input.value.trim();
   if (!content) return;
@@ -1260,7 +1212,7 @@ async function sendGroupMessage() {
 }
 
 function subscribeRealtimeGroups() {
-  if (groupChannel) return;
+  if (!supabaseClient || groupChannel) return;
   groupChannel = supabaseClient.channel("meenat-groups")
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "group_messages" }, (payload) => {
       if (payload.new && payload.new.group_id === activeGroupId) onGroupChanged();
@@ -1268,7 +1220,7 @@ function subscribeRealtimeGroups() {
 }
 
 async function addLocalPost() {
-  if (!currentUser) return alert("Please sign in first.");
+  if (!currentUser || !supabaseClient) return alert("Please sign in first.");
   const input = document.getElementById("postInput");
   const catInput = document.getElementById("postCategory");
   const imgInput = document.getElementById("postImage");
@@ -1280,12 +1232,8 @@ async function addLocalPost() {
   const vidFile = vidInput.files && vidInput.files[0];
   if (!text && !imgFile && !vidFile) return;
 
-  if (imgFile && !imgFile.type.startsWith("image/")) {
-    return alert("Please select a valid image.");
-  }
-  if (vidFile && !["video/mp4", "video/webm"].includes(vidFile.type)) {
-    return alert("Only MP4 and WEBM videos are allowed.");
-  }
+  if (imgFile && !imgFile.type.startsWith("image/")) return alert("Please select a valid image.");
+  if (vidFile && !["video/mp4", "video/webm"].includes(vidFile.type)) return alert("Only MP4 and WEBM videos are allowed.");
   if (imgFile && imgFile.size > 5 * 1024 * 1024) return alert("Photo must be 5MB or smaller.");
   if (vidFile && vidFile.size > 25 * 1024 * 1024) return alert("Video must be 25MB or smaller.");
 
@@ -1323,7 +1271,7 @@ async function addLocalPost() {
 async function sharePost(postId) {
   const post = allPostsCache.find((p) => p.id === postId);
   if (!post) return;
-  const shareUrl = `https://musamurtala.github.io/Meenat/#post-${postId}`;
+  const shareUrl = `${window.location.origin}${window.location.pathname}#post-${postId}`;
   const text = `${post.author_name}: ${post.content || ""}`.trim();
   if (navigator.share) { try { await navigator.share({ title: "MEENAT", text, url: shareUrl }); return; } catch {} }
   if (navigator.clipboard) {
@@ -1332,7 +1280,7 @@ async function sharePost(postId) {
 }
 
 async function repostPost(postId) {
-  if (!currentUser) return;
+  if (!currentUser || !supabaseClient) return;
   const post = allPostsCache.find((p) => p.id === postId);
   if (!post) return;
   const meta = currentUser.user_metadata || {};
@@ -1346,4 +1294,65 @@ async function repostPost(postId) {
 }
 
 async function editPost(postId) {
-  if (!currentUser)
+  if (!currentUser || !supabaseClient) return;
+  const btn = document.querySelector(`button[onclick="editPost('${postId}')"]`);
+  const card = btn ? btn.closest(".card") : null;
+  const updated = prompt("Edit your post:", card ? card.dataset.content : "");
+  if (updated === null || !updated.trim()) return;
+  const { error } = await supabaseClient.from("posts").update({ content: updated.trim() }).eq("id", postId).eq("user_id", currentUser.id);
+  if (error) return alert("Error editing post: " + error.message);
+  await loadPosts();
+}
+
+async function addComment(postId) {
+  if (!currentUser || !supabaseClient) return alert("Please sign in first.");
+  const input = document.getElementById("commentInput-" + postId);
+  const text = input ? input.value.trim() : "";
+  if (!text) return;
+  const meta = currentUser.user_metadata || {};
+  const { error } = await supabaseClient.from("post_comments").insert({
+    post_id: postId, user_id: currentUser.id,
+    author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: text
+  });
+  if (error) return alert("Error commenting: " + error.message);
+  await loadPosts();
+}
+
+async function deleteComment(commentId) {
+  if (!currentUser || !supabaseClient) return;
+  if (!confirm("Are you sure you want to delete this comment?")) return;
+  const { error } = await supabaseClient.from("post_comments").delete().eq("id", commentId).eq("user_id", currentUser.id);
+  if (error) return alert("Error deleting comment: " + error.message);
+  await loadPosts();
+}
+
+async function toggleLike(postId, alreadyLiked) {
+  if (!currentUser || !supabaseClient) return alert("Please sign in first.");
+  const query = alreadyLiked
+    ? supabaseClient.from("post_likes").delete().eq("post_id", postId).eq("user_id", currentUser.id)
+    : supabaseClient.from("post_likes").insert({ post_id: postId, user_id: currentUser.id });
+  const { error } = await query;
+  if (error) return alert("Like error: " + error.message);
+  await loadPosts();
+}
+
+async function deletePost(postId) {
+  if (!currentUser || !supabaseClient) return;
+  if (!confirm("Are you sure you want to delete this post?")) return;
+  const { error } = await supabaseClient.from("posts").delete().eq("id", postId).eq("user_id", currentUser.id);
+  if (error) return alert("Delete error: " + error.message);
+  await loadPosts();
+}
+
+window.addEventListener("hashchange", scrollToHashPost);
+
+showSection("home");
+if (supabaseClient) {
+  supabaseClient.auth.getSession().then(({ data }) => {
+    if (data && data.session && data.session.user) renderUserFeed(data.session.user);
+    else loadPosts();
+  }).catch(() => loadPosts());
+}
+</script>
+</body>
+</html>
