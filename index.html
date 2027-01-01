@@ -50,9 +50,11 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .comment-row input { flex: 1; padding: 8px 10px; margin: 0; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 13px; }
 .comment-row button { padding: 8px 12px; font-size: 13px; background: #102642; color: #fff; }
 .chat-box { max-height: 300px; overflow-y: auto; background: #f8fafc; padding: 12px; border-radius: 12px; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
-.msg-bubble { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 13px; }
+.msg-bubble { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
 .msg-me { align-self: flex-end; background: #102642; color: #fff; }
 .msg-them { align-self: flex-start; background: #e2e8f0; color: #102642; }
+.msg-label { font-size: 11px; font-weight: bold; margin-bottom: 2px; opacity: .85; }
+.msg-time { font-size: 10px; opacity: .75; margin-top: 3px; }
 .bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: #ffffff; border-top: 1px solid #cbd5e1; padding: 6px 8px; justify-content: space-around; gap: 4px; }
 .bottom-nav button { flex: 1; background: transparent; color: #475569; padding: 8px 4px; font-size: 12px; position: relative; border-radius: 10px; }
 .bottom-nav button.active { background: #e6eef8; color: #102642; }
@@ -172,7 +174,7 @@ footer { background: #102642; color: white; text-align: center; padding: 24px; m
       <label style="font-size:12px;color:#64748b;">Photo (max 5MB):</label>
       <input type="file" id="postImage" accept="image/*">
       <label style="font-size:12px;color:#64748b;">Video (max 25MB, MP4/WEBM):</label>
-      <input type="file" id="postVideo" accept="video/*">
+      <input type="file" id="postVideo" accept="video/mp4,video/webm">
       <button type="button" id="postBtn" class="primary-btn" onclick="addLocalPost()">Post Update</button>
     </div>
 
@@ -232,7 +234,7 @@ footer { background: #102642; color: white; text-align: center; padding: 24px; m
 
         <div id="adminControls" style="display:none;background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:10px;">
           <div style="font-size:12px;font-weight:bold;margin-bottom:6px;">Pending Join Requests</div>
-          <div id="groupRequestsList" style="margin-bottom:8px;"></div>
+          <div id="groupRequestsList" style="margin-bottom:8px;font-size:12px;color:#64748b;"></div>
           <div class="comment-row" style="margin-top:0;">
             <select id="addMemberSelect" style="margin:0;"></select>
             <button type="button" onclick="addMemberToGroup()">Add Friend</button>
@@ -541,10 +543,11 @@ async function signOutUser() {
 
 async function refreshBadges() {
   if (!currentUser) return;
-  const [{ data: reqs }, { data: unread }] = await Promise.all([
+  const [{ data: reqs, error: reqErr }, { data: unread, error: msgErr }] = await Promise.all([
     supabaseClient.from("friendships").select("id").eq("addressee_id", currentUser.id).eq("status", "pending"),
     supabaseClient.from("messages").select("id").eq("receiver_id", currentUser.id).eq("is_read", false)
   ]);
+  if (reqErr || msgErr) return;
   const fCount = (reqs || []).length;
   const mCount = (unread || []).length;
   const fEl = document.getElementById("friendBadge");
@@ -753,21 +756,65 @@ function startChatWith(userId) {
 
 async function loadMessages() {
   if (!currentUser) return;
+
   const partnerId = document.getElementById("chatPartnerSelect").value;
   const box = document.getElementById("chatMessages");
-  if (!partnerId) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Accept a friend request to start private chat.</div>"; return; }
-  await supabaseClient.from("messages").update({ is_read: true })
-    .eq("sender_id", partnerId).eq("receiver_id", currentUser.id).eq("is_read", false);
+
+  if (!partnerId) {
+    box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Accept a friend request to start private chat.</div>";
+    return;
+  }
+
+  const { error: readError } = await supabaseClient
+    .from("messages")
+    .update({ is_read: true })
+    .eq("sender_id", partnerId)
+    .eq("receiver_id", currentUser.id)
+    .eq("is_read", false);
+
+  if (readError) console.error("Read receipt error:", readError);
+
   refreshBadges();
-  const { data, error } = await supabaseClient.from("messages")
-    .select("id, sender_id, receiver_id, sender_name, content, created_at")
+
+  const { data, error } = await supabaseClient
+    .from("messages")
+    .select("id, sender_id, receiver_id, sender_name, content, created_at, is_read")
     .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`)
     .order("created_at", { ascending: true });
-  if (error) { box.innerHTML = "<div style='color:crimson;font-size:13px;'>" + escapeHtml(error.message) + "</div>"; return; }
-  box.innerHTML = (data || []).map((m) => {
+
+  if (error) {
+    box.textContent = "Unable to load messages: " + error.message;
+    return;
+  }
+
+  box.innerHTML = "";
+
+  if (!data || !data.length) {
+    box.innerHTML = "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet. Start a conversation!</div>";
+    return;
+  }
+
+  data.forEach(m => {
     const mine = m.sender_id === currentUser.id;
-    return `<div class="msg-bubble ${mine ? "msg-me" : "msg-them"}"><div>${escapeHtml(m.content)}</div><div style="font-size:10px;opacity:.75;margin-top:3px;">${escapeHtml(formatTime(m.created_at))}</div></div>`;
-  }).join("");
+
+    const bubble = document.createElement("div");
+    bubble.className = "msg-bubble " + (mine ? "msg-me" : "msg-them");
+
+    const label = document.createElement("div");
+    label.className = "msg-label";
+    label.textContent = mine ? "You" : (m.sender_name || "Friend");
+
+    const content = document.createElement("div");
+    content.textContent = m.content;
+
+    const time = document.createElement("div");
+    time.className = "msg-time";
+    time.textContent = formatTime(m.created_at);
+
+    bubble.append(label, content, time);
+    box.appendChild(bubble);
+  });
+
   box.scrollTop = box.scrollHeight;
 }
 
@@ -796,9 +843,6 @@ async function createGroup() {
   const { data: group, error } = await supabaseClient.from("chat_groups")
     .insert({ name, created_by: currentUser.id }).select("id, name, created_by").single();
   if (error) return alert("Group error: " + error.message);
-  const meta = currentUser.user_metadata || {};
-  const myName = meta.full_name || meta.username || currentUser.email;
-  await supabaseClient.from("chat_group_members").insert({ group_id: group.id, user_id: currentUser.id, member_name: myName });
   input.value = "";
   await loadGroups();
   document.getElementById("groupSelect").value = group.id;
@@ -859,35 +903,71 @@ async function addMemberToGroup() {
   await onGroupChanged();
 }
 
-async function approveGroupRequest(reqId, groupId, userId, requesterName) {
-  const { error: memErr } = await supabaseClient.from("chat_group_members")
-    .insert({ group_id: groupId, user_id: userId, member_name: requesterName });
-  if (memErr && !memErr.message.includes("duplicate")) return alert("Approve error: " + memErr.message);
-  await supabaseClient.from("chat_group_requests").update({ status: "approved" }).eq("id", reqId);
+async function approveGroupRequest(reqId) {
+  const { error } = await supabaseClient.from("chat_group_requests").update({ status: "approved" }).eq("id", reqId);
+  if (error) return alert("Approve error: " + error.message);
   await onGroupChanged();
 }
 
 async function rejectGroupRequest(reqId) {
-  await supabaseClient.from("chat_group_requests").update({ status: "rejected" }).eq("id", reqId);
+  const { error } = await supabaseClient.from("chat_group_requests").update({ status: "rejected" }).eq("id", reqId);
+  if (error) return alert("Reject error: " + error.message);
   await onGroupChanged();
 }
 
 async function loadGroupRequests(groupId, isAdmin) {
   const box = document.getElementById("groupRequestsList");
-  if (!isAdmin || !groupId) { box.innerHTML = ""; return; }
-  const { data } = await supabaseClient.from("chat_group_requests")
-    .select("id, user_id, requester_name, status").eq("group_id", groupId).eq("status", "pending");
-  const reqs = data || [];
-  if (!reqs.length) { box.innerHTML = "<div style='font-size:12px;color:#64748b;'>No pending requests.</div>"; return; }
-  box.innerHTML = reqs.map((r) => `
-    <div class="comment-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <span>${escapeHtml(r.requester_name)}</span>
-      <span style="display:flex;gap:6px;">
-        <button type="button" onclick="approveGroupRequest('${r.id}','${groupId}','${r.user_id}','${escapeHtml(r.requester_name)}')" style="background:#102642;color:#fff;padding:4px 9px;font-size:11px;">Accept</button>
-        <button type="button" onclick="rejectGroupRequest('${r.id}')" style="background:#fee2e2;color:#991b1b;padding:4px 9px;font-size:11px;">Decline</button>
-      </span>
-    </div>
-  `).join("");
+
+  if (!isAdmin || !groupId) {
+    box.innerHTML = "";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("chat_group_requests")
+    .select("id, user_id, requester_name, status")
+    .eq("group_id", groupId)
+    .eq("status", "pending");
+
+  if (error) {
+    box.textContent = "Unable to load requests: " + error.message;
+    return;
+  }
+
+  box.innerHTML = "";
+
+  if (!data || !data.length) {
+    box.textContent = "No pending requests.";
+    return;
+  }
+
+  data.forEach(r => {
+    const item = document.createElement("div");
+    item.className = "comment-item";
+    item.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;";
+
+    const name = document.createElement("span");
+    name.textContent = r.requester_name || "User";
+
+    const actions = document.createElement("span");
+    actions.style.cssText = "display:flex;gap:6px;";
+
+    const accept = document.createElement("button");
+    accept.type = "button";
+    accept.textContent = "Accept";
+    accept.style.cssText = "background:#102642;color:white;padding:4px 9px;font-size:11px;";
+    accept.onclick = () => approveGroupRequest(r.id);
+
+    const decline = document.createElement("button");
+    decline.type = "button";
+    decline.textContent = "Decline";
+    decline.style.cssText = "background:#fee2e2;color:#991b1b;padding:4px 9px;font-size:11px;";
+    decline.onclick = () => rejectGroupRequest(r.id);
+
+    actions.append(accept, decline);
+    item.append(name, actions);
+    box.appendChild(item);
+  });
 }
 
 async function onGroupChanged() {
@@ -900,7 +980,7 @@ async function onGroupChanged() {
     ? await supabaseClient.from("chat_group_members").select("user_id, member_name").eq("group_id", groupId)
     : { data: [] };
   currentGroupMembers = members || [];
-  const isMember = Boolean(currentUser && currentGroupMembers.some((m) => m.user_id === currentUser.id));
+  const isMember = Boolean(currentUser && (isAdmin || currentGroupMembers.some((m) => m.user_id === currentUser.id)));
 
   document.getElementById("joinGroupBtn").style.display = (!groupId || isMember) ? "none" : "inline-block";
   document.getElementById("groupComposerRow").style.display = isMember ? "flex" : "none";
@@ -918,16 +998,56 @@ async function onGroupChanged() {
 
 async function loadGroupMessages(groupId, isMember) {
   const box = document.getElementById("groupMessagesBox");
-  if (!groupId) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Create or select a group.</div>"; return; }
-  if (!isMember) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Only approved members can read/send group messages.</div>"; return; }
-  const { data, error } = await supabaseClient.from("group_messages")
+
+  if (!groupId) {
+    box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Create or select a group.</div>";
+    return;
+  }
+
+  if (!isMember || !currentUser) {
+    box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Only approved members can read and send group messages.</div>";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("group_messages")
     .select("id, sender_id, sender_name, content, created_at")
-    .eq("group_id", groupId).order("created_at", { ascending: true });
-  if (error) { box.innerHTML = "<div style='color:crimson;font-size:13px;'>" + escapeHtml(error.message) + "</div>"; return; }
-  box.innerHTML = (data || []).map((m) => {
+    .eq("group_id", groupId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    box.textContent = "Unable to load group messages: " + error.message;
+    return;
+  }
+
+  box.innerHTML = "";
+
+  if (!data || !data.length) {
+    box.innerHTML = "<div style='text-align:center;color:#64748b;font-size:13px;'>No group messages yet. Start the conversation!</div>";
+    return;
+  }
+
+  data.forEach(m => {
     const mine = m.sender_id === currentUser.id;
-    return `<div class="msg-bubble ${mine ? "msg-me" : "msg-them"}">${mine ? "" : `<div style="font-size:11px;font-weight:bold;margin-bottom:2px;">${escapeHtml(m.sender_name)}</div>`}<div>${escapeHtml(m.content)}</div><div style="font-size:10px;opacity:.75;margin-top:3px;">${escapeHtml(formatTime(m.created_at))}</div></div>`;
-  }).join("");
+
+    const bubble = document.createElement("div");
+    bubble.className = "msg-bubble " + (mine ? "msg-me" : "msg-them");
+
+    const label = document.createElement("div");
+    label.className = "msg-label";
+    label.textContent = mine ? "You" : (m.sender_name || "Group member");
+
+    const content = document.createElement("div");
+    content.textContent = m.content;
+
+    const time = document.createElement("div");
+    time.className = "msg-time";
+    time.textContent = formatTime(m.created_at);
+
+    bubble.append(label, content, time);
+    box.appendChild(bubble);
+  });
+
   box.scrollTop = box.scrollHeight;
 }
 
@@ -968,6 +1088,13 @@ async function addLocalPost() {
   const imgFile = imgInput.files && imgInput.files[0];
   const vidFile = vidInput.files && vidInput.files[0];
   if (!text && !imgFile && !vidFile) return;
+
+  if (imgFile && !imgFile.type.startsWith("image/")) {
+    return alert("Please select a valid image.");
+  }
+  if (vidFile && !["video/mp4", "video/webm"].includes(vidFile.type)) {
+    return alert("Only MP4 and WEBM videos are allowed.");
+  }
   if (imgFile && imgFile.size > 5 * 1024 * 1024) return alert("Photo must be 5MB or smaller.");
   if (vidFile && vidFile.size > 25 * 1024 * 1024) return alert("Video must be 25MB or smaller.");
 
@@ -1004,7 +1131,9 @@ async function sharePost(postId) {
   const shareUrl = `https://musamurtala.github.io/Meenat/#post-${postId}`;
   const text = `${post.author_name}: ${post.content || ""}`.trim();
   if (navigator.share) { try { await navigator.share({ title: "MEENAT", text, url: shareUrl }); return; } catch {} }
-  if (navigator.clipboard) { await navigator.clipboard.writeText(shareUrl); alert("Link copied!"); }
+  if (navigator.clipboard) {
+    try { await navigator.clipboard.writeText(shareUrl); alert("Link copied!"); } catch {}
+  }
 }
 
 async function repostPost(postId) {
