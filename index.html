@@ -57,20 +57,18 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .badge-pill { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-weight: bold; margin-left: 6px; }
 .sponsor-pill { background: #fef3c7; color: #92400e; }
 .creator-pill { background: #dcfce7; color: #166534; }
-.qa-pill { background: #ede9fe; color: #5b21b6; }
-.best-pill { background: #d1fae5; color: #065f46; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin-left: 6px; font-weight: bold; }
 .post-media { width: 100%; max-height: 390px; border-radius: 12px; margin-top: 10px; background: #000; }
 .post-img { object-fit: cover; }
 .meta-time { color: #64748b; font-size: 12px; margin-top: 2px; }
 .shared-tag { background: #eef2ff; color: #1e3a8a; font-size: 12px; padding: 5px 8px; border-radius: 8px; margin-bottom: 8px; }
 .comments-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e2e8f0; }
 .comment-item { background: #f8fafc; padding: 8px 10px; border-radius: 9px; margin-bottom: 7px; font-size: 13px; }
-.comment-item.best-answer { border-left: 4px solid #059669; background: #ecfdf5; }
-.comment-row { display: flex; gap: 6px; margin-top: 8px; }
-.comment-row input { flex: 1; padding: 9px 12px; margin: 0; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 13px; }
+.comment-row { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+.comment-row input[type="text"] { flex: 1; padding: 9px 12px; margin: 0; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 13px; }
 .comment-row button { padding: 9px 14px; font-size: 13px; background: #102642; color: #fff; border-radius: 999px; }
-.chat-box { height: 54vh; min-height: 280px; max-height: 520px; overflow-y: auto; background: #e7eef6; padding: 12px; border-radius: 12px; margin: 8px 0; display: flex; flex-direction: column; gap: 8px; }
+.chat-box { height: 52vh; min-height: 260px; max-height: 500px; overflow-y: auto; background: #e7eef6; padding: 12px; border-radius: 12px; margin: 8px 0; display: flex; flex-direction: column; gap: 8px; }
 .msg-bubble { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 13px; white-space: pre-wrap; word-break: break-word; }
+.msg-img { width: 100%; max-width: 240px; border-radius: 9px; margin-top: 6px; display: block; }
 .msg-me { align-self: flex-end; background: #102642; color: #fff; }
 .msg-them { align-self: flex-start; background: #ffffff; color: #102642; box-shadow: 0 1px 3px #10264214; }
 .msg-label { font-size: 11px; font-weight: bold; margin-bottom: 2px; opacity: .85; }
@@ -78,25 +76,25 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .wa-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
 .wa-title { font-size: 15px; font-weight: bold; }
 .wa-sub { font-size: 11px; color: #0369a1; font-weight: bold; }
-.group-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; background: #f8fafc; border-radius: 12px; margin-bottom: 8px; }
+.group-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 12px; background: #f8fafc; border-radius: 12px; margin-bottom: 8px; cursor: pointer; }
 .group-info-panel { display: none; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; margin: 8px 0; font-size: 12px; }
 .group-info-panel.open { display: block; }
 .count-dot { background: #dc2626; color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 10px; margin-left: 3px; }
 .sub-tabs { display: flex; gap: 8px; margin-bottom: 10px; }
 .sub-tabs button { flex: 1; background: #e6eef8; color: #102642; }
 .sub-tabs button.active { background: #102642; color: #fff; }
-.stories-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0; align-items: center; }
-.story-item { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 68px; cursor: pointer; }
-.story-ring { width: 58px; height: 58px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #102642, #56b4ff); display: flex; align-items: center; justify-content: center; }
-.story-ring.add { background: #e2e8f0; color: #102642; font-size: 24px; font-weight: bold; }
-.story-avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0f172a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; }
-.story-label { font-size: 11px; max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.status-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0; align-items: center; }
+.status-item { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 68px; cursor: pointer; }
+.status-ring { width: 58px; height: 58px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #059669, #34d399); display: flex; align-items: center; justify-content: center; }
+.status-ring.add { background: #e2e8f0; color: #102642; font-size: 24px; font-weight: bold; }
+.avatar-img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #102642; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; flex-shrink: 0; }
+.avatar-lg { width: 84px; height: 84px; font-size: 24px; }
+.status-label { font-size: 11px; max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
 .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: #000000b8; align-items: center; justify-content: center; padding: 14px; }
 .modal-backdrop.open { display: flex; }
 .modal-card { background: #ffffff; color: #102642; width: 100%; max-width: 440px; border-radius: 16px; padding: 14px; max-height: 90vh; overflow-y: auto; }
-.poll-opt-btn { width: 100%; text-align: left; background: #f1f5f9; color: #102642; padding: 9px 12px; border-radius: 10px; margin-bottom: 6px; position: relative; overflow: hidden; border: 1px solid #cbd5e1; }
-.poll-opt-btn.voted { border-color: #102642; background: #dbeafe; }
-.poll-bar { height: 6px; border-radius: 999px; background: #102642; margin-top: 5px; }
+.status-text-box { background: #0f172a; color: #fff; border-radius: 14px; padding: 36px 20px; text-align: center; font-size: 18px; min-height: 180px; display: flex; align-items: center; justify-content: center; }
+.fab-btn { position: fixed; right: 18px; bottom: 22px; z-index: 30; width: 54px; height: 54px; border-radius: 50%; background: #059669; color: #fff; font-size: 24px; box-shadow: 0 8px 20px #00000038; display: none; }
 footer { background: #102642; color: white; text-align: center; padding: 24px 14px; margin-top: 36px; }
 </style>
 </head>
@@ -136,11 +134,12 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
     <div class="menu-creator">Created by <strong>Ropt. Musa Murtala Salihu</strong></div>
     <div id="menuUserInfo" style="font-size:12px;color:#64748b;margin-bottom:12px;"></div>
 
-    <button type="button" class="menu-item" onclick="menuGoTab('feed')">Feed</button>
+    <button type="button" class="menu-item" onclick="menuGoTab('feed')">Feed & Status</button>
     <button type="button" class="menu-item" onclick="menuGoTab('friends')">Friends & Requests</button>
     <button type="button" class="menu-item" onclick="menuGoChat('private')">Private Chat</button>
     <button type="button" class="menu-item" onclick="menuGoChat('groups')">Group Chats</button>
-    <button type="button" class="menu-item" onclick="menuGoTab('profile')">Edit Profile & Badges</button>
+    <button type="button" class="menu-item" onclick="menuGoTab('profile')">Profile & Photo</button>
+    <button type="button" class="menu-item" onclick="closeMenu(); openStatusUpload();">Post WhatsApp Status</button>
     <button type="button" class="menu-item" id="notifPermBtn" onclick="enableBrowserNotifications()">Enable Phone Alerts</button>
 
     <hr style="border:none;border-top:1px solid #e2e8f0;margin:12px 0;">
@@ -155,57 +154,44 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
   </aside>
 </div>
 
-<!-- STORY UPLOAD MODAL -->
-<div id="storyUploadModal" class="modal-backdrop" onclick="closeStoryUpload()">
+<!-- WHATSAPP-STYLE STATUS UPLOAD MODAL -->
+<div id="statusUploadModal" class="modal-backdrop" onclick="closeStatusUpload()">
   <div class="modal-card" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong>Post 24h Story</strong>
-      <button type="button" onclick="closeStoryUpload()" style="background:#e2e8f0;padding:5px 10px;font-size:12px;">Close</button>
+      <strong>My Status (24h)</strong>
+      <button type="button" onclick="closeStatusUpload()" style="background:#e2e8f0;padding:5px 10px;font-size:12px;">Close</button>
     </div>
-    <input type="file" id="storyFile" accept="image/*,video/mp4,video/webm">
-    <input type="text" id="storyCaption" placeholder="Caption (optional)">
-    <button type="button" id="storyUploadBtn" class="primary-btn" onclick="uploadStory()">Publish Story</button>
+    <input type="file" id="statusFile" accept="image/*,video/mp4,video/webm">
+    <textarea id="statusCaption" rows="3" placeholder="Type a status update or caption..."></textarea>
+    <button type="button" id="statusUploadBtn" class="primary-btn" onclick="uploadStatus()">Post Status</button>
   </div>
 </div>
 
-<!-- STORY VIEWER MODAL -->
-<div id="storyViewerModal" class="modal-backdrop" onclick="closeStoryViewer()">
+<!-- STATUS VIEWER MODAL -->
+<div id="statusViewerModal" class="modal-backdrop" onclick="closeStatusViewer()">
   <div class="modal-card" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <div>
-        <strong id="storyViewerAuthor">Story</strong>
-        <div id="storyViewerTime" style="font-size:11px;color:#64748b;"></div>
+        <strong id="statusViewerAuthor">Status</strong>
+        <div id="statusViewerTime" style="font-size:11px;color:#64748b;"></div>
       </div>
-      <button type="button" onclick="closeStoryViewer()" style="background:#e2e8f0;padding:5px 10px;font-size:12px;">Close</button>
+      <button type="button" onclick="closeStatusViewer()" style="background:#e2e8f0;padding:5px 10px;font-size:12px;">Close</button>
     </div>
-    <div id="storyViewerMedia"></div>
-    <p id="storyViewerCaption" style="margin:8px 0;font-size:13px;"></p>
+    <div id="statusViewerMedia"></div>
+    <p id="statusViewerCaption" style="margin:8px 0;font-size:13px;"></p>
     <div style="display:flex;gap:8px;margin-bottom:8px;">
-      <button type="button" class="tool-btn" onclick="reactStory('❤️')">❤️ Love</button>
-      <button type="button" class="tool-btn" onclick="reactStory('👍')">👍 Like</button>
-      <button type="button" class="tool-btn" onclick="reactStory('😂')">😂 Haha</button>
+      <button type="button" class="tool-btn" onclick="reactStatus('❤️')">❤️ Love</button>
+      <button type="button" class="tool-btn" onclick="reactStatus('👍')">👍 Like</button>
+      <button type="button" class="tool-btn" onclick="reactStatus('😂')">😂 Haha</button>
     </div>
-    <div id="storyReactionSummary" style="font-size:12px;color:#475569;margin-bottom:8px;"></div>
-    <div id="storyViewersBox" style="font-size:12px;color:#0369a1;"></div>
-  </div>
-</div>
-
-<!-- COLLECTION PICKER MODAL -->
-<div id="collectionModal" class="modal-backdrop" onclick="closeCollectionModal()">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <strong>Save to Collection</strong>
-      <button type="button" onclick="closeCollectionModal()" style="background:#e2e8f0;padding:5px 10px;font-size:12px;">Close</button>
-    </div>
-    <select id="collectionSelect"></select>
-    <input type="text" id="newCollectionName" placeholder="Or new folder (e.g. Education, Optical & Web)">
-    <button type="button" class="primary-btn" onclick="confirmSaveToCollection()">Save Post</button>
+    <div id="statusReactionSummary" style="font-size:12px;color:#475569;margin-bottom:8px;"></div>
+    <div id="statusViewersBox" style="font-size:12px;color:#059669;"></div>
   </div>
 </div>
 
 <section class="hero" id="home">
   <h1>Your World.<br><span>Your People.</span></h1>
-  <p>Stories • Polls • Q&A • Collections • Friends • Chat</p>
+  <p>Status Updates • Feed • Friends • Private & Group Photo Chat</p>
   <div class="hero-credit">Created by Ropt. Musa Murtala Salihu</div>
   <div class="hero-actions">
     <button type="button" onclick="showSection('register')">Join MEENAT</button>
@@ -216,9 +202,9 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
 
 <section class="features" id="features">
   <h2>Why MEENAT</h2>
-  <div class="card"><h3>Stories & Polls</h3><p>24-hour stories with reactions and live community polls.</p></div>
-  <div class="card"><h3>Q&A & Collections</h3><p>Ask questions, mark Best Answer, and organize saved folders.</p></div>
-  <div class="card"><h3>Friends & Groups</h3><p>Friends-only DM and admin-controlled group chats.</p></div>
+  <div class="card"><h3>WhatsApp-Style Status</h3><p>Share 24-hour photo or text updates with views and reactions.</p></div>
+  <div class="card"><h3>Group Photo Chat</h3><p>Send photos directly inside group chats with approved members.</p></div>
+  <div class="card"><h3>Custom Profiles</h3><p>Upload your profile photo and manage your account easily.</p></div>
 </section>
 
 <section id="register" class="auth-box">
@@ -246,7 +232,7 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
     <input type="email" id="loginEmail" placeholder="Your email" required>
     <label for="loginPassword">Password</label>
     <input type="password" id="loginPassword" placeholder="Your password" required>
-    <button type="button" id="loginBtn" class="primary-btn" onclick="document.querySelector('#login form').requestSubmit()">Sign In</button>
+    <button type="submit" id="loginBtn" class="primary-btn">Sign In</button>
   </form>
   <div id="loginStatusMsg" class="status-msg"></div>
   <button type="button" class="secondary-btn" onclick="showSection('register')">Need an account? Join MEENAT</button>
@@ -255,30 +241,29 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
 
 <section id="appShell">
   <div id="feedTab">
-    <!-- STORIES STRIP -->
+    <!-- WHATSAPP STATUS STRIP -->
     <div class="card" style="padding:10px 12px;">
-      <div class="stories-strip" id="storiesStrip"></div>
+      <div style="font-size:12px;font-weight:bold;color:#059669;margin-bottom:6px;">Status Updates (24h)</div>
+      <div class="status-strip" id="statusStrip"></div>
     </div>
 
     <!-- COMPOSER -->
     <div id="composerCard" class="card">
       <div class="composer-head">
-        <div>
-          <strong id="welcomeUser" style="font-size:15px;">Welcome to MEENAT</strong>
-          <div id="userMeta" style="color:#64748b;font-size:12px;"></div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div id="headerAvatarBox"></div>
+          <div>
+            <strong id="welcomeUser" style="font-size:15px;">Welcome to MEENAT</strong>
+            <div id="userMeta" style="color:#64748b;font-size:12px;"></div>
+          </div>
         </div>
         <button type="button" class="tool-btn" id="toggleComposerBtn" onclick="toggleComposer()">Hide</button>
       </div>
       <div id="composerBody">
-        <textarea id="postInput" rows="2" placeholder="Share a moment, thought, or ask a question..."></textarea>
+        <textarea id="postInput" rows="2" placeholder="Share a moment or thought..."></textarea>
         <div class="composer-tools">
-          <select id="postTypeSelect" style="width:auto;margin:0;padding:6px 10px;font-size:12px;">
-            <option value="post">Post</option>
-            <option value="question">Q&A Question</option>
-          </select>
           <button type="button" class="tool-btn" id="photoToolBtn" onclick="toggleMediaPanel('photo')">+ Photo</button>
           <button type="button" class="tool-btn" id="videoToolBtn" onclick="toggleMediaPanel('video')">+ Video</button>
-          <button type="button" class="tool-btn" id="pollToolBtn" onclick="toggleMediaPanel('poll')">+ Poll</button>
           <select id="postCategory" style="width:auto;margin:0;padding:6px 10px;font-size:12px;">
             <option value="General">General</option>
             <option value="Education">Education</option>
@@ -294,31 +279,21 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
           <input type="file" id="postVideo" accept="video/mp4,video/webm" style="margin:0 0 4px;">
           <div class="file-hint">MP4 / WEBM • max 25MB</div>
         </div>
-        <div id="pollPanel" class="media-panel">
-          <input type="text" id="pollQuestion" placeholder="Poll question (e.g. Which city is better to live in?)" style="margin:0 0 6px;">
-          <input type="text" id="pollOpt1" placeholder="Option 1" style="margin:0 0 6px;">
-          <input type="text" id="pollOpt2" placeholder="Option 2" style="margin:0 0 6px;">
-          <input type="text" id="pollOpt3" placeholder="Option 3 (optional)" style="margin:0;">
-        </div>
         <button type="button" id="postBtn" class="primary-btn" onclick="addLocalPost()">Post Update</button>
       </div>
     </div>
 
     <!-- SEARCH, SORT & FILTERS -->
     <div class="card" style="padding:10px 12px;">
-      <input type="text" id="searchInput" placeholder="Search posts, questions, topics, or authors..." oninput="renderFilteredPosts()" style="margin:0 0 8px;">
+      <input type="text" id="searchInput" placeholder="Search posts, topics, or authors..." oninput="renderFilteredPosts()" style="margin:0 0 8px;">
       <div class="feed-toolbar">
         <select id="sortSelect" onchange="renderFilteredPosts()">
           <option value="latest">Sort: Latest</option>
           <option value="top">Sort: Most Liked</option>
         </select>
-        <select id="collectionFilterSelect" onchange="renderFilteredPosts()">
-          <option value="all">Folder: All Saved</option>
-        </select>
       </div>
       <div class="chips" id="categoryChips">
         <button type="button" class="chip active" onclick="setCategoryFilter('All', this)">All</button>
-        <button type="button" class="chip" onclick="setCategoryFilter('Question', this)">Q&A</button>
         <button type="button" class="chip" onclick="setCategoryFilter('General', this)">General</button>
         <button type="button" class="chip" onclick="setCategoryFilter('Education', this)">Education</button>
         <button type="button" class="chip" onclick="setCategoryFilter('Optical & Web', this)">Optical & Web</button>
@@ -328,10 +303,6 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
       </div>
     </div>
 
-    <!-- POLLS SECTION -->
-    <div id="pollsList"></div>
-
-    <!-- POSTS FEED -->
     <div id="postsList"></div>
   </div>
 
@@ -343,17 +314,41 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
   </div>
 
   <div id="chatTab" style="display:none;">
+    <div class="card" style="padding:10px 12px;">
+      <input type="text" id="chatSearchInput" placeholder="Search chats or groups..." oninput="renderChatInbox()" style="margin:0 0 8px;">
+      <div class="chips" id="chatFilterChips">
+        <button type="button" class="chip active" onclick="setChatFilter('all', this)">All</button>
+        <button type="button" class="chip" onclick="setChatFilter('unread', this)">Unread</button>
+        <button type="button" class="chip" onclick="setChatFilter('friends', this)">Friends</button>
+        <button type="button" class="chip" onclick="setChatFilter('groups', this)">Groups</button>
+      </div>
+    </div>
+
     <div class="sub-tabs">
-      <button type="button" id="subPrivate" class="active" onclick="switchChatMode('private')">Private (Friends)</button>
+      <button type="button" id="subInbox" class="active" onclick="switchChatMode('inbox')">Inbox</button>
+      <button type="button" id="subPrivate" onclick="switchChatMode('private')">Private DM</button>
       <button type="button" id="subGroups" onclick="switchChatMode('groups')">Groups</button>
     </div>
 
-    <div id="privateChatBox" class="card">
+    <div id="chatInboxBox" class="card">
+      <div class="wa-header" style="margin-bottom:10px;">
+        <div class="wa-title">Chats</div>
+        <button type="button" class="tool-btn" onclick="toggleCreateGroupPanel()">+ New Group</button>
+      </div>
+      <div id="createGroupPanel" class="media-panel">
+        <input type="text" id="newGroupName" placeholder="Group name (e.g. MEENAT Study Group)" style="margin:0 0 8px;">
+        <button type="button" class="primary-btn" onclick="createGroup()">Create Group</button>
+      </div>
+      <div id="chatInboxList"></div>
+    </div>
+
+    <div id="privateChatBox" class="card" style="display:none;">
       <div class="wa-header" style="margin-bottom:8px;">
         <div>
           <div class="wa-title">Private Messages</div>
           <div class="wa-sub">Friends-only chat</div>
         </div>
+        <button type="button" class="tool-btn" onclick="switchChatMode('inbox')">← Inbox</button>
       </div>
       <label for="chatPartnerSelect" style="font-size:12px;color:#64748b;">Choose accepted friend:</label>
       <select id="chatPartnerSelect" onchange="loadMessages()"></select>
@@ -365,22 +360,10 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
     </div>
 
     <div id="groupsChatBox" style="display:none;">
-      <div id="groupsListView" class="card">
-        <div class="wa-header" style="margin-bottom:10px;">
-          <div class="wa-title">Groups</div>
-          <button type="button" class="tool-btn" onclick="toggleCreateGroupPanel()">+ New Group</button>
-        </div>
-        <div id="createGroupPanel" class="media-panel">
-          <input type="text" id="newGroupName" placeholder="Group name (e.g. MEENAT Study Group)" style="margin:0 0 8px;">
-          <button type="button" class="primary-btn" onclick="createGroup()">Create Group</button>
-        </div>
-        <div id="groupsListContainer"></div>
-      </div>
-
-      <div id="groupRoomView" class="card" style="display:none;padding:12px;">
+      <div id="groupRoomView" class="card" style="padding:12px;">
         <div class="wa-header">
           <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-            <button type="button" class="tool-btn" onclick="backToGroupsList()">← Back</button>
+            <button type="button" class="tool-btn" onclick="backToInbox()">← Inbox</button>
             <div style="min-width:0;">
               <div id="activeGroupTitle" class="wa-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Group</div>
               <div id="groupRoleInfo" class="wa-sub"></div>
@@ -405,18 +388,23 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
         </div>
 
         <div id="groupMessagesBox" class="chat-box"></div>
+        <div id="groupPhotoPreview" style="font-size:11px;color:#0369a1;margin-bottom:4px;"></div>
         <div id="groupComposerRow" class="comment-row">
-          <input type="text" id="groupInput" placeholder="Message...">
-          <button type="button" onclick="sendGroupMessage()">Send</button>
+          <label for="groupPhotoInput" class="tool-btn" style="margin:0;cursor:pointer;">📷</label>
+          <input type="file" id="groupPhotoInput" accept="image/*" style="display:none;" onchange="updateGroupPhotoPreview()">
+          <input type="text" id="groupInput" placeholder="Message or photo caption...">
+          <button type="button" id="groupSendBtn" onclick="sendGroupMessage()">Send</button>
         </div>
       </div>
     </div>
   </div>
 
   <div id="profileTab" style="display:none;">
-    <div class="card">
-      <h3 style="margin-top:0;">Badges & Achievements</h3>
-      <div id="profileBadgesBox" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+    <div class="card" style="text-align:center;">
+      <div id="profileAvatarPreview" style="display:flex;justify-content:center;margin-bottom:10px;"></div>
+      <label for="avatarFileInput" class="tool-btn" style="display:inline-block;cursor:pointer;">Upload Profile Picture</label>
+      <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="uploadAvatar()">
+      <div id="avatarMsg" class="status-msg"></div>
     </div>
 
     <div class="card">
@@ -441,6 +429,8 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
   </div>
 </section>
 
+<button type="button" id="statusFab" class="fab-btn" title="Post Status" onclick="openStatusUpload()">+</button>
+
 <footer>
   <h3>MEENAT</h3>
   <p>Your World, Your People.</p>
@@ -449,9 +439,7 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
 </footer>
 
 <script>
-window.addEventListener("error", (e) => {
-  console.error("MEENAT JS Error:", e.message);
-});
+window.addEventListener("error", (e) => console.error("MEENAT JS Error:", e.message));
 
 const SUPABASE_URL = "https://zpaklbefgyuhgqhjeupl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Gl_7J8WBrTFXEQQZ83kvjg_wcwTKhNa";
@@ -460,11 +448,9 @@ try {
   if (window.supabase && typeof window.supabase.createClient === "function") {
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   }
-} catch (e) {
-  console.error("Supabase init error:", e);
-}
+} catch (e) { console.error("Supabase init error:", e); }
 
-const SAVED_LOCAL_KEY = "meenat_saved_collections_v1";
+const SAVED_POSTS_KEY = "meenat_saved_posts_v1";
 
 let currentUser = null;
 let allPostsCache = [];
@@ -473,18 +459,14 @@ let commentsCache = [];
 let friendshipsCache = [];
 let groupsCache = [];
 let groupMembershipsCache = [];
-let storiesCache = [];
-let activeStory = null;
-let pollsCache = [];
-let pollOptionsCache = [];
-let pollVotesCache = [];
-let collectionsCache = [];
-let savedPostsCache = [];
-let pendingSavePostId = null;
+let unreadByFriendMap = {};
+let lastMsgByFriendMap = {};
+let statusesCache = [];
+let activeStatus = null;
 let activeGroupId = null;
 let currentGroupMembers = [];
 let activeCategory = "All";
-let chatChannel = null;
+let activeChatFilter = "all";
 let groupChannel = null;
 let alertsChannel = null;
 let toastTimer = null;
@@ -501,176 +483,45 @@ function formatTime(iso) {
   try { return new Date(iso).toLocaleString(); } catch { return ""; }
 }
 
-function getLocalSavedMap() {
-  try {
-    const raw = localStorage.getItem(SAVED_LOCAL_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch {
-    return {};
+function renderAvatarHtml(name, avatarUrl, extraClass = "") {
+  if (avatarUrl) {
+    return `<img src="${escapeHtml(avatarUrl)}" alt="Avatar" class="avatar-img ${extraClass}">`;
   }
-}
-
-function setLocalSavedMap(map) {
-  try { localStorage.setItem(SAVED_LOCAL_KEY, JSON.stringify(map)); } catch {}
+  const initials = (name || "U").split(" ").filter(Boolean).map((x) => x[0]).join("").slice(0, 2).toUpperCase() || "U";
+  return `<div class="avatar-img ${extraClass}">${escapeHtml(initials)}</div>`;
 }
 
 function getSavedPostIds() {
-  if (currentUser) return savedPostsCache.map((s) => s.post_id);
-  return Object.keys(getLocalSavedMap());
+  try {
+    const raw = localStorage.getItem(SAVED_POSTS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
 }
 
-function getSavedCollectionIdForPost(postId) {
-  if (currentUser) {
-    const row = savedPostsCache.find((s) => s.post_id === postId);
-    return row ? (row.collection_id || "default") : null;
-  }
-  const map = getLocalSavedMap();
-  return map[postId] || null;
-}
-
-function openCollectionModal(postId) {
-  pendingSavePostId = postId;
-  const select = document.getElementById("collectionSelect");
-  select.innerHTML = `<option value="default">General Saved</option>`;
-  collectionsCache.forEach((c) => {
-    const opt = document.createElement("option");
-    opt.value = c.id;
-    opt.textContent = c.name;
-    select.appendChild(opt);
-  });
-  const existing = getSavedCollectionIdForPost(postId);
-  if (existing) select.value = existing;
-  document.getElementById("newCollectionName").value = "";
-  document.getElementById("collectionModal").classList.add("open");
-}
-
-function closeCollectionModal() {
-  pendingSavePostId = null;
-  document.getElementById("collectionModal").classList.remove("open");
-}
-
-async function confirmSaveToCollection() {
-  const postId = pendingSavePostId;
-  if (!postId) return;
-  const newName = (document.getElementById("newCollectionName").value || "").trim();
-  let collectionId = document.getElementById("collectionSelect").value;
-
-  if (!currentUser || !supabaseClient) {
-    const map = getLocalSavedMap();
-    map[postId] = newName || collectionId || "General Saved";
-    setLocalSavedMap(map);
-    closeCollectionModal();
-    renderFilteredPosts();
-    return;
-  }
-
-  if (newName) {
-    const { data: created, error } = await supabaseClient
-      .from("saved_collections")
-      .upsert({ user_id: currentUser.id, name: newName }, { onConflict: "user_id,lower(btrim(name))" })
-      .select("id, name")
-      .single();
-    if (!error && created) collectionId = created.id;
-  }
-
-  const dbCollectionId = collectionId === "default" ? null : collectionId;
-  const { error: saveErr } = await supabaseClient
-    .from("saved_posts")
-    .upsert({ user_id: currentUser.id, post_id: postId, collection_id: dbCollectionId }, { onConflict: "user_id,post_id" });
-  if (saveErr) return alert("Save error: " + saveErr.message);
-
-  closeCollectionModal();
-  await loadCollectionsAndSaved();
+function toggleSavePost(postId) {
+  const saved = new Set(getSavedPostIds());
+  if (saved.has(postId)) saved.delete(postId); else saved.add(postId);
+  try { localStorage.setItem(SAVED_POSTS_KEY, JSON.stringify(Array.from(saved))); } catch {}
   renderFilteredPosts();
 }
 
-async function loadCollectionsAndSaved() {
-  if (!currentUser || !supabaseClient) {
-    collectionsCache = [];
-    savedPostsCache = [];
-    renderCollectionFilter();
-    return;
-  }
-  const [{ data: cols }, { data: saved }] = await Promise.all([
-    supabaseClient.from("saved_collections").select("id, name").eq("user_id", currentUser.id).order("name"),
-    supabaseClient.from("saved_posts").select("post_id, collection_id").eq("user_id", currentUser.id)
-  ]);
-  collectionsCache = cols || [];
-  savedPostsCache = saved || [];
-  renderCollectionFilter();
-}
-
-function renderCollectionFilter() {
-  const select = document.getElementById("collectionFilterSelect");
-  const prev = select.value;
-  select.innerHTML = `<option value="all">Folder: All Saved</option><option value="default">General Saved</option>`;
-  if (currentUser) {
-    collectionsCache.forEach((c) => {
-      const opt = document.createElement("option");
-      opt.value = c.id;
-      opt.textContent = c.name;
-      select.appendChild(opt);
-    });
-  } else {
-    const names = Array.from(new Set(Object.values(getLocalSavedMap()).filter((v) => v && v !== "default")));
-    names.forEach((name) => {
-      const opt = document.createElement("option");
-      opt.value = name;
-      opt.textContent = name;
-      select.appendChild(opt);
-    });
-  }
-  if (prev) select.value = prev;
-}
-
-function computeUserBadges(userId) {
-  const postsCount = allPostsCache.filter((p) => p.user_id === userId).length;
-  const commentsCount = commentsCache.filter((c) => c.user_id === userId).length;
-  const bestAnswersCount = commentsCache.filter((c) => c.user_id === userId && c.is_best_answer).length;
-  const myPostIds = new Set(allPostsCache.filter((p) => p.user_id === userId).map((p) => p.id));
-  const receivedLikes = likesCache.filter((l) => myPostIds.has(l.post_id)).length;
-  const score = postsCount * 3 + commentsCount * 2 + bestAnswersCount * 8 + receivedLikes;
-
-  const badges = [];
-  if (postsCount + commentsCount >= 1) badges.push("Active Member");
-  if (bestAnswersCount >= 1 || commentsCount >= 5) badges.push("Helpful Member");
-  if (score >= 20) badges.push("Top Contributor");
-  if (score >= 45 || groupsCache.some((g) => g.created_by === userId)) badges.push("Community Leader");
-  return badges;
-}
-
-function renderProfileBadges() {
-  const box = document.getElementById("profileBadgesBox");
-  if (!currentUser) { box.innerHTML = ""; return; }
-  const badges = computeUserBadges(currentUser.id);
-  box.innerHTML = badges.length
-    ? badges.map((b) => `<span class="badge-pill creator-pill" style="margin:0;">${escapeHtml(b)}</span>`).join("")
-    : `<span style="font-size:12px;color:#64748b;">Post, comment, or answer questions to earn badges.</span>`;
-}
-
 function pauseAllVideos(exceptVideo = null) {
-  document.querySelectorAll("#postsList video, #storyViewerModal video").forEach((vid) => {
+  document.querySelectorAll("#postsList video, #statusViewerModal video").forEach((vid) => {
     if (vid !== exceptVideo && !vid.paused) vid.pause();
   });
 }
 
 function setupVideoAutoPause() {
   const videos = document.querySelectorAll("#postsList video");
-  videos.forEach((vid) => {
-    vid.addEventListener("play", () => pauseAllVideos(vid), { once: false });
-  });
-
+  videos.forEach((vid) => vid.addEventListener("play", () => pauseAllVideos(vid), { once: false }));
   if (videoObserver) videoObserver.disconnect();
   if (!("IntersectionObserver" in window)) return;
-
   videoObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (!entry.isIntersecting || entry.intersectionRatio < 0.45) {
-        entry.target.pause();
-      }
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.45) entry.target.pause();
     });
   }, { threshold: [0, 0.45, 0.75] });
-
   videos.forEach((vid) => videoObserver.observe(vid));
 }
 
@@ -683,29 +534,20 @@ function toggleComposer() {
 }
 
 function toggleMediaPanel(type) {
-  const panels = { photo: "photoPanel", video: "videoPanel", poll: "pollPanel" };
-  const btns = { photo: "photoToolBtn", video: "videoToolBtn", poll: "pollToolBtn" };
-  const panel = document.getElementById(panels[type]);
-  const btn = document.getElementById(btns[type]);
+  const panel = document.getElementById(type === "photo" ? "photoPanel" : "videoPanel");
+  const btn = document.getElementById(type === "photo" ? "photoToolBtn" : "videoToolBtn");
   const open = !panel.classList.contains("open");
   panel.classList.toggle("open", open);
   btn.classList.toggle("active", open);
 }
 
-function toggleCreateGroupPanel() {
-  document.getElementById("createGroupPanel").classList.toggle("open");
-}
+function toggleCreateGroupPanel() { document.getElementById("createGroupPanel").classList.toggle("open"); }
+function toggleGroupInfoPanel() { document.getElementById("groupInfoPanel").classList.toggle("open"); }
 
-function toggleGroupInfoPanel() {
-  document.getElementById("groupInfoPanel").classList.toggle("open");
-}
-
-function backToGroupsList() {
+function backToInbox() {
   activeGroupId = null;
   document.getElementById("groupInfoPanel").classList.remove("open");
-  document.getElementById("groupRoomView").style.display = "none";
-  document.getElementById("groupsListView").style.display = "block";
-  loadGroups();
+  switchChatMode("inbox");
 }
 
 function playAlertTone() {
@@ -713,15 +555,9 @@ function playAlertTone() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.value = 740;
-    gain.gain.value = 0.08;
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.16);
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    osc.type = "sine"; osc.frequency.value = 740; gain.gain.value = 0.08;
+    osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.16);
   } catch {}
 }
 
@@ -740,17 +576,15 @@ function showTopAlert(title, body, targetTab) {
 }
 
 function hideToast() { document.getElementById("toastBanner").style.display = "none"; }
-
 function handleToastClick() {
-  const target = toastTarget;
-  hideToast();
-  if (target === "friends") switchTab("friends");
-  else if (target === "groups") { switchTab("chat"); switchChatMode("groups"); }
-  else { switchTab("chat"); switchChatMode("private"); }
+  const t = toastTarget; hideToast();
+  if (t === "friends") switchTab("friends");
+  else if (t === "groups") { switchTab("chat"); switchChatMode("groups"); }
+  else { switchTab("chat"); switchChatMode("inbox"); }
 }
 
 async function enableBrowserNotifications() {
-  if (!("Notification" in window)) return alert("Browser notifications not supported here.");
+  if (!("Notification" in window)) return alert("Browser notifications not supported.");
   const perm = await Notification.requestPermission();
   alert(perm === "granted" ? "Phone alerts enabled!" : "Alerts permission not granted.");
 }
@@ -762,7 +596,6 @@ function openMenu() {
   document.getElementById("menuUserInfo").textContent = (meta.full_name || currentUser.email) + (meta.username ? " (@" + meta.username + ")" : "");
   document.getElementById("menuBackdrop").style.display = "block";
 }
-
 function closeMenu() { document.getElementById("menuBackdrop").style.display = "none"; }
 function menuGoTab(tab) { closeMenu(); switchTab(tab); }
 function menuGoChat(mode) { closeMenu(); switchTab("chat"); switchChatMode(mode); }
@@ -773,12 +606,10 @@ async function changePassword(source) {
   const p1 = document.getElementById(isMenu ? "menuNewPassword" : "profileNewPassword").value;
   const p2 = document.getElementById(isMenu ? "menuConfirmPassword" : "profileConfirmPassword").value;
   const msg = document.getElementById(isMenu ? "menuPassMsg" : "profilePassMsg");
-  if (!p1 || p1.length < 8) { msg.style.color = "crimson"; msg.textContent = "Password must be at least 8 characters."; return; }
+  if (!p1 || p1.length < 8) { msg.style.color = "crimson"; msg.textContent = "Min 8 chars."; return; }
   if (p1 !== p2) { msg.style.color = "crimson"; msg.textContent = "Passwords do not match."; return; }
   const { error } = await supabaseClient.auth.updateUser({ password: p1 });
   if (error) { msg.style.color = "crimson"; msg.textContent = "Error: " + error.message; return; }
-  document.getElementById(isMenu ? "menuNewPassword" : "profileNewPassword").value = "";
-  document.getElementById(isMenu ? "menuConfirmPassword" : "profileConfirmPassword").value = "";
   msg.style.color = "green"; msg.textContent = "Password updated!";
 }
 
@@ -806,6 +637,7 @@ function showSection(sectionName) {
   document.getElementById("menuBtn").style.display = loggedIn ? "inline-block" : "none";
   document.getElementById("headerAuthBtn").style.display = loggedIn ? "none" : "inline-block";
   document.getElementById("composerCard").style.display = loggedIn ? "block" : "none";
+  document.getElementById("statusFab").style.display = (inApp && loggedIn) ? "block" : "none";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -820,23 +652,31 @@ function switchTab(tab) {
   document.getElementById("topFriends").classList.toggle("active", tab === "friends");
   document.getElementById("topChat").classList.toggle("active", tab === "chat");
   document.getElementById("topProfile").classList.toggle("active", tab === "profile");
-  if (tab === "profile") renderProfileBadges();
+  document.getElementById("statusFab").style.display = (currentUser && tab === "feed") ? "block" : "none";
+  if (tab === "profile") renderProfileView();
   if (tab === "friends" && currentUser) loadFriends();
   if (tab === "chat" && currentUser) {
-    loadFriends().then(() => {
-      populateChatUsers(); loadMessages();
-      if (activeGroupId) openGroupRoom(activeGroupId); else loadGroups();
-    });
+    loadFriends().then(() => { loadInboxMeta(); switchChatMode("inbox"); });
   }
 }
 
+function setChatFilter(filter, el) {
+  activeChatFilter = filter;
+  document.querySelectorAll("#chatFilterChips .chip").forEach((c) => c.classList.remove("active"));
+  if (el) el.classList.add("active");
+  renderChatInbox();
+}
+
 function switchChatMode(mode) {
-  const isPrivate = mode === "private";
-  document.getElementById("privateChatBox").style.display = isPrivate ? "block" : "none";
-  document.getElementById("groupsChatBox").style.display = isPrivate ? "none" : "block";
-  document.getElementById("subPrivate").classList.toggle("active", isPrivate);
-  document.getElementById("subGroups").classList.toggle("active", !isPrivate);
-  if (!isPrivate) { if (activeGroupId) openGroupRoom(activeGroupId); else loadGroups(); }
+  document.getElementById("chatInboxBox").style.display = mode === "inbox" ? "block" : "none";
+  document.getElementById("privateChatBox").style.display = mode === "private" ? "block" : "none";
+  document.getElementById("groupsChatBox").style.display = (mode === "groups" && activeGroupId) ? "block" : "none";
+  document.getElementById("subInbox").classList.toggle("active", mode === "inbox");
+  document.getElementById("subPrivate").classList.toggle("active", mode === "private");
+  document.getElementById("subGroups").classList.toggle("active", mode === "groups");
+  if (mode === "inbox") renderChatInbox();
+  if (mode === "private") { populateChatUsers(); loadMessages(); }
+  if (mode === "groups" && activeGroupId) openGroupRoom(activeGroupId);
 }
 
 function setCategoryFilter(cat, el) {
@@ -847,10 +687,16 @@ function setCategoryFilter(cat, el) {
   renderFilteredPosts();
 }
 
-function openPublicFeed() {
-  showSection("app");
-  switchTab("feed");
-  loadAllFeedData();
+function openPublicFeed() { showSection("app"); switchTab("feed"); loadPosts(); loadStatuses(); }
+
+function renderProfileView() {
+  if (!currentUser) return;
+  const meta = currentUser.user_metadata || {};
+  const name = meta.full_name || meta.username || currentUser.email;
+  document.getElementById("profileName").value = meta.full_name || "";
+  document.getElementById("profileUsername").value = meta.username || "";
+  document.getElementById("profileAvatarPreview").innerHTML = renderAvatarHtml(name, meta.avatar_url || "", "avatar-lg");
+  document.getElementById("headerAvatarBox").innerHTML = renderAvatarHtml(name, meta.avatar_url || "");
 }
 
 function renderUserFeed(user) {
@@ -859,15 +705,37 @@ function renderUserFeed(user) {
   const displayName = meta.full_name || meta.username || user.email;
   document.getElementById("welcomeUser").textContent = "Welcome, " + displayName;
   document.getElementById("userMeta").textContent = meta.username ? "@" + meta.username + " • " + user.email : user.email;
-  document.getElementById("profileName").value = meta.full_name || "";
-  document.getElementById("profileUsername").value = meta.username || "";
+  renderProfileView();
   showSection("app");
   switchTab("feed");
   subscribeRealtimeAlerts();
   subscribeRealtimeGroups();
-  loadAllFeedData();
+  loadPosts();
+  loadStatuses();
   loadFriends();
-  refreshBadges();
+  loadInboxMeta();
+}
+
+async function uploadAvatar() {
+  if (!currentUser || !supabaseClient) return;
+  const file = document.getElementById("avatarFileInput").files && document.getElementById("avatarFileInput").files[0];
+  const msg = document.getElementById("avatarMsg");
+  if (!file || !file.type.startsWith("image/")) { msg.style.color = "crimson"; msg.textContent = "Select a valid image."; return; }
+  if (file.size > 5 * 1024 * 1024) { msg.style.color = "crimson"; msg.textContent = "Max 5MB."; return; }
+  msg.style.color = "#0369a1"; msg.textContent = "Uploading...";
+  const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+  const path = `${currentUser.id}/avatar-${Date.now()}.${ext}`;
+  let bucket = "avatars";
+  let { error } = await supabaseClient.storage.from(bucket).upload(path, file, { upsert: true });
+  if (error) { bucket = "post-images"; ({ error } = await supabaseClient.storage.from(bucket).upload(path, file, { upsert: true })); }
+  if (error) { msg.style.color = "crimson"; msg.textContent = "Error: " + error.message; return; }
+  const avatarUrl = supabaseClient.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  const { data, error: updErr } = await supabaseClient.auth.updateUser({ data: { avatar_url: avatarUrl } });
+  if (updErr) { msg.style.color = "crimson"; msg.textContent = "Error: " + updErr.message; return; }
+  await supabaseClient.from("profiles").upsert({ id: currentUser.id, avatar_url: avatarUrl, updated_at: new Date().toISOString() }).select();
+  currentUser = data.user;
+  renderProfileView();
+  msg.style.color = "green"; msg.textContent = "Profile picture updated!";
 }
 
 async function saveProfile() {
@@ -917,7 +785,6 @@ async function signOutUser() {
   if (!confirm("Are you sure you want to logout?")) return;
   closeMenu();
   if (supabaseClient) {
-    if (chatChannel) { await supabaseClient.removeChannel(chatChannel); chatChannel = null; }
     if (groupChannel) { await supabaseClient.removeChannel(groupChannel); groupChannel = null; }
     if (alertsChannel) { await supabaseClient.removeChannel(alertsChannel); alertsChannel = null; }
     await supabaseClient.auth.signOut();
@@ -925,23 +792,89 @@ async function signOutUser() {
   currentUser = null; activeGroupId = null; showSection("home");
 }
 
-async function refreshBadges() {
+async function loadInboxMeta() {
   if (!currentUser || !supabaseClient) return;
-  const [{ data: reqs }, { data: unread }] = await Promise.all([
+  const [{ data: reqs }, { data: msgs }, { data: groups }, { data: myMem }] = await Promise.all([
     supabaseClient.from("friendships").select("id").eq("addressee_id", currentUser.id).eq("status", "pending"),
-    supabaseClient.from("messages").select("id").eq("receiver_id", currentUser.id).eq("is_read", false)
+    supabaseClient.from("messages").select("sender_id, receiver_id, content, created_at, is_read")
+      .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at", { ascending: false }).limit(200),
+    supabaseClient.from("chat_groups").select("id, name, created_by").order("created_at", { ascending: false }),
+    supabaseClient.from("chat_group_members").select("group_id").eq("user_id", currentUser.id)
   ]);
-  const fCount = (reqs || []).length, mCount = (unread || []).length;
+  unreadByFriendMap = {}; lastMsgByFriendMap = {};
+  (msgs || []).forEach((m) => {
+    const peer = m.sender_id === currentUser.id ? m.receiver_id : m.sender_id;
+    if (!lastMsgByFriendMap[peer]) lastMsgByFriendMap[peer] = { content: m.content, time: m.created_at };
+    if (m.receiver_id === currentUser.id && !m.is_read) unreadByFriendMap[peer] = (unreadByFriendMap[peer] || 0) + 1;
+  });
+  const fCount = (reqs || []).length;
+  const totalUnread = Object.values(unreadByFriendMap).reduce((a, b) => a + b, 0);
   const fEl = document.getElementById("topFriendBadge"), mEl = document.getElementById("topChatBadge");
   fEl.textContent = fCount; fEl.style.display = fCount ? "inline-block" : "none";
-  mEl.textContent = mCount; mEl.style.display = mCount ? "inline-block" : "none";
+  mEl.textContent = totalUnread; mEl.style.display = totalUnread ? "inline-block" : "none";
+  groupsCache = groups || [];
+  groupMembershipsCache = (myMem || []).map((x) => x.group_id);
+  populateAddMemberSelect();
+  renderChatInbox();
+}
+
+function renderChatInbox() {
+  const box = document.getElementById("chatInboxList");
+  if (!box || !currentUser) return;
+  const q = (document.getElementById("chatSearchInput").value || "").trim().toLowerCase();
+  const rows = [];
+
+  if (activeChatFilter === "all" || activeChatFilter === "unread" || activeChatFilter === "friends") {
+    getAcceptedFriends().forEach((f) => {
+      const unread = unreadByFriendMap[f.id] || 0;
+      if (activeChatFilter === "unread" && unread === 0) return;
+      const last = lastMsgByFriendMap[f.id];
+      const item = { type: "dm", id: f.id, title: f.name, sub: last ? last.content : "Tap to chat", time: last ? last.time : "", unread };
+      if (!q || item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)) rows.push(item);
+    });
+  }
+
+  if (activeChatFilter === "all" || activeChatFilter === "groups") {
+    groupsCache.forEach((g) => {
+      const isAdmin = g.created_by === currentUser.id;
+      const isMember = isAdmin || groupMembershipsCache.includes(g.id);
+      const item = { type: "group", id: g.id, title: g.name, sub: isAdmin ? "Admin • Group" : (isMember ? "Member • Group" : "Tap to request join"), time: "", unread: 0 };
+      if (!q || item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)) rows.push(item);
+    });
+  }
+
+  if (!rows.length) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>No chats match this filter.</div>"; return; }
+  box.innerHTML = rows.map((r) => `
+    <div class="group-row" onclick="${r.type === "dm" ? `openDmFromInbox('${r.id}')` : `openGroupFromInbox('${r.id}')`}">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        ${renderAvatarHtml(r.title, "")}
+        <div style="min-width:0;">
+          <strong>${escapeHtml(r.title)}</strong>
+          <div style="font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.sub)}</div>
+        </div>
+      </div>
+      ${r.unread ? `<span class="count-dot">${r.unread}</span>` : ""}
+    </div>
+  `).join("");
+}
+
+function openDmFromInbox(friendId) {
+  switchChatMode("private");
+  populateChatUsers();
+  document.getElementById("chatPartnerSelect").value = friendId;
+  loadMessages();
+}
+
+function openGroupFromInbox(groupId) {
+  activeGroupId = groupId;
+  switchChatMode("groups");
 }
 
 function subscribeRealtimeAlerts() {
   if (!currentUser || !supabaseClient || alertsChannel) return;
   alertsChannel = supabaseClient.channel("meenat-alerts-" + currentUser.id)
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `receiver_id=eq.${currentUser.id}` }, (payload) => {
-      refreshBadges();
+      loadInboxMeta();
       const m = payload.new || {};
       const chatVisible = document.getElementById("chatTab").style.display === "block";
       const privateVisible = document.getElementById("privateChatBox").style.display !== "none";
@@ -962,249 +895,146 @@ function scrollToHashPost() {
   if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-async function loadAllFeedData() {
-  await Promise.all([loadPosts(), loadStories(), loadPolls(), loadCollectionsAndSaved()]);
-  renderProfileBadges();
-}
-
-/* STORIES */
-async function loadStories() {
-  const strip = document.getElementById("storiesStrip");
+/* WHATSAPP STATUS (24H) */
+async function loadStatuses() {
+  const strip = document.getElementById("statusStrip");
   if (!supabaseClient || !currentUser) {
-    strip.innerHTML = `<div class="story-item" onclick="showSection('login')"><div class="story-ring add">+</div><div class="story-label">Sign in</div></div>`;
+    strip.innerHTML = `<div class="status-item" onclick="showSection('login')"><div class="status-ring add">+</div><div class="status-label">Sign in</div></div>`;
     return;
   }
   const { data } = await supabaseClient.from("stories")
     .select("id, user_id, author_name, media_url, media_type, caption, created_at, expires_at")
     .gt("expires_at", new Date().toISOString())
     .order("created_at", { ascending: false });
-  storiesCache = data || [];
-  strip.innerHTML = `<div class="story-item" onclick="openStoryUpload()"><div class="story-ring add">+</div><div class="story-label">Add Story</div></div>`;
-  storiesCache.forEach((s) => {
+  statusesCache = data || [];
+  strip.innerHTML = `<div class="status-item" onclick="openStatusUpload()"><div class="status-ring add">+</div><div class="status-label">My Status</div></div>`;
+  statusesCache.forEach((s) => {
     const item = document.createElement("div");
-    item.className = "story-item";
-    item.onclick = () => openStoryViewer(s.id);
-    const initials = (s.author_name || "U").split(" ").map((x) => x[0]).join("").slice(0, 2).toUpperCase();
-    const mediaThumb = s.media_type === "image"
-      ? `<img src="${escapeHtml(s.media_url)}" class="story-avatar" alt="Story">`
-      : `<div class="story-avatar">▶</div>`;
-    item.innerHTML = `<div class="story-ring">${mediaThumb}</div><div class="story-label">${escapeHtml(s.author_name || initials)}</div>`;
+    item.className = "status-item";
+    item.onclick = () => openStatusViewer(s.id);
+    const thumb = s.media_type === "image"
+      ? `<img src="${escapeHtml(s.media_url)}" class="avatar-img" alt="Status">`
+      : `<div class="avatar-img">${s.media_type === "video" ? "▶" : "T"}</div>`;
+    item.innerHTML = `<div class="status-ring">${thumb}</div><div class="status-label">${escapeHtml(s.author_name || "User")}</div>`;
     strip.appendChild(item);
   });
 }
 
-function openStoryUpload() {
+function openStatusUpload() {
   if (!currentUser) return showSection("login");
-  document.getElementById("storyFile").value = "";
-  document.getElementById("storyCaption").value = "";
-  document.getElementById("storyUploadModal").classList.add("open");
+  document.getElementById("statusFile").value = "";
+  document.getElementById("statusCaption").value = "";
+  document.getElementById("statusUploadModal").classList.add("open");
 }
-function closeStoryUpload() { document.getElementById("storyUploadModal").classList.remove("open"); }
+function closeStatusUpload() { document.getElementById("statusUploadModal").classList.remove("open"); }
 
-async function uploadStory() {
+async function uploadStatus() {
   if (!currentUser || !supabaseClient) return;
-  const file = document.getElementById("storyFile").files && document.getElementById("storyFile").files[0];
-  if (!file) return alert("Select a photo or MP4/WEBM video.");
-  const isVid = ["video/mp4", "video/webm"].includes(file.type);
-  const isImg = file.type.startsWith("image/");
-  if (!isVid && !isImg) return alert("Unsupported story file type.");
-  if (file.size > 25 * 1024 * 1024) return alert("Story must be 25MB or smaller.");
-
-  const btn = document.getElementById("storyUploadBtn");
-  btn.disabled = true; btn.textContent = "Uploading...";
-  const ext = (file.name.split(".").pop() || (isVid ? "mp4" : "jpg")).toLowerCase();
-  const path = `${currentUser.id}/${Date.now()}.${ext}`;
-  const { error: upErr } = await supabaseClient.storage.from("stories").upload(path, file);
-  if (upErr) { btn.disabled = false; btn.textContent = "Publish Story"; return alert("Upload error: " + upErr.message); }
-  const mediaUrl = supabaseClient.storage.from("stories").getPublicUrl(path).data.publicUrl;
+  const file = document.getElementById("statusFile").files && document.getElementById("statusFile").files[0];
+  const caption = (document.getElementById("statusCaption").value || "").trim();
+  if (!file && !caption) return alert("Add a photo, video, or text status.");
+  const btn = document.getElementById("statusUploadBtn");
+  btn.disabled = true; btn.textContent = "Posting...";
+  let mediaUrl = "text://status", mediaType = "image";
+  if (file) {
+    const isVid = ["video/mp4", "video/webm"].includes(file.type);
+    const isImg = file.type.startsWith("image/");
+    if (!isVid && !isImg) { btn.disabled = false; btn.textContent = "Post Status"; return alert("Unsupported file."); }
+    if (file.size > 25 * 1024 * 1024) { btn.disabled = false; btn.textContent = "Post Status"; return alert("Max 25MB."); }
+    const ext = (file.name.split(".").pop() || (isVid ? "mp4" : "jpg")).toLowerCase();
+    const path = `${currentUser.id}/${Date.now()}.${ext}`;
+    const { error: upErr } = await supabaseClient.storage.from("stories").upload(path, file);
+    if (upErr) { btn.disabled = false; btn.textContent = "Post Status"; return alert("Upload error: " + upErr.message); }
+    mediaUrl = supabaseClient.storage.from("stories").getPublicUrl(path).data.publicUrl;
+    mediaType = isVid ? "video" : "image";
+  }
   const meta = currentUser.user_metadata || {};
   const { error } = await supabaseClient.from("stories").insert({
-    user_id: currentUser.id,
-    author_name: meta.full_name || meta.username || currentUser.email,
-    media_url: mediaUrl,
-    media_type: isVid ? "video" : "image",
-    caption: (document.getElementById("storyCaption").value || "").trim() || null
+    user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email,
+    media_url: mediaUrl, media_type: mediaType, caption: caption || null
   });
-  btn.disabled = false; btn.textContent = "Publish Story";
-  if (error) return alert("Story error: " + error.message);
-  closeStoryUpload();
-  await loadStories();
+  btn.disabled = false; btn.textContent = "Post Status";
+  if (error) return alert("Status error: " + error.message);
+  closeStatusUpload();
+  await loadStatuses();
 }
 
-async function openStoryViewer(storyId) {
+async function openStatusViewer(id) {
   pauseAllVideos();
-  const s = storiesCache.find((x) => x.id === storyId);
+  const s = statusesCache.find((x) => x.id === id);
   if (!s || !currentUser || !supabaseClient) return;
-  activeStory = s;
+  activeStatus = s;
   const meta = currentUser.user_metadata || {};
   await supabaseClient.from("story_views").upsert({
     story_id: s.id, viewer_id: currentUser.id, viewer_name: meta.full_name || meta.username || currentUser.email
   }, { onConflict: "story_id,viewer_id" });
-
-  document.getElementById("storyViewerAuthor").textContent = s.author_name;
-  document.getElementById("storyViewerTime").textContent = formatTime(s.created_at);
-  document.getElementById("storyViewerCaption").textContent = s.caption || "";
-  document.getElementById("storyViewerMedia").innerHTML = s.media_type === "image"
-    ? `<img src="${escapeHtml(s.media_url)}" class="post-media" style="max-height:60vh;">`
-    : `<video src="${escapeHtml(s.media_url)}" controls autoplay playsinline class="post-media" style="max-height:60vh;"></video>`;
-  document.getElementById("storyViewerModal").classList.add("open");
-  await refreshStoryMeta(s);
+  document.getElementById("statusViewerAuthor").textContent = s.author_name;
+  document.getElementById("statusViewerTime").textContent = formatTime(s.created_at);
+  document.getElementById("statusViewerCaption").textContent = s.media_url === "text://status" ? "" : (s.caption || "");
+  document.getElementById("statusViewerMedia").innerHTML = s.media_url === "text://status"
+    ? `<div class="status-text-box">${escapeHtml(s.caption || "")}</div>`
+    : (s.media_type === "image"
+        ? `<img src="${escapeHtml(s.media_url)}" class="post-media" style="max-height:60vh;">`
+        : `<video src="${escapeHtml(s.media_url)}" controls autoplay playsinline class="post-media" style="max-height:60vh;"></video>`);
+  document.getElementById("statusViewerModal").classList.add("open");
+  await refreshStatusMeta(s);
 }
 
-function closeStoryViewer() {
-  pauseAllVideos();
-  activeStory = null;
-  document.getElementById("storyViewerModal").classList.remove("open");
+function closeStatusViewer() { pauseAllVideos(); activeStatus = null; document.getElementById("statusViewerModal").classList.remove("open"); }
+
+async function reactStatus(emoji) {
+  if (!activeStatus || !currentUser || !supabaseClient) return;
+  await supabaseClient.from("story_reactions").upsert({ story_id: activeStatus.id, user_id: currentUser.id, emoji }, { onConflict: "story_id,user_id" });
+  await refreshStatusMeta(activeStatus);
 }
 
-async function reactStory(emoji) {
-  if (!activeStory || !currentUser || !supabaseClient) return;
-  const { error } = await supabaseClient.from("story_reactions")
-    .upsert({ story_id: activeStory.id, user_id: currentUser.id, emoji }, { onConflict: "story_id,user_id" });
-  if (error) return alert("Reaction error: " + error.message);
-  await refreshStoryMeta(activeStory);
-}
-
-async function refreshStoryMeta(s) {
+async function refreshStatusMeta(s) {
   const { data: reactions } = await supabaseClient.from("story_reactions").select("emoji").eq("story_id", s.id);
   const counts = {};
   (reactions || []).forEach((r) => { counts[r.emoji] = (counts[r.emoji] || 0) + 1; });
-  document.getElementById("storyReactionSummary").textContent = Object.keys(counts).length
-    ? "Reactions: " + Object.entries(counts).map(([e, n]) => `${e} ${n}`).join(" • ")
-    : "No reactions yet.";
-
-  const viewersBox = document.getElementById("storyViewersBox");
+  document.getElementById("statusReactionSummary").textContent = Object.keys(counts).length
+    ? "Reactions: " + Object.entries(counts).map(([e, n]) => `${e} ${n}`).join(" • ") : "No reactions yet.";
+  const box = document.getElementById("statusViewersBox");
   if (s.user_id === currentUser.id) {
     const { data: views } = await supabaseClient.from("story_views").select("viewer_name").eq("story_id", s.id);
-    viewersBox.textContent = "Views (" + (views || []).length + "): " + ((views || []).map((v) => v.viewer_name || "User").join(", ") || "None");
-  } else {
-    viewersBox.textContent = "";
-  }
+    box.textContent = "Seen by (" + (views || []).length + "): " + ((views || []).map((v) => v.viewer_name || "User").join(", ") || "None");
+  } else box.textContent = "";
 }
 
-/* POLLS */
-async function loadPolls() {
-  const box = document.getElementById("pollsList");
-  if (!supabaseClient) return;
-  const { data: polls } = await supabaseClient.from("polls").select("id, user_id, author_name, question, closes_at, created_at").order("created_at", { ascending: false }).limit(5);
-  pollsCache = polls || [];
-  if (!pollsCache.length) { box.innerHTML = ""; return; }
-  const ids = pollsCache.map((p) => p.id);
-  const [{ data: opts }, { data: votes }] = await Promise.all([
-    supabaseClient.from("poll_options").select("id, poll_id, option_text, position").in("poll_id", ids).order("position"),
-    supabaseClient.from("poll_votes").select("poll_id, option_id, user_id").in("poll_id", ids)
-  ]);
-  pollOptionsCache = opts || [];
-  pollVotesCache = votes || [];
-  renderPolls();
-}
-
-function renderPolls() {
-  const box = document.getElementById("pollsList");
-  box.innerHTML = pollsCache.map((p) => {
-    const opts = pollOptionsCache.filter((o) => o.poll_id === p.id);
-    const votes = pollVotesCache.filter((v) => v.poll_id === p.id);
-    const total = votes.length;
-    const myVote = currentUser ? votes.find((v) => v.user_id === currentUser.id) : null;
-    const isClosed = p.closes_at && new Date(p.closes_at) <= new Date();
-
-    const optsHtml = opts.map((o) => {
-      const count = votes.filter((v) => v.option_id === o.id).length;
-      const pct = total ? Math.round((count / total) * 100) : 0;
-      const voted = myVote && myVote.option_id === o.id;
-      return `<button type="button" class="poll-opt-btn ${voted ? "voted" : ""}" ${isClosed ? "disabled" : ""} onclick="votePoll('${p.id}','${o.id}')">
-        <div style="display:flex;justify-content:space-between;"><span>${escapeHtml(o.option_text)}</span><span>${pct}% (${count})</span></div>
-        <div class="poll-bar" style="width:${pct}%;"></div>
-      </button>`;
-    }).join("");
-
-    return `<div class="card">
-      <div style="font-size:11px;color:#0369a1;font-weight:bold;">POLL • ${escapeHtml(p.author_name)} ${isClosed ? "• Closed" : ""}</div>
-      <div style="font-weight:bold;margin:6px 0 10px;">${escapeHtml(p.question)}</div>
-      ${optsHtml}
-      <div style="font-size:11px;color:#64748b;">${total} vote(s)</div>
-    </div>`;
-  }).join("");
-}
-
-async function votePoll(pollId, optionId) {
-  if (!currentUser || !supabaseClient) return alert("Please sign in to vote.");
-  const { error } = await supabaseClient.from("poll_votes")
-    .upsert({ poll_id: pollId, option_id: optionId, user_id: currentUser.id }, { onConflict: "poll_id,user_id" });
-  if (error) return alert("Vote error: " + error.message);
-  await loadPolls();
-}
-
-/* POSTS & Q&A */
+/* POSTS */
 async function loadPosts() {
   if (!supabaseClient) return;
   const postsList = document.getElementById("postsList");
-  const { data: posts, error } = await supabaseClient
-    .from("posts")
-    .select("id, user_id, author_name, username, content, image_url, video_url, shared_from, category, is_sponsored, post_type, created_at")
-    .order("is_sponsored", { ascending: false })
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    postsList.innerHTML = "<div class='card' style='color:crimson;'>Failed to load posts: " + escapeHtml(error.message) + "</div>";
-    return;
-  }
-
+  const { data: posts, error } = await supabaseClient.from("posts")
+    .select("id, user_id, author_name, username, content, image_url, video_url, shared_from, category, is_sponsored, created_at")
+    .order("is_sponsored", { ascending: false }).order("created_at", { ascending: false });
+  if (error) { postsList.innerHTML = "<div class='card' style='color:crimson;'>Failed to load posts: " + escapeHtml(error.message) + "</div>"; return; }
   const [{ data: likes }, { data: comments }] = await Promise.all([
     supabaseClient.from("post_likes").select("post_id, user_id"),
-    supabaseClient.from("post_comments").select("id, post_id, user_id, author_name, username, content, is_best_answer, created_at").order("created_at", { ascending: true })
+    supabaseClient.from("post_comments").select("id, post_id, user_id, author_name, username, content, created_at").order("created_at", { ascending: true })
   ]);
-
-  allPostsCache = posts || [];
-  likesCache = likes || [];
-  commentsCache = comments || [];
-  renderFilteredPosts();
-  scrollToHashPost();
+  allPostsCache = posts || []; likesCache = likes || []; commentsCache = comments || [];
+  renderFilteredPosts(); scrollToHashPost();
 }
 
 function renderFilteredPosts() {
   const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
   const sortMode = (document.getElementById("sortSelect") && document.getElementById("sortSelect").value) || "latest";
-  const folderFilter = (document.getElementById("collectionFilterSelect") && document.getElementById("collectionFilterSelect").value) || "all";
   const savedSet = new Set(getSavedPostIds());
   const postsList = document.getElementById("postsList");
-
   const filtered = allPostsCache.filter((p) => {
-    const isSaved = savedSet.has(p.id);
-    const folderOk = folderFilter === "all" || (isSaved && (getSavedCollectionIdForPost(p.id) || "default") === folderFilter);
-    const catMatch = activeCategory === "All"
-      ? true
-      : activeCategory === "Sponsored"
-        ? Boolean(p.is_sponsored)
-        : activeCategory === "Question"
-          ? p.post_type === "question"
-          : activeCategory === "Saved"
-            ? isSaved
-            : (p.category || "General") === activeCategory;
-    const textMatch = !q ||
-      (p.content || "").toLowerCase().includes(q) ||
-      (p.author_name || "").toLowerCase().includes(q) ||
-      (p.username || "").toLowerCase().includes(q) ||
-      (p.category || "").toLowerCase().includes(q);
-    return catMatch && folderOk && textMatch;
+    const catMatch = activeCategory === "All" ? true
+      : activeCategory === "Sponsored" ? Boolean(p.is_sponsored)
+      : activeCategory === "Saved" ? savedSet.has(p.id)
+      : (p.category || "General") === activeCategory;
+    const textMatch = !q || (p.content || "").toLowerCase().includes(q) || (p.author_name || "").toLowerCase().includes(q) || (p.username || "").toLowerCase().includes(q);
+    return catMatch && textMatch;
   });
-
   if (sortMode === "top") {
-    filtered.sort((a, b) => {
-      const aLikes = likesCache.filter((l) => l.post_id === a.id).length;
-      const bLikes = likesCache.filter((l) => l.post_id === b.id).length;
-      if (bLikes !== aLikes) return bLikes - aLikes;
-      return new Date(b.created_at) - new Date(a.created_at);
-    });
+    filtered.sort((a, b) => (likesCache.filter((l) => l.post_id === b.id).length - likesCache.filter((l) => l.post_id === a.id).length) || (new Date(b.created_at) - new Date(a.created_at)));
   }
-
   postsList.innerHTML = "";
-  if (!filtered.length) {
-    postsList.innerHTML = "<div class='card' style='text-align:center;color:#64748b;'>No posts found.</div>";
-    setupVideoAutoPause();
-    return;
-  }
-
+  if (!filtered.length) { postsList.innerHTML = "<div class='card' style='text-align:center;color:#64748b;'>No posts found.</div>"; setupVideoAutoPause(); return; }
   filtered.forEach((post) => {
     const postLikes = likesCache.filter((l) => l.post_id === post.id);
     const postComments = commentsCache.filter((c) => c.post_id === post.id);
@@ -1213,169 +1043,68 @@ function renderFilteredPosts() {
     const isOwner = Boolean(currentUser && post.user_id === currentUser.id);
     const isFriend = getAcceptedFriends().some((f) => f.id === post.user_id);
     const isCreator = (post.author_name || "").toLowerCase().includes("musa murtala salihu");
-    const isQuestion = post.post_type === "question";
-    const userBadges = computeUserBadges(post.user_id);
-
-    const card = document.createElement("div");
-    card.className = "card";
-    card.id = "post-" + post.id;
-    card.dataset.content = post.content || "";
-
+    const card = document.createElement("div"); card.className = "card"; card.id = "post-" + post.id; card.dataset.content = post.content || "";
     const handle = post.username ? " @" + escapeHtml(post.username) : "";
     const catBadge = `<span class="badge-pill">${escapeHtml(post.category || "General")}</span>`;
-    const qaBadge = isQuestion ? `<span class="badge-pill qa-pill">Q&A</span>` : "";
     const sponsorBadge = post.is_sponsored ? `<span class="badge-pill sponsor-pill">Featured</span>` : "";
     const creatorBadge = isCreator ? `<span class="badge-pill creator-pill">Creator</span>` : "";
-    const topBadge = (!isCreator && userBadges[0]) ? `<span class="badge-pill creator-pill">${escapeHtml(userBadges[0])}</span>` : "";
     const sharedHtml = post.shared_from ? `<div class="shared-tag">Shared from ${escapeHtml(post.shared_from)}</div>` : "";
     const imageHtml = post.image_url ? `<img src="${escapeHtml(post.image_url)}" alt="Post photo" class="post-media post-img">` : "";
     const videoHtml = post.video_url ? `<video src="${escapeHtml(post.video_url)}" controls playsinline preload="metadata" class="post-media"></video>` : "";
-
     const editBtn = isOwner ? `<button type="button" onclick="editPost('${post.id}')" style="background:#e6eef8;color:#102642;padding:6px 12px;font-size:12px;">Edit</button>` : "";
     const deleteBtn = isOwner ? `<button type="button" onclick="deletePost('${post.id}')" style="margin-left:auto;background:#fee2e2;color:#991b1b;padding:6px 12px;font-size:12px;">Delete</button>` : "";
-    const dmBtn = (currentUser && !isOwner && isFriend) ? `<button type="button" onclick="startChatWith('${post.user_id}')" style="background:#e0f2fe;color:#0369a1;padding:6px 12px;font-size:12px;">Message</button>` : "";
+    const dmBtn = (currentUser && !isOwner && isFriend) ? `<button type="button" onclick="openDmFromInbox('${post.user_id}')" style="background:#e0f2fe;color:#0369a1;padding:6px 12px;font-size:12px;">Message</button>` : "";
     const addFriendBtn = (currentUser && !isOwner && !isFriend) ? `<button type="button" class="add-friend-btn" data-id="${escapeHtml(post.user_id)}" data-name="${escapeHtml(post.author_name)}" style="background:#dcfce7;color:#166534;padding:6px 12px;font-size:12px;">Add Friend</button>` : "";
     const repostBtn = currentUser ? `<button type="button" onclick="repostPost('${post.id}')" style="background:#eef2ff;color:#1e3a8a;padding:6px 12px;font-size:12px;">Repost</button>` : "";
-
     const commentsHtml = postComments.map((c) => {
       const cHandle = c.username ? " @" + escapeHtml(c.username) : "";
-      const bestTag = c.is_best_answer ? `<span class="best-pill">Best Answer</span>` : "";
-      const bestBtn = (isQuestion && isOwner && !c.is_best_answer)
-        ? `<button type="button" onclick="markBestAnswer('${post.id}','${c.id}')" style="background:#d1fae5;color:#065f46;padding:2px 8px;font-size:11px;margin-left:6px;">Mark Best</button>`
-        : "";
       const delComment = (currentUser && c.user_id === currentUser.id) ? `<button type="button" onclick="deleteComment('${c.id}')" style="background:none;color:#991b1b;padding:0 4px;font-size:12px;margin-left:6px;">x</button>` : "";
-      return `<div class="comment-item ${c.is_best_answer ? "best-answer" : ""}"><strong>${escapeHtml(c.author_name)}</strong><span style="color:#64748b;">${cHandle}</span>${bestTag}${bestBtn}${delComment}<div style="margin-top:4px;">${escapeHtml(c.content)}</div></div>`;
+      return `<div class="comment-item"><strong>${escapeHtml(c.author_name)}</strong><span style="color:#64748b;">${cHandle}</span>${delComment}<div style="margin-top:4px;">${escapeHtml(c.content)}</div></div>`;
     }).join("");
-
-    const commentForm = currentUser
-      ? `<div class="comment-row"><input type="text" id="commentInput-${post.id}" placeholder="${isQuestion ? "Write an answer..." : "Write a comment..."}"><button type="button" onclick="addComment('${post.id}')">Send</button></div>`
-      : `<div style="font-size:12px;color:#64748b;">Sign in to like or comment.</div>`;
-
-    card.innerHTML = `
-      ${sharedHtml}
-      <strong>${escapeHtml(post.author_name)}</strong>
-      <span style="color:#64748b;font-size:13px;">${handle}</span>${creatorBadge}${topBadge}${qaBadge}${catBadge}${sponsorBadge}
-      <div class="meta-time">${escapeHtml(formatTime(post.created_at))}</div>
-      <p style="margin-top:8px;white-space:pre-wrap;">${escapeHtml(post.content)}</p>
-      ${imageHtml}
-      ${videoHtml}
-      <div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button type="button" onclick="toggleLike('${post.id}', ${likedByMe})" style="background:${likedByMe ? "#102642" : "#e6eef8"};color:${likedByMe ? "#fff" : "#102642"};padding:6px 14px;font-size:12px;">
-          ${likedByMe ? "Liked" : "Like"} (${postLikes.length})
-        </button>
-        <button type="button" onclick="openCollectionModal('${post.id}')" style="background:${savedByMe ? "#fef3c7" : "#e6eef8"};color:${savedByMe ? "#92400e" : "#102642"};padding:6px 12px;font-size:12px;">
-          ${savedByMe ? "Saved" : "Save"}
-        </button>
-        <button type="button" onclick="sharePost('${post.id}')" style="background:#e6eef8;color:#102642;padding:6px 12px;font-size:12px;">Share</button>
-        ${repostBtn} ${addFriendBtn} ${dmBtn} ${editBtn} ${deleteBtn}
-      </div>
-      <div class="comments-box">
-        <div style="font-size:13px;font-weight:bold;margin-bottom:8px;">${isQuestion ? "Answers" : "Comments"} (${postComments.length})</div>
-        ${commentsHtml}
-        ${commentForm}
-      </div>
-    `;
-    const friendButton = card.querySelector(".add-friend-btn");
-    if (friendButton) friendButton.addEventListener("click", () => sendFriendRequest(friendButton.dataset.id, friendButton.dataset.name));
+    const commentForm = currentUser ? `<div class="comment-row"><input type="text" id="commentInput-${post.id}" placeholder="Write a comment..."><button type="button" onclick="addComment('${post.id}')">Send</button></div>` : `<div style="font-size:12px;color:#64748b;">Sign in to like or comment.</div>`;
+    card.innerHTML = `${sharedHtml}<strong>${escapeHtml(post.author_name)}</strong><span style="color:#64748b;font-size:13px;">${handle}</span>${creatorBadge}${catBadge}${sponsorBadge}<div class="meta-time">${escapeHtml(formatTime(post.created_at))}</div><p style="margin-top:8px;white-space:pre-wrap;">${escapeHtml(post.content)}</p>${imageHtml}${videoHtml}<div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><button type="button" onclick="toggleLike('${post.id}', ${likedByMe})" style="background:${likedByMe ? "#102642" : "#e6eef8"};color:${likedByMe ? "#fff" : "#102642"};padding:6px 14px;font-size:12px;">${likedByMe ? "Liked" : "Like"} (${postLikes.length})</button><button type="button" onclick="toggleSavePost('${post.id}')" style="background:${savedByMe ? "#fef3c7" : "#e6eef8"};color:${savedByMe ? "#92400e" : "#102642"};padding:6px 12px;font-size:12px;">${savedByMe ? "Saved" : "Save"}</button><button type="button" onclick="sharePost('${post.id}')" style="background:#e6eef8;color:#102642;padding:6px 12px;font-size:12px;">Share</button>${repostBtn}${addFriendBtn}${dmBtn}${editBtn}${deleteBtn}</div><div class="comments-box"><div style="font-size:13px;font-weight:bold;margin-bottom:8px;">Comments (${postComments.length})</div>${commentsHtml}${commentForm}</div>`;
+    const fb = card.querySelector(".add-friend-btn");
+    if (fb) fb.addEventListener("click", () => sendFriendRequest(fb.dataset.id, fb.dataset.name));
     postsList.appendChild(card);
   });
-
   setupVideoAutoPause();
-}
-
-async function markBestAnswer(postId, commentId) {
-  if (!currentUser || !supabaseClient) return;
-  await supabaseClient.from("post_comments").update({ is_best_answer: false }).eq("post_id", postId);
-  const { error } = await supabaseClient.from("post_comments").update({ is_best_answer: true }).eq("id", commentId);
-  if (error) return alert("Best answer error: " + error.message);
-  await supabaseClient.from("posts").update({ best_answer_id: commentId }).eq("id", postId).eq("user_id", currentUser.id);
-  await loadPosts();
-  renderProfileBadges();
 }
 
 async function addLocalPost() {
   if (!currentUser || !supabaseClient) return alert("Please sign in first.");
-  const input = document.getElementById("postInput");
-  const postType = document.getElementById("postTypeSelect").value || "post";
-  const category = document.getElementById("postCategory").value || "General";
-  const imgInput = document.getElementById("postImage");
-  const vidInput = document.getElementById("postVideo");
-  const postBtn = document.getElementById("postBtn");
-
-  const pollQ = (document.getElementById("pollQuestion").value || "").trim();
-  const pollOpts = [
-    (document.getElementById("pollOpt1").value || "").trim(),
-    (document.getElementById("pollOpt2").value || "").trim(),
-    (document.getElementById("pollOpt3").value || "").trim()
-  ].filter(Boolean);
-
+  const input = document.getElementById("postInput"), category = document.getElementById("postCategory").value || "General";
+  const imgFile = document.getElementById("postImage").files && document.getElementById("postImage").files[0];
+  const vidFile = document.getElementById("postVideo").files && document.getElementById("postVideo").files[0];
   const text = input.value.trim();
-  const imgFile = imgInput.files && imgInput.files[0];
-  const vidFile = vidInput.files && vidInput.files[0];
-  const hasPoll = Boolean(pollQ && pollOpts.length >= 2);
-  if (!text && !imgFile && !vidFile && !hasPoll) return;
-
+  if (!text && !imgFile && !vidFile) return;
+  const btn = document.getElementById("postBtn"); btn.disabled = true; btn.textContent = "Uploading...";
+  let imageUrl = null, videoUrl = null;
+  if (imgFile) {
+    const ext = (imgFile.name.split(".").pop() || "jpg").toLowerCase();
+    const path = `${currentUser.id}/${Date.now()}.${ext}`;
+    const { error } = await supabaseClient.storage.from("post-images").upload(path, imgFile);
+    if (error) { btn.disabled = false; btn.textContent = "Post Update"; return alert("Image error: " + error.message); }
+    imageUrl = supabaseClient.storage.from("post-images").getPublicUrl(path).data.publicUrl;
+  }
+  if (vidFile) {
+    const ext = (vidFile.name.split(".").pop() || "mp4").toLowerCase();
+    const path = `${currentUser.id}/${Date.now()}.${ext}`;
+    const { error } = await supabaseClient.storage.from("post-videos").upload(path, vidFile);
+    if (error) { btn.disabled = false; btn.textContent = "Post Update"; return alert("Video error: " + error.message); }
+    videoUrl = supabaseClient.storage.from("post-videos").getPublicUrl(path).data.publicUrl;
+  }
   const meta = currentUser.user_metadata || {};
-  const authorName = meta.full_name || meta.username || currentUser.email;
-
-  postBtn.disabled = true; postBtn.textContent = "Publishing...";
-  if (hasPoll) {
-    const { data: poll, error: pErr } = await supabaseClient.from("polls")
-      .insert({ user_id: currentUser.id, author_name: authorName, question: pollQ }).select("id").single();
-    if (pErr) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Poll error: " + pErr.message); }
-    await supabaseClient.from("poll_options").insert(pollOpts.map((t, idx) => ({ poll_id: poll.id, option_text: t, position: idx })));
-    document.getElementById("pollQuestion").value = "";
-    document.getElementById("pollOpt1").value = "";
-    document.getElementById("pollOpt2").value = "";
-    document.getElementById("pollOpt3").value = "";
-    document.getElementById("pollPanel").classList.remove("open");
-    document.getElementById("pollToolBtn").classList.remove("active");
-  }
-
-  if (text || imgFile || vidFile) {
-    if (imgFile && !imgFile.type.startsWith("image/")) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Invalid image."); }
-    if (vidFile && !["video/mp4", "video/webm"].includes(vidFile.type)) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Only MP4/WEBM."); }
-    if (imgFile && imgFile.size > 5 * 1024 * 1024) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Photo max 5MB."); }
-    if (vidFile && vidFile.size > 25 * 1024 * 1024) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Video max 25MB."); }
-
-    let imageUrl = null, videoUrl = null;
-    if (imgFile) {
-      const ext = (imgFile.name.split(".").pop() || "jpg").toLowerCase();
-      const path = `${currentUser.id}/${Date.now()}.${ext}`;
-      const { error } = await supabaseClient.storage.from("post-images").upload(path, imgFile);
-      if (error) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Image error: " + error.message); }
-      imageUrl = supabaseClient.storage.from("post-images").getPublicUrl(path).data.publicUrl;
-    }
-    if (vidFile) {
-      const ext = (vidFile.name.split(".").pop() || "mp4").toLowerCase();
-      const path = `${currentUser.id}/${Date.now()}.${ext}`;
-      const { error } = await supabaseClient.storage.from("post-videos").upload(path, vidFile);
-      if (error) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Video error: " + error.message); }
-      videoUrl = supabaseClient.storage.from("post-videos").getPublicUrl(path).data.publicUrl;
-    }
-    const { error } = await supabaseClient.from("posts").insert({
-      user_id: currentUser.id, author_name: authorName, username: meta.username || null,
-      content: text || "", category, post_type: postType, image_url: imageUrl, video_url: videoUrl
-    });
-    if (error) { postBtn.disabled = false; postBtn.textContent = "Post Update"; return alert("Error posting: " + error.message); }
-    input.value = ""; imgInput.value = ""; vidInput.value = "";
-    document.getElementById("photoPanel").classList.remove("open");
-    document.getElementById("videoPanel").classList.remove("open");
-    document.getElementById("photoToolBtn").classList.remove("active");
-    document.getElementById("videoToolBtn").classList.remove("active");
-  }
-  postBtn.disabled = false; postBtn.textContent = "Post Update";
-  await loadAllFeedData();
+  await supabaseClient.from("posts").insert({ user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: text || "", category, image_url: imageUrl, video_url: videoUrl });
+  btn.disabled = false; btn.textContent = "Post Update";
+  input.value = ""; document.getElementById("postImage").value = ""; document.getElementById("postVideo").value = "";
+  document.getElementById("photoPanel").classList.remove("open"); document.getElementById("videoPanel").classList.remove("open");
+  await loadPosts();
 }
 
-/* FRIENDS & CHAT */
+/* FRIENDS, DM & GROUP PHOTO CHAT */
 async function sendFriendRequest(targetUserId, targetName) {
-  if (!currentUser || !supabaseClient || currentUser.id === targetUserId) return;
   const meta = currentUser.user_metadata || {};
-  const { error } = await supabaseClient.from("friendships").insert({
-    requester_id: currentUser.id, addressee_id: targetUserId,
-    requester_name: meta.full_name || meta.username || currentUser.email, addressee_name: targetName || "User"
-  });
+  const { error } = await supabaseClient.from("friendships").insert({ requester_id: currentUser.id, addressee_id: targetUserId, requester_name: meta.full_name || meta.username || currentUser.email, addressee_name: targetName || "User" });
   if (error) return alert(error.message.includes("duplicate") ? "Request already sent." : "Error: " + error.message);
   alert("Friend request sent!"); loadFriends();
 }
@@ -1383,116 +1112,62 @@ async function sendFriendRequest(targetUserId, targetName) {
 async function loadFriends() {
   if (!currentUser || !supabaseClient) return;
   const box = document.getElementById("friendsList");
-  const { data, error } = await supabaseClient.from("friendships")
-    .select("*").or(`requester_id.eq.${currentUser.id},addressee_id.eq.${currentUser.id}`).order("created_at", { ascending: false });
-  if (error) { box.innerHTML = "<div style='color:crimson;'>" + escapeHtml(error.message) + "</div>"; return; }
+  const { data } = await supabaseClient.from("friendships").select("*").or(`requester_id.eq.${currentUser.id},addressee_id.eq.${currentUser.id}`).order("created_at", { ascending: false });
   friendshipsCache = data || [];
-  refreshBadges(); populateChatUsers(); populateAddMemberSelect(); renderFilteredPosts();
+  populateChatUsers(); populateAddMemberSelect(); renderFilteredPosts(); renderChatInbox();
   if (!friendshipsCache.length) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>No requests or friends yet.</div>"; return; }
   box.innerHTML = friendshipsCache.map((f) => {
-    const incoming = f.addressee_id === currentUser.id;
-    const peerId = incoming ? f.requester_id : f.addressee_id;
-    const peerName = incoming ? f.requester_name : f.addressee_name;
+    const incoming = f.addressee_id === currentUser.id, peerId = incoming ? f.requester_id : f.addressee_id, peerName = incoming ? f.requester_name : f.addressee_name;
     const actions = (f.status === "pending" && incoming)
-      ? `<button type="button" onclick="respondFriend('${f.id}','accepted')" style="background:#102642;color:#fff;padding:5px 10px;font-size:12px;">Accept</button>
-         <button type="button" onclick="respondFriend('${f.id}','rejected')" style="background:#fee2e2;color:#991b1b;padding:5px 10px;font-size:12px;">Decline</button>`
-      : (f.status === "accepted"
-          ? `<button type="button" onclick="startChatWith('${peerId}')" style="background:#e0f2fe;color:#0369a1;padding:5px 10px;font-size:12px;">Chat</button>`
-          : `<span style="font-size:12px;color:#64748b;">${escapeHtml(f.status)}</span>`);
+      ? `<button type="button" onclick="respondFriend('${f.id}','accepted')" style="background:#102642;color:#fff;padding:5px 10px;font-size:12px;">Accept</button><button type="button" onclick="respondFriend('${f.id}','rejected')" style="background:#fee2e2;color:#991b1b;padding:5px 10px;font-size:12px;">Decline</button>`
+      : (f.status === "accepted" ? `<button type="button" onclick="openDmFromInbox('${peerId}')" style="background:#e0f2fe;color:#0369a1;padding:5px 10px;font-size:12px;">Chat</button>` : `<span style="font-size:12px;color:#64748b;">${escapeHtml(f.status)}</span>`);
     return `<div class="comment-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span><strong>${escapeHtml(peerName)}</strong></span><span style="display:flex;gap:6px;">${actions}</span></div>`;
   }).join("");
 }
 
 async function respondFriend(id, status) {
-  const { error } = await supabaseClient.from("friendships").update({ status }).eq("id", id).eq("addressee_id", currentUser.id);
-  if (error) return alert("Error: " + error.message);
-  await loadFriends();
+  await supabaseClient.from("friendships").update({ status }).eq("id", id).eq("addressee_id", currentUser.id);
+  await loadFriends(); await loadInboxMeta();
 }
 
 function populateChatUsers() {
-  const select = document.getElementById("chatPartnerSelect");
-  const prev = select.value;
-  const friends = getAcceptedFriends();
+  const select = document.getElementById("chatPartnerSelect"), prev = select.value;
   select.innerHTML = "";
-  friends.forEach((f) => { const opt = document.createElement("option"); opt.value = f.id; opt.textContent = f.name; select.appendChild(opt); });
-  if (prev && friends.some((f) => f.id === prev)) select.value = prev;
-}
-
-function startChatWith(userId) {
-  if (!getAcceptedFriends().some((f) => f.id === userId)) return alert("Accept friend request first.");
-  switchTab("chat"); switchChatMode("private"); populateChatUsers();
-  const select = document.getElementById("chatPartnerSelect");
-  if (select) { select.value = userId; loadMessages(); }
+  getAcceptedFriends().forEach((f) => { const opt = document.createElement("option"); opt.value = f.id; opt.textContent = f.name; select.appendChild(opt); });
+  if (prev) select.value = prev;
 }
 
 async function loadMessages() {
-  if (!currentUser || !supabaseClient) return;
-  const partnerId = document.getElementById("chatPartnerSelect").value;
-  const box = document.getElementById("chatMessages");
+  const partnerId = document.getElementById("chatPartnerSelect").value, box = document.getElementById("chatMessages");
   if (!partnerId) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Accept a friend request to start private chat.</div>"; return; }
   await supabaseClient.from("messages").update({ is_read: true }).eq("sender_id", partnerId).eq("receiver_id", currentUser.id).eq("is_read", false);
-  refreshBadges();
-  const { data } = await supabaseClient.from("messages")
-    .select("id, sender_id, receiver_id, sender_name, content, created_at, is_read")
-    .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`)
-    .order("created_at", { ascending: true });
-  box.innerHTML = "";
-  if (!data || !data.length) { box.innerHTML = "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet.</div>"; return; }
-  data.forEach((m) => {
+  loadInboxMeta();
+  const { data } = await supabaseClient.from("messages").select("id, sender_id, receiver_id, sender_name, content, created_at, is_read")
+    .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`).order("created_at", { ascending: true });
+  box.innerHTML = (data || []).map((m) => {
     const mine = m.sender_id === currentUser.id;
-    const bubble = document.createElement("div");
-    bubble.className = "msg-bubble " + (mine ? "msg-me" : "msg-them");
-    bubble.innerHTML = `<div class="msg-label">${mine ? "You" : escapeHtml(m.sender_name || "Friend")}</div><div>${escapeHtml(m.content)}</div><div class="msg-time">${escapeHtml(formatTime(m.created_at))}${mine ? (m.is_read ? " • Seen" : " • Sent") : ""}</div>`;
-    box.appendChild(bubble);
-  });
+    return `<div class="msg-bubble ${mine ? "msg-me" : "msg-them"}"><div class="msg-label">${mine ? "You" : escapeHtml(m.sender_name || "Friend")}</div><div>${escapeHtml(m.content)}</div><div class="msg-time">${escapeHtml(formatTime(m.created_at))}${mine ? (m.is_read ? " • Seen" : " • Sent") : ""}</div></div>`;
+  }).join("") || "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet.</div>";
   box.scrollTop = box.scrollHeight;
 }
 
 async function sendMessage() {
-  if (!currentUser || !supabaseClient) return;
   const partnerId = document.getElementById("chatPartnerSelect").value;
   if (!getAcceptedFriends().some((f) => f.id === partnerId)) return alert("Private chat is only for accepted friends.");
-  const input = document.getElementById("chatInput");
-  const content = input.value.trim();
+  const input = document.getElementById("chatInput"), content = input.value.trim();
   if (!partnerId || !content) return;
   const meta = currentUser.user_metadata || {};
-  const { error } = await supabaseClient.from("messages").insert({
-    sender_id: currentUser.id, receiver_id: partnerId, sender_name: meta.full_name || meta.username || currentUser.email, content
-  });
-  if (error) return alert("Chat error: " + error.message);
+  await supabaseClient.from("messages").insert({ sender_id: currentUser.id, receiver_id: partnerId, sender_name: meta.full_name || meta.username || currentUser.email, content });
   input.value = ""; await loadMessages();
 }
 
 async function createGroup() {
-  const input = document.getElementById("newGroupName");
-  const name = input.value.trim();
+  const input = document.getElementById("newGroupName"), name = input.value.trim();
   if (!name) return;
   const { data: group, error } = await supabaseClient.from("chat_groups").insert({ name, created_by: currentUser.id }).select("id, name, created_by").single();
   if (error) return alert("Group error: " + error.message);
   input.value = ""; document.getElementById("createGroupPanel").classList.remove("open");
-  await loadGroups(); openGroupRoom(group.id);
-}
-
-async function loadGroups() {
-  const container = document.getElementById("groupsListContainer");
-  const [{ data: groups }, { data: myMemberships }] = await Promise.all([
-    supabaseClient.from("chat_groups").select("id, name, created_by").order("created_at", { ascending: false }),
-    supabaseClient.from("chat_group_members").select("group_id").eq("user_id", currentUser.id)
-  ]);
-  groupsCache = groups || [];
-  groupMembershipsCache = (myMemberships || []).map((m) => m.group_id);
-  populateAddMemberSelect();
-  container.innerHTML = "";
-  groupsCache.forEach((g) => {
-    const isAdmin = g.created_by === currentUser.id;
-    const isMember = isAdmin || groupMembershipsCache.includes(g.id);
-    const row = document.createElement("div"); row.className = "group-row";
-    row.innerHTML = `<div><strong>${escapeHtml(g.name)}</strong><div style="font-size:11px;color:#64748b;">${isAdmin ? "Admin" : (isMember ? "Member" : "Tap to request join")}</div></div>`;
-    const btn = document.createElement("button"); btn.type = "button"; btn.textContent = isMember ? "Open" : "View";
-    btn.style.cssText = isMember ? "background:#102642;color:#fff;padding:7px 12px;font-size:12px;" : "background:#dcfce7;color:#166534;padding:7px 12px;font-size:12px;";
-    btn.onclick = () => openGroupRoom(g.id);
-    row.appendChild(btn); container.appendChild(row);
-  });
+  activeGroupId = group.id; await loadInboxMeta(); switchChatMode("groups");
 }
 
 function populateAddMemberSelect() {
@@ -1504,8 +1179,6 @@ function populateAddMemberSelect() {
 async function openGroupRoom(groupId) {
   activeGroupId = groupId;
   const activeGroup = groupsCache.find((g) => g.id === groupId);
-  document.getElementById("groupsListView").style.display = "none";
-  document.getElementById("groupRoomView").style.display = "block";
   document.getElementById("activeGroupTitle").textContent = activeGroup ? activeGroup.name : "Group";
   await onGroupChanged();
 }
@@ -1513,16 +1186,14 @@ async function openGroupRoom(groupId) {
 async function requestJoinGroup() {
   const meta = currentUser.user_metadata || {};
   const { error } = await supabaseClient.from("chat_group_requests").insert({ group_id: activeGroupId, user_id: currentUser.id, requester_name: meta.full_name || meta.username || currentUser.email });
-  if (error) return alert(error.message.includes("duplicate") ? "Join request already sent." : "Error: " + error.message);
+  if (error) return alert(error.message.includes("duplicate") ? "Already requested." : "Error: " + error.message);
   alert("Join request sent!"); await onGroupChanged();
 }
 
 async function addMemberToGroup() {
-  const select = document.getElementById("addMemberSelect");
-  const userId = select.value; const opt = select.options[select.selectedIndex];
+  const select = document.getElementById("addMemberSelect"), userId = select.value, opt = select.options[select.selectedIndex];
   if (!userId) return;
-  const { error } = await supabaseClient.from("chat_group_members").insert({ group_id: activeGroupId, user_id: userId, member_name: opt ? (opt.dataset.name || opt.textContent) : "Friend" });
-  if (error) return alert("Add member error: " + error.message);
+  await supabaseClient.from("chat_group_members").insert({ group_id: activeGroupId, user_id: userId, member_name: opt ? (opt.dataset.name || opt.textContent) : "Friend" });
   await onGroupChanged();
 }
 
@@ -1549,8 +1220,7 @@ async function loadGroupRequests(groupId, isAdmin) {
 }
 
 async function onGroupChanged() {
-  const groupId = activeGroupId;
-  const group = groupsCache.find((g) => g.id === groupId);
+  const groupId = activeGroupId, group = groupsCache.find((g) => g.id === groupId);
   const isAdmin = Boolean(group && currentUser && group.created_by === currentUser.id);
   document.getElementById("adminControls").style.display = isAdmin ? "block" : "none";
   const { data: members } = await supabaseClient.from("chat_group_members").select("user_id, member_name").eq("group_id", groupId);
@@ -1570,19 +1240,44 @@ async function loadGroupMessages(groupId, isMember) {
   const { data } = await supabaseClient.from("group_messages").select("id, sender_id, sender_name, content, created_at").eq("group_id", groupId).order("created_at", { ascending: true });
   box.innerHTML = (data || []).map((m) => {
     const mine = m.sender_id === currentUser.id;
-    return `<div class="msg-bubble ${mine ? "msg-me" : "msg-them"}"><div class="msg-label">${mine ? "You" : escapeHtml(m.sender_name || "Member")}</div><div>${escapeHtml(m.content)}</div><div class="msg-time">${escapeHtml(formatTime(m.created_at))}</div></div>`;
+    const raw = m.content || "";
+    const match = raw.match(/\[img:(https?:\/\/[^\]]+)\]/i);
+    const imgUrl = match ? match[1] : "";
+    const textPart = raw.replace(/\[img:https?:\/\/[^\]]+\]/gi, "").trim();
+    const imgHtml = imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="Group photo" class="msg-img">` : "";
+    return `<div class="msg-bubble ${mine ? "msg-me" : "msg-them"}"><div class="msg-label">${mine ? "You" : escapeHtml(m.sender_name || "Member")}</div>${textPart ? `<div>${escapeHtml(textPart)}</div>` : ""}${imgHtml}<div class="msg-time">${escapeHtml(formatTime(m.created_at))}</div></div>`;
   }).join("") || "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet.</div>";
   box.scrollTop = box.scrollHeight;
 }
 
+function updateGroupPhotoPreview() {
+  const f = document.getElementById("groupPhotoInput").files && document.getElementById("groupPhotoInput").files[0];
+  document.getElementById("groupPhotoPreview").textContent = f ? "Photo selected: " + f.name : "";
+}
+
 async function sendGroupMessage() {
-  const input = document.getElementById("groupInput");
-  const content = input.value.trim();
-  if (!content || !activeGroupId) return;
+  const input = document.getElementById("groupInput"), fileInput = document.getElementById("groupPhotoInput");
+  const text = input.value.trim(), file = fileInput.files && fileInput.files[0];
+  if ((!text && !file) || !activeGroupId) return;
+  const btn = document.getElementById("groupSendBtn"); btn.disabled = true;
+  let content = text;
+  if (file) {
+    if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) { btn.disabled = false; return alert("Select an image up to 5MB."); }
+    const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+    const path = `${activeGroupId}/${currentUser.id}-${Date.now()}.${ext}`;
+    let bucket = "group-images";
+    let { error } = await supabaseClient.storage.from(bucket).upload(path, file);
+    if (error) { bucket = "post-images"; ({ error } = await supabaseClient.storage.from(bucket).upload(path, file)); }
+    if (error) { btn.disabled = false; return alert("Photo upload failed: " + error.message); }
+    const url = supabaseClient.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+    content = (text ? text + " " : "") + `[img:${url}]`;
+  }
   const meta = currentUser.user_metadata || {};
   const { error } = await supabaseClient.from("group_messages").insert({ group_id: activeGroupId, sender_id: currentUser.id, sender_name: meta.full_name || meta.username || currentUser.email, content });
+  btn.disabled = false;
   if (error) return alert("Group chat error: " + error.message);
-  input.value = ""; await onGroupChanged();
+  input.value = ""; fileInput.value = ""; document.getElementById("groupPhotoPreview").textContent = "";
+  await onGroupChanged();
 }
 
 function subscribeRealtimeGroups() {
@@ -1605,10 +1300,7 @@ async function repostPost(postId) {
   const post = allPostsCache.find((p) => p.id === postId);
   if (!post || !currentUser) return;
   const meta = currentUser.user_metadata || {};
-  await supabaseClient.from("posts").insert({
-    user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null,
-    content: post.content || "", category: post.category || "General", image_url: post.image_url || null, video_url: post.video_url || null, shared_from: post.author_name
-  });
+  await supabaseClient.from("posts").insert({ user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: post.content || "", category: post.category || "General", image_url: post.image_url || null, video_url: post.video_url || null, shared_from: post.author_name });
   await loadPosts();
 }
 
@@ -1621,13 +1313,10 @@ async function editPost(postId) {
 }
 
 async function addComment(postId) {
-  const input = document.getElementById("commentInput-" + postId);
-  const text = input ? input.value.trim() : "";
+  const input = document.getElementById("commentInput-" + postId), text = input ? input.value.trim() : "";
   if (!text || !currentUser) return;
   const meta = currentUser.user_metadata || {};
-  await supabaseClient.from("post_comments").insert({
-    post_id: postId, user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: text
-  });
+  await supabaseClient.from("post_comments").insert({ post_id: postId, user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: text });
   await loadPosts();
 }
 
@@ -1639,9 +1328,7 @@ async function deleteComment(commentId) {
 
 async function toggleLike(postId, alreadyLiked) {
   if (!currentUser) return alert("Please sign in first.");
-  await (alreadyLiked
-    ? supabaseClient.from("post_likes").delete().eq("post_id", postId).eq("user_id", currentUser.id)
-    : supabaseClient.from("post_likes").insert({ post_id: postId, user_id: currentUser.id }));
+  await (alreadyLiked ? supabaseClient.from("post_likes").delete().eq("post_id", postId).eq("user_id", currentUser.id) : supabaseClient.from("post_likes").insert({ post_id: postId, user_id: currentUser.id }));
   await loadPosts();
 }
 
@@ -1656,8 +1343,8 @@ showSection("home");
 if (supabaseClient) {
   supabaseClient.auth.getSession().then(({ data }) => {
     if (data && data.session && data.session.user) renderUserFeed(data.session.user);
-    else loadAllFeedData();
-  }).catch(() => loadAllFeedData());
+    else { loadPosts(); loadStatuses(); }
+  }).catch(() => { loadPosts(); loadStatuses(); });
 }
 </script>
 </body>
