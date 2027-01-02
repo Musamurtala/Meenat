@@ -31,7 +31,7 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .card { background: white; margin: 10px auto; padding: 14px; max-width: 500px; border-radius: 14px; box-shadow: 0 2px 12px #10264212; text-align: left; }
 .features .card { text-align: center; max-width: 420px; }
 .auth-box { display: none; background: white; max-width: 420px; margin: 24px auto; padding: 24px; border-radius: 14px; box-shadow: 0 2px 12px #10264212; }
-.auth-box input, textarea, input[type="file"], select { width: 100%; padding: 10px; margin: 6px 0 10px; border: 1px solid #cbd5e1; border-radius: 9px; font-family: inherit; background: #fff; }
+.auth-box input, textarea, select { width: 100%; padding: 10px; margin: 6px 0 10px; border: 1px solid #cbd5e1; border-radius: 9px; font-family: inherit; background: #fff; }
 .primary-btn { background: #102642; color: white; width: 100%; }
 .secondary-btn { background: #e6eef8; color: #102642; margin-top: 8px; width: 100%; }
 .danger-btn { background: #fee2e2; color: #991b1b; width: 100%; }
@@ -44,11 +44,14 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .menu-item { display: block; width: 100%; text-align: left; background: #f1f5f9; color: #102642; margin-bottom: 8px; padding: 11px 12px; border-radius: 10px; }
 .composer-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
 .composer-tools { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
-.tool-btn { background: #e6eef8; color: #102642; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-.tool-btn.active { background: #dbeafe; color: #0369a1; }
-.media-panel { display: none; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
-.media-panel.open { display: block; }
-.file-hint { font-size: 11px; color: #64748b; margin-top: -4px; }
+.tool-btn { background: #e6eef8; color: #102642; padding: 6px 10px; font-size: 12px; border-radius: 8px; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.add-pill { display: inline-flex; align-items: center; justify-content: center; background: #102642; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: bold; cursor: pointer; }
+.add-pill.green { background: #059669; }
+.media-preview { position: relative; margin: 8px 0 10px; border-radius: 12px; overflow: hidden; background: #000; display: none; }
+.media-preview img, .media-preview video { width: 100%; max-height: 260px; object-fit: cover; display: block; }
+.clear-media-btn { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,.72); color: #fff; font-size: 16px; padding: 0; line-height: 28px; text-align: center; }
+.group-preview-wrap { position: relative; display: none; margin: 6px 0 2px; border-radius: 10px; overflow: hidden; max-width: 210px; background: #000; }
+.group-preview-wrap img { width: 100%; max-height: 150px; object-fit: cover; display: block; }
 .feed-toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
 .feed-toolbar select { margin: 0; padding: 7px 10px; font-size: 12px; flex: 1; }
 .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 4px; }
@@ -88,7 +91,7 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .status-ring { width: 58px; height: 58px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #059669, #34d399); display: flex; align-items: center; justify-content: center; }
 .status-ring.add { background: #e2e8f0; color: #102642; font-size: 24px; font-weight: bold; }
 .avatar-img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #102642; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; flex-shrink: 0; }
-.avatar-lg { width: 84px; height: 84px; font-size: 24px; }
+.avatar-lg { width: 92px; height: 92px; font-size: 26px; }
 .status-label { font-size: 11px; max-width: 72px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
 .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 60; background: #000000b8; align-items: center; justify-content: center; padding: 14px; }
 .modal-backdrop.open { display: flex; }
@@ -133,7 +136,6 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
     </div>
     <div class="menu-creator">Created by <strong>Ropt. Musa Murtala Salihu</strong></div>
     <div id="menuUserInfo" style="font-size:12px;color:#64748b;margin-bottom:12px;"></div>
-
     <button type="button" class="menu-item" onclick="menuGoTab('feed')">Feed & Status</button>
     <button type="button" class="menu-item" onclick="menuGoTab('friends')">Friends & Requests</button>
     <button type="button" class="menu-item" onclick="menuGoChat('private')">Private Chat</button>
@@ -141,27 +143,33 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
     <button type="button" class="menu-item" onclick="menuGoTab('profile')">Profile & Photo</button>
     <button type="button" class="menu-item" onclick="closeMenu(); openStatusUpload();">Post WhatsApp Status</button>
     <button type="button" class="menu-item" id="notifPermBtn" onclick="enableBrowserNotifications()">Enable Phone Alerts</button>
-
     <hr style="border:none;border-top:1px solid #e2e8f0;margin:12px 0;">
     <div style="font-size:13px;font-weight:bold;margin-bottom:6px;">Change Password</div>
     <input type="password" id="menuNewPassword" minlength="8" placeholder="New password (min 8 chars)" style="width:100%;padding:9px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;">
     <input type="password" id="menuConfirmPassword" minlength="8" placeholder="Confirm new password" style="width:100%;padding:9px;margin-bottom:8px;border:1px solid #cbd5e1;border-radius:8px;">
     <button type="button" class="primary-btn" onclick="changePassword('menu')">Update Password</button>
     <div id="menuPassMsg" class="status-msg"></div>
-
     <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;">
     <button type="button" class="danger-btn" onclick="signOutUser()">Sign Out</button>
   </aside>
 </div>
 
-<!-- WHATSAPP-STYLE STATUS UPLOAD MODAL -->
+<!-- 1. STATUS UPLOAD MODAL (ADD + PREVIEW) -->
 <div id="statusUploadModal" class="modal-backdrop" onclick="closeStatusUpload()">
   <div class="modal-card" onclick="event.stopPropagation()">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <strong>My Status (24h)</strong>
       <button type="button" onclick="closeStatusUpload()" style="background:#e2e8f0;padding:5px 10px;font-size:12px;">Close</button>
     </div>
-    <input type="file" id="statusFile" accept="image/*,video/mp4,video/webm">
+    <div style="margin-bottom:8px;">
+      <label for="statusFile" class="add-pill green">Add</label>
+      <input type="file" id="statusFile" accept="image/*,video/mp4,video/webm" hidden>
+    </div>
+    <div id="statusPreviewWrap" class="media-preview">
+      <img id="statusPreviewImg" alt="Status preview" style="display:none;">
+      <video id="statusPreviewVideo" controls playsinline style="display:none;"></video>
+      <button type="button" id="statusClearBtn" class="clear-media-btn">×</button>
+    </div>
     <textarea id="statusCaption" rows="3" placeholder="Type a status update or caption..."></textarea>
     <button type="button" id="statusUploadBtn" class="primary-btn" onclick="uploadStatus()">Post Status</button>
   </div>
@@ -202,9 +210,9 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
 
 <section class="features" id="features">
   <h2>Why MEENAT</h2>
-  <div class="card"><h3>WhatsApp-Style Status</h3><p>Share 24-hour photo or text updates with views and reactions.</p></div>
-  <div class="card"><h3>Group Photo Chat</h3><p>Send photos directly inside group chats with approved members.</p></div>
-  <div class="card"><h3>Custom Profiles</h3><p>Upload your profile photo and manage your account easily.</p></div>
+  <div class="card"><h3>WhatsApp-Style Status</h3><p>Share 24-hour photo, video, or text updates with views and reactions.</p></div>
+  <div class="card"><h3>Group Photo Chat</h3><p>Send photos directly inside group chats with live preview.</p></div>
+  <div class="card"><h3>Custom Profiles</h3><p>Upload your profile photo with instant preview.</p></div>
 </section>
 
 <section id="register" class="auth-box">
@@ -241,13 +249,12 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
 
 <section id="appShell">
   <div id="feedTab">
-    <!-- WHATSAPP STATUS STRIP -->
     <div class="card" style="padding:10px 12px;">
       <div style="font-size:12px;font-weight:bold;color:#059669;margin-bottom:6px;">Status Updates (24h)</div>
       <div class="status-strip" id="statusStrip"></div>
     </div>
 
-    <!-- COMPOSER -->
+    <!-- 2. FEED COMPOSER (ADD + PREVIEW) -->
     <div id="composerCard" class="card">
       <div class="composer-head">
         <div style="display:flex;align-items:center;gap:10px;">
@@ -262,8 +269,8 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
       <div id="composerBody">
         <textarea id="postInput" rows="2" placeholder="Share a moment or thought..."></textarea>
         <div class="composer-tools">
-          <button type="button" class="tool-btn" id="photoToolBtn" onclick="toggleMediaPanel('photo')">+ Photo</button>
-          <button type="button" class="tool-btn" id="videoToolBtn" onclick="toggleMediaPanel('video')">+ Video</button>
+          <label for="postMediaInput" class="add-pill">Add</label>
+          <input type="file" id="postMediaInput" accept="image/*,video/mp4,video/webm" hidden>
           <select id="postCategory" style="width:auto;margin:0;padding:6px 10px;font-size:12px;">
             <option value="General">General</option>
             <option value="Education">Education</option>
@@ -271,19 +278,15 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
             <option value="Tech">Tech</option>
           </select>
         </div>
-        <div id="photoPanel" class="media-panel">
-          <input type="file" id="postImage" accept="image/*" style="margin:0 0 4px;">
-          <div class="file-hint">Photo • max 5MB</div>
-        </div>
-        <div id="videoPanel" class="media-panel">
-          <input type="file" id="postVideo" accept="video/mp4,video/webm" style="margin:0 0 4px;">
-          <div class="file-hint">MP4 / WEBM • max 25MB</div>
+        <div id="postPreviewWrap" class="media-preview">
+          <img id="postPreviewImg" alt="Post preview" style="display:none;">
+          <video id="postPreviewVideo" controls playsinline style="display:none;"></video>
+          <button type="button" id="postClearBtn" class="clear-media-btn">×</button>
         </div>
         <button type="button" id="postBtn" class="primary-btn" onclick="addLocalPost()">Post Update</button>
       </div>
     </div>
 
-    <!-- SEARCH, SORT & FILTERS -->
     <div class="card" style="padding:10px 12px;">
       <input type="text" id="searchInput" placeholder="Search posts, topics, or authors..." oninput="renderFilteredPosts()" style="margin:0 0 8px;">
       <div class="feed-toolbar">
@@ -335,7 +338,7 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
         <div class="wa-title">Chats</div>
         <button type="button" class="tool-btn" onclick="toggleCreateGroupPanel()">+ New Group</button>
       </div>
-      <div id="createGroupPanel" class="media-panel">
+      <div id="createGroupPanel" style="display:none;margin-bottom:10px;">
         <input type="text" id="newGroupName" placeholder="Group name (e.g. MEENAT Study Group)" style="margin:0 0 8px;">
         <button type="button" class="primary-btn" onclick="createGroup()">Create Group</button>
       </div>
@@ -359,6 +362,7 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
       </div>
     </div>
 
+    <!-- 3. GROUP PHOTO CHAT (ADD + PREVIEW) -->
     <div id="groupsChatBox" style="display:none;">
       <div id="groupRoomView" class="card" style="padding:12px;">
         <div class="wa-header">
@@ -388,10 +392,13 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
         </div>
 
         <div id="groupMessagesBox" class="chat-box"></div>
-        <div id="groupPhotoPreview" style="font-size:11px;color:#0369a1;margin-bottom:4px;"></div>
+        <div id="groupPreviewWrap" class="group-preview-wrap">
+          <img id="groupPreviewImg" alt="Group photo preview">
+          <button type="button" id="groupClearBtn" class="clear-media-btn">×</button>
+        </div>
         <div id="groupComposerRow" class="comment-row">
-          <label for="groupPhotoInput" class="tool-btn" style="margin:0;cursor:pointer;">📷</label>
-          <input type="file" id="groupPhotoInput" accept="image/*" style="display:none;" onchange="updateGroupPhotoPreview()">
+          <label for="groupPhotoInput" class="add-pill" style="padding:8px 12px;">Add</label>
+          <input type="file" id="groupPhotoInput" accept="image/*" hidden>
           <input type="text" id="groupInput" placeholder="Message or photo caption...">
           <button type="button" id="groupSendBtn" onclick="sendGroupMessage()">Send</button>
         </div>
@@ -399,11 +406,12 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
     </div>
   </div>
 
+  <!-- 4. PROFILE AVATAR (ADD + PREVIEW) -->
   <div id="profileTab" style="display:none;">
     <div class="card" style="text-align:center;">
       <div id="profileAvatarPreview" style="display:flex;justify-content:center;margin-bottom:10px;"></div>
-      <label for="avatarFileInput" class="tool-btn" style="display:inline-block;cursor:pointer;">Upload Profile Picture</label>
-      <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" onchange="uploadAvatar()">
+      <label for="avatarFileInput" class="add-pill">Add</label>
+      <input type="file" id="avatarFileInput" accept="image/*" hidden>
       <div id="avatarMsg" class="status-msg"></div>
     </div>
 
@@ -473,41 +481,98 @@ let toastTimer = null;
 let toastTarget = null;
 let videoObserver = null;
 
-function escapeHtml(text) {
-  const div = document.createElement("div");
-  div.textContent = text || "";
-  return div.innerHTML;
-}
+function bindMediaAddPicker({ inputId, previewWrapId, imgId, vidId, clearBtnId, onSelect }) {
+  const input = document.getElementById(inputId);
+  const wrap = document.getElementById(previewWrapId);
+  const img = document.getElementById(imgId);
+  const vid = vidId ? document.getElementById(vidId) : null;
+  const clearBtn = clearBtnId ? document.getElementById(clearBtnId) : null;
+  if (!input || !wrap) return () => {};
 
-function formatTime(iso) {
-  try { return new Date(iso).toLocaleString(); } catch { return ""; }
-}
-
-function renderAvatarHtml(name, avatarUrl, extraClass = "") {
-  if (avatarUrl) {
-    return `<img src="${escapeHtml(avatarUrl)}" alt="Avatar" class="avatar-img ${extraClass}">`;
+  let objectUrl = null;
+  function clear() {
+    if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+    input.value = "";
+    const curImg = document.getElementById(imgId);
+    if (curImg) { curImg.removeAttribute("src"); curImg.style.display = "none"; }
+    if (vid) { vid.pause(); vid.removeAttribute("src"); vid.style.display = "none"; }
+    wrap.style.display = "none";
+    if (typeof onSelect === "function") onSelect(null);
   }
+
+  input.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(file);
+    wrap.style.display = inputId === "avatarFileInput" ? "flex" : "block";
+    if (vid && file.type.startsWith("video/")) {
+      const curImg = document.getElementById(imgId);
+      if (curImg) curImg.style.display = "none";
+      vid.src = objectUrl; vid.style.display = "block";
+    } else {
+      if (vid) { vid.pause(); vid.style.display = "none"; }
+      let curImg = document.getElementById(imgId);
+      if (!curImg && img) curImg = img;
+      if (curImg) { curImg.src = objectUrl; curImg.style.display = "block"; }
+    }
+    if (typeof onSelect === "function") onSelect(file);
+  });
+
+  if (clearBtn) clearBtn.addEventListener("click", clear);
+  return clear;
+}
+
+const clearPostMedia = bindMediaAddPicker({
+  inputId: "postMediaInput", previewWrapId: "postPreviewWrap",
+  imgId: "postPreviewImg", vidId: "postPreviewVideo", clearBtnId: "postClearBtn"
+});
+const clearStatusMedia = bindMediaAddPicker({
+  inputId: "statusFile", previewWrapId: "statusPreviewWrap",
+  imgId: "statusPreviewImg", vidId: "statusPreviewVideo", clearBtnId: "statusClearBtn"
+});
+const clearGroupMedia = bindMediaAddPicker({
+  inputId: "groupPhotoInput", previewWrapId: "groupPreviewWrap",
+  imgId: "groupPreviewImg", clearBtnId: "groupClearBtn"
+});
+bindMediaAddPicker({
+  inputId: "avatarFileInput",
+  previewWrapId: "profileAvatarPreview",
+  imgId: "avatarLivePreviewImg",
+  onSelect: (file) => {
+    if (!file) return;
+    const previewImg = document.getElementById("avatarLivePreviewImg");
+    const previewWrap = document.getElementById("profileAvatarPreview");
+    if (previewWrap && previewImg) {
+      previewWrap.style.display = "flex";
+      previewImg.style.display = "block";
+    }
+    uploadAvatar(file);
+  }
+});
+
+function escapeHtml(text) { const div = document.createElement("div"); div.textContent = text || ""; return div.innerHTML; }
+function formatTime(iso) { try { return new Date(iso).toLocaleString(); } catch { return ""; } }
+
+function renderAvatarHtml(name, avatarUrl, extraClass = "", idAttr = "") {
+  const idPart = idAttr ? ` id="${idAttr}"` : "";
+  if (avatarUrl) return `<img${idPart} src="${escapeHtml(avatarUrl)}" alt="Avatar" class="avatar-img ${extraClass}">`;
   const initials = (name || "U").split(" ").filter(Boolean).map((x) => x[0]).join("").slice(0, 2).toUpperCase() || "U";
-  return `<div class="avatar-img ${extraClass}">${escapeHtml(initials)}</div>`;
+  return `<div${idPart} class="avatar-img ${extraClass}">${escapeHtml(initials)}</div>`;
 }
 
 function getSavedPostIds() {
-  try {
-    const raw = localStorage.getItem(SAVED_POSTS_KEY);
-    const arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
-  } catch { return []; }
+  try { const arr = JSON.parse(localStorage.getItem(SAVED_POSTS_KEY) || "[]"); return Array.isArray(arr) ? arr : []; } catch { return []; }
 }
-
 function toggleSavePost(postId) {
-  const saved = new Set(getSavedPostIds());
-  if (saved.has(postId)) saved.delete(postId); else saved.add(postId);
-  try { localStorage.setItem(SAVED_POSTS_KEY, JSON.stringify(Array.from(saved))); } catch {}
+  const s = new Set(getSavedPostIds());
+  if (s.has(postId)) s.delete(postId); else s.add(postId);
+  try { localStorage.setItem(SAVED_POSTS_KEY, JSON.stringify(Array.from(s))); } catch {}
   renderFilteredPosts();
 }
 
 function pauseAllVideos(exceptVideo = null) {
-  document.querySelectorAll("#postsList video, #statusViewerModal video").forEach((vid) => {
+  document.querySelectorAll("#postsList video, #statusViewerModal video, #statusPreviewWrap video, #postPreviewWrap video").forEach((vid) => {
     if (vid !== exceptVideo && !vid.paused) vid.pause();
   });
 }
@@ -518,44 +583,28 @@ function setupVideoAutoPause() {
   if (videoObserver) videoObserver.disconnect();
   if (!("IntersectionObserver" in window)) return;
   videoObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting || entry.intersectionRatio < 0.45) entry.target.pause();
-    });
+    entries.forEach((entry) => { if (!entry.isIntersecting || entry.intersectionRatio < 0.45) entry.target.pause(); });
   }, { threshold: [0, 0.45, 0.75] });
   videos.forEach((vid) => videoObserver.observe(vid));
 }
 
 function toggleComposer() {
-  const body = document.getElementById("composerBody");
-  const btn = document.getElementById("toggleComposerBtn");
+  const body = document.getElementById("composerBody"), btn = document.getElementById("toggleComposerBtn");
   const hidden = body.style.display === "none";
-  body.style.display = hidden ? "block" : "none";
-  btn.textContent = hidden ? "Hide" : "Write";
+  body.style.display = hidden ? "block" : "none"; btn.textContent = hidden ? "Hide" : "Write";
 }
-
-function toggleMediaPanel(type) {
-  const panel = document.getElementById(type === "photo" ? "photoPanel" : "videoPanel");
-  const btn = document.getElementById(type === "photo" ? "photoToolBtn" : "videoToolBtn");
-  const open = !panel.classList.contains("open");
-  panel.classList.toggle("open", open);
-  btn.classList.toggle("active", open);
+function toggleCreateGroupPanel() {
+  const p = document.getElementById("createGroupPanel");
+  p.style.display = p.style.display === "none" ? "block" : "none";
 }
-
-function toggleCreateGroupPanel() { document.getElementById("createGroupPanel").classList.toggle("open"); }
 function toggleGroupInfoPanel() { document.getElementById("groupInfoPanel").classList.toggle("open"); }
-
-function backToInbox() {
-  activeGroupId = null;
-  document.getElementById("groupInfoPanel").classList.remove("open");
-  switchChatMode("inbox");
-}
+function backToInbox() { activeGroupId = null; document.getElementById("groupInfoPanel").classList.remove("open"); switchChatMode("inbox"); }
 
 function playAlertTone() {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator(); const gain = ctx.createGain();
+    const ctx = new AudioCtx(), osc = ctx.createOscillator(), gain = ctx.createGain();
     osc.type = "sine"; osc.frequency.value = 740; gain.gain.value = 0.08;
     osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.16);
   } catch {}
@@ -570,11 +619,8 @@ function showTopAlert(title, body, targetTab) {
   if (navigator.vibrate) navigator.vibrate(120);
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(hideToast, 5000);
-  if ("Notification" in window && Notification.permission === "granted") {
-    try { new Notification(title, { body }); } catch {}
-  }
+  if ("Notification" in window && Notification.permission === "granted") { try { new Notification(title, { body }); } catch {} }
 }
-
 function hideToast() { document.getElementById("toastBanner").style.display = "none"; }
 function handleToastClick() {
   const t = toastTarget; hideToast();
@@ -582,11 +628,9 @@ function handleToastClick() {
   else if (t === "groups") { switchTab("chat"); switchChatMode("groups"); }
   else { switchTab("chat"); switchChatMode("inbox"); }
 }
-
 async function enableBrowserNotifications() {
   if (!("Notification" in window)) return alert("Browser notifications not supported.");
-  const perm = await Notification.requestPermission();
-  alert(perm === "granted" ? "Phone alerts enabled!" : "Alerts permission not granted.");
+  alert((await Notification.requestPermission()) === "granted" ? "Phone alerts enabled!" : "Alerts permission not granted.");
 }
 
 function openMenu() {
@@ -609,8 +653,8 @@ async function changePassword(source) {
   if (!p1 || p1.length < 8) { msg.style.color = "crimson"; msg.textContent = "Min 8 chars."; return; }
   if (p1 !== p2) { msg.style.color = "crimson"; msg.textContent = "Passwords do not match."; return; }
   const { error } = await supabaseClient.auth.updateUser({ password: p1 });
-  if (error) { msg.style.color = "crimson"; msg.textContent = "Error: " + error.message; return; }
-  msg.style.color = "green"; msg.textContent = "Password updated!";
+  msg.style.color = error ? "crimson" : "green";
+  msg.textContent = error ? "Error: " + error.message : "Password updated!";
 }
 
 function getAcceptedFriends() {
@@ -626,8 +670,7 @@ function getAcceptedFriends() {
 
 function showSection(sectionName) {
   pauseAllVideos();
-  const loggedIn = Boolean(currentUser);
-  const inApp = sectionName === "app";
+  const loggedIn = Boolean(currentUser), inApp = sectionName === "app";
   document.getElementById("home").style.display = (!inApp && sectionName === "home") ? "block" : "none";
   document.getElementById("features").style.display = (!inApp && sectionName === "home") ? "block" : "none";
   document.getElementById("register").style.display = (!inApp && sectionName === "register") ? "block" : "none";
@@ -655,9 +698,7 @@ function switchTab(tab) {
   document.getElementById("statusFab").style.display = (currentUser && tab === "feed") ? "block" : "none";
   if (tab === "profile") renderProfileView();
   if (tab === "friends" && currentUser) loadFriends();
-  if (tab === "chat" && currentUser) {
-    loadFriends().then(() => { loadInboxMeta(); switchChatMode("inbox"); });
-  }
+  if (tab === "chat" && currentUser) loadFriends().then(() => { loadInboxMeta(); switchChatMode("inbox"); });
 }
 
 function setChatFilter(filter, el) {
@@ -695,7 +736,9 @@ function renderProfileView() {
   const name = meta.full_name || meta.username || currentUser.email;
   document.getElementById("profileName").value = meta.full_name || "";
   document.getElementById("profileUsername").value = meta.username || "";
-  document.getElementById("profileAvatarPreview").innerHTML = renderAvatarHtml(name, meta.avatar_url || "", "avatar-lg");
+  const preview = document.getElementById("profileAvatarPreview");
+  preview.style.display = "flex";
+  preview.innerHTML = renderAvatarHtml(name, meta.avatar_url || "", "avatar-lg", "avatarLivePreviewImg");
   document.getElementById("headerAvatarBox").innerHTML = renderAvatarHtml(name, meta.avatar_url || "");
 }
 
@@ -706,33 +749,31 @@ function renderUserFeed(user) {
   document.getElementById("welcomeUser").textContent = "Welcome, " + displayName;
   document.getElementById("userMeta").textContent = meta.username ? "@" + meta.username + " • " + user.email : user.email;
   renderProfileView();
-  showSection("app");
-  switchTab("feed");
-  subscribeRealtimeAlerts();
-  subscribeRealtimeGroups();
-  loadPosts();
-  loadStatuses();
-  loadFriends();
-  loadInboxMeta();
+  showSection("app"); switchTab("feed");
+  subscribeRealtimeAlerts(); subscribeRealtimeGroups();
+  loadPosts(); loadStatuses(); loadFriends(); loadInboxMeta();
 }
 
-async function uploadAvatar() {
-  if (!currentUser || !supabaseClient) return;
-  const file = document.getElementById("avatarFileInput").files && document.getElementById("avatarFileInput").files[0];
+async function uploadAvatar(file) {
+  if (!currentUser || !supabaseClient || !file) return;
   const msg = document.getElementById("avatarMsg");
-  if (!file || !file.type.startsWith("image/")) { msg.style.color = "crimson"; msg.textContent = "Select a valid image."; return; }
-  if (file.size > 5 * 1024 * 1024) { msg.style.color = "crimson"; msg.textContent = "Max 5MB."; return; }
+  if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+    msg.style.color = "crimson"; msg.textContent = "Image max 5MB."; return;
+  }
   msg.style.color = "#0369a1"; msg.textContent = "Uploading...";
   const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
   const path = `${currentUser.id}/avatar-${Date.now()}.${ext}`;
   let bucket = "avatars";
   let { error } = await supabaseClient.storage.from(bucket).upload(path, file, { upsert: true });
-  if (error) { bucket = "post-images"; ({ error } = await supabaseClient.storage.from(bucket).upload(path, file, { upsert: true })); }
+  if (error) {
+    bucket = "post-images";
+    ({ error } = await supabaseClient.storage.from(bucket).upload(path, file, { upsert: true }));
+  }
   if (error) { msg.style.color = "crimson"; msg.textContent = "Error: " + error.message; return; }
   const avatarUrl = supabaseClient.storage.from(bucket).getPublicUrl(path).data.publicUrl;
   const { data, error: updErr } = await supabaseClient.auth.updateUser({ data: { avatar_url: avatarUrl } });
   if (updErr) { msg.style.color = "crimson"; msg.textContent = "Error: " + updErr.message; return; }
-  await supabaseClient.from("profiles").upsert({ id: currentUser.id, avatar_url: avatarUrl, updated_at: new Date().toISOString() }).select();
+  await supabaseClient.from("profiles").upsert({ id: currentUser.id, avatar_url: avatarUrl, updated_at: new Date().toISOString() });
   currentUser = data.user;
   renderProfileView();
   msg.style.color = "green"; msg.textContent = "Profile picture updated!";
@@ -740,45 +781,40 @@ async function uploadAvatar() {
 
 async function saveProfile() {
   if (!currentUser || !supabaseClient) return;
-  const fullName = document.getElementById("profileName").value.trim();
-  const username = document.getElementById("profileUsername").value.trim();
+  const fullName = document.getElementById("profileName").value.trim(), username = document.getElementById("profileUsername").value.trim();
   const msg = document.getElementById("profileMsg");
   const { data, error } = await supabaseClient.auth.updateUser({ data: { full_name: fullName, username } });
   if (error) { msg.style.color = "crimson"; msg.textContent = "Error: " + error.message; return; }
-  currentUser = data.user;
-  msg.style.color = "green"; msg.textContent = "Profile updated!";
-  renderUserFeed(currentUser);
+  currentUser = data.user; msg.style.color = "green"; msg.textContent = "Profile updated!"; renderUserFeed(currentUser);
 }
 
 async function registerUser(event) {
   event.preventDefault();
   if (!supabaseClient) return alert("Connection library failed to load.");
-  const fullName = document.getElementById("fullName").value.trim();
-  const username = document.getElementById("username").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const statusMsg = document.getElementById("regStatusMsg");
-  const submitBtn = document.getElementById("submitBtn");
-  submitBtn.disabled = true; submitBtn.textContent = "Creating account..."; statusMsg.textContent = "";
-  const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { full_name: fullName, username } } });
-  submitBtn.disabled = false; submitBtn.textContent = "Create Account";
+  const statusMsg = document.getElementById("regStatusMsg"), btn = document.getElementById("submitBtn");
+  btn.disabled = true; btn.textContent = "Creating account..."; statusMsg.textContent = "";
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value,
+    options: { data: { full_name: document.getElementById("fullName").value.trim(), username: document.getElementById("username").value.trim() } }
+  });
+  btn.disabled = false; btn.textContent = "Create Account";
   if (error) { statusMsg.style.color = "crimson"; statusMsg.textContent = "Error: " + error.message; }
-  else if (data.session) { renderUserFeed(data.user); }
+  else if (data.session) renderUserFeed(data.user);
   else { statusMsg.style.color = "green"; statusMsg.textContent = "Welcome to MEENAT! Check your email to confirm."; event.target.reset(); }
 }
 
 async function loginUser(event) {
   event.preventDefault();
   if (!supabaseClient) return alert("Connection library failed to load.");
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-  const statusMsg = document.getElementById("loginStatusMsg");
-  const loginBtn = document.getElementById("loginBtn");
-  loginBtn.disabled = true; loginBtn.textContent = "Signing in..."; statusMsg.textContent = "";
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  loginBtn.disabled = false; loginBtn.textContent = "Sign In";
+  const statusMsg = document.getElementById("loginStatusMsg"), btn = document.getElementById("loginBtn");
+  btn.disabled = true; btn.textContent = "Signing in..."; statusMsg.textContent = "";
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: document.getElementById("loginEmail").value.trim(), password: document.getElementById("loginPassword").value
+  });
+  btn.disabled = false; btn.textContent = "Sign In";
   if (error) { statusMsg.style.color = "crimson"; statusMsg.textContent = "Error: " + error.message; }
-  else { renderUserFeed(data.user); }
+  else renderUserFeed(data.user);
 }
 
 async function signOutUser() {
@@ -794,12 +830,11 @@ async function signOutUser() {
 
 async function loadInboxMeta() {
   if (!currentUser || !supabaseClient) return;
-  const [{ data: reqs }, { data: msgs }, { data: groups }, { data: myMem }] = await Promise.all([
+  const [{ data: reqs }, { data: msgs }, { data: rpcGroups, error: rpcErr }] = await Promise.all([
     supabaseClient.from("friendships").select("id").eq("addressee_id", currentUser.id).eq("status", "pending"),
     supabaseClient.from("messages").select("sender_id, receiver_id, content, created_at, is_read")
       .or(`sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`).order("created_at", { ascending: false }).limit(200),
-    supabaseClient.from("chat_groups").select("id, name, created_by").order("created_at", { ascending: false }),
-    supabaseClient.from("chat_group_members").select("group_id").eq("user_id", currentUser.id)
+    supabaseClient.rpc("list_groups_directory")
   ]);
   unreadByFriendMap = {}; lastMsgByFriendMap = {};
   (msgs || []).forEach((m) => {
@@ -807,15 +842,23 @@ async function loadInboxMeta() {
     if (!lastMsgByFriendMap[peer]) lastMsgByFriendMap[peer] = { content: m.content, time: m.created_at };
     if (m.receiver_id === currentUser.id && !m.is_read) unreadByFriendMap[peer] = (unreadByFriendMap[peer] || 0) + 1;
   });
-  const fCount = (reqs || []).length;
-  const totalUnread = Object.values(unreadByFriendMap).reduce((a, b) => a + b, 0);
+  const fCount = (reqs || []).length, totalUnread = Object.values(unreadByFriendMap).reduce((a, b) => a + b, 0);
   const fEl = document.getElementById("topFriendBadge"), mEl = document.getElementById("topChatBadge");
   fEl.textContent = fCount; fEl.style.display = fCount ? "inline-block" : "none";
   mEl.textContent = totalUnread; mEl.style.display = totalUnread ? "inline-block" : "none";
-  groupsCache = groups || [];
-  groupMembershipsCache = (myMem || []).map((x) => x.group_id);
-  populateAddMemberSelect();
-  renderChatInbox();
+
+  if (!rpcErr && Array.isArray(rpcGroups)) {
+    groupsCache = rpcGroups;
+    groupMembershipsCache = rpcGroups.filter((g) => g.is_admin || g.is_member).map((g) => g.id);
+  } else {
+    const [{ data: g }, { data: mem }] = await Promise.all([
+      supabaseClient.from("chat_groups").select("id, name, created_by").order("created_at", { ascending: false }),
+      supabaseClient.from("chat_group_members").select("group_id").eq("user_id", currentUser.id)
+    ]);
+    groupsCache = g || [];
+    groupMembershipsCache = (mem || []).map((x) => x.group_id);
+  }
+  populateAddMemberSelect(); renderChatInbox();
 }
 
 function renderChatInbox() {
@@ -823,52 +866,38 @@ function renderChatInbox() {
   if (!box || !currentUser) return;
   const q = (document.getElementById("chatSearchInput").value || "").trim().toLowerCase();
   const rows = [];
-
   if (activeChatFilter === "all" || activeChatFilter === "unread" || activeChatFilter === "friends") {
     getAcceptedFriends().forEach((f) => {
       const unread = unreadByFriendMap[f.id] || 0;
       if (activeChatFilter === "unread" && unread === 0) return;
       const last = lastMsgByFriendMap[f.id];
-      const item = { type: "dm", id: f.id, title: f.name, sub: last ? last.content : "Tap to chat", time: last ? last.time : "", unread };
+      const item = { type: "dm", id: f.id, title: f.name, sub: last ? last.content : "Tap to chat", unread };
       if (!q || item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)) rows.push(item);
     });
   }
-
   if (activeChatFilter === "all" || activeChatFilter === "groups") {
     groupsCache.forEach((g) => {
-      const isAdmin = g.created_by === currentUser.id;
-      const isMember = isAdmin || groupMembershipsCache.includes(g.id);
-      const item = { type: "group", id: g.id, title: g.name, sub: isAdmin ? "Admin • Group" : (isMember ? "Member • Group" : "Tap to request join"), time: "", unread: 0 };
+      const isAdmin = g.created_by === currentUser.id || g.is_admin;
+      const isMember = isAdmin || g.is_member || groupMembershipsCache.includes(g.id);
+      const sub = isAdmin ? "Admin • Group" : (isMember ? "Member • Group" : (g.has_pending_request ? "Pending approval" : "Tap to request join"));
+      const item = { type: "group", id: g.id, title: g.name, sub, unread: 0 };
       if (!q || item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)) rows.push(item);
     });
   }
-
   if (!rows.length) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>No chats match this filter.</div>"; return; }
   box.innerHTML = rows.map((r) => `
     <div class="group-row" onclick="${r.type === "dm" ? `openDmFromInbox('${r.id}')` : `openGroupFromInbox('${r.id}')`}">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
         ${renderAvatarHtml(r.title, "")}
-        <div style="min-width:0;">
-          <strong>${escapeHtml(r.title)}</strong>
-          <div style="font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.sub)}</div>
-        </div>
+        <div style="min-width:0;"><strong>${escapeHtml(r.title)}</strong><div style="font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(r.sub)}</div></div>
       </div>
       ${r.unread ? `<span class="count-dot">${r.unread}</span>` : ""}
     </div>
   `).join("");
 }
 
-function openDmFromInbox(friendId) {
-  switchChatMode("private");
-  populateChatUsers();
-  document.getElementById("chatPartnerSelect").value = friendId;
-  loadMessages();
-}
-
-function openGroupFromInbox(groupId) {
-  activeGroupId = groupId;
-  switchChatMode("groups");
-}
+function openDmFromInbox(friendId) { switchChatMode("private"); populateChatUsers(); document.getElementById("chatPartnerSelect").value = friendId; loadMessages(); }
+function openGroupFromInbox(groupId) { activeGroupId = groupId; switchChatMode("groups"); }
 
 function subscribeRealtimeAlerts() {
   if (!currentUser || !supabaseClient || alertsChannel) return;
@@ -876,87 +905,62 @@ function subscribeRealtimeAlerts() {
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages", filter: `receiver_id=eq.${currentUser.id}` }, (payload) => {
       loadInboxMeta();
       const m = payload.new || {};
-      const chatVisible = document.getElementById("chatTab").style.display === "block";
-      const privateVisible = document.getElementById("privateChatBox").style.display !== "none";
-      if (chatVisible && privateVisible && document.getElementById("chatPartnerSelect").value === m.sender_id) loadMessages();
+      if (document.getElementById("chatTab").style.display === "block" && document.getElementById("privateChatBox").style.display !== "none" && document.getElementById("chatPartnerSelect").value === m.sender_id) loadMessages();
       else showTopAlert("New Message • " + (m.sender_name || "Friend"), m.content || "You received a message.", "chat");
     })
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "friendships", filter: `addressee_id=eq.${currentUser.id}` }, (payload) => {
-      loadFriends();
-      showTopAlert("Friend Request", ((payload.new || {}).requester_name || "Someone") + " sent you a friend request.", "friends");
-    })
-    .subscribe();
+      loadFriends(); showTopAlert("Friend Request", ((payload.new || {}).requester_name || "Someone") + " sent you a friend request.", "friends");
+    }).subscribe();
 }
 
 function scrollToHashPost() {
   const hash = window.location.hash || "";
   if (!hash.startsWith("#post-")) return;
-  const target = document.getElementById(hash.slice(1));
-  if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+  const el = document.getElementById(hash.slice(1));
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-/* WHATSAPP STATUS (24H) */
+/* STATUS */
 async function loadStatuses() {
   const strip = document.getElementById("statusStrip");
-  if (!supabaseClient || !currentUser) {
-    strip.innerHTML = `<div class="status-item" onclick="showSection('login')"><div class="status-ring add">+</div><div class="status-label">Sign in</div></div>`;
-    return;
-  }
-  const { data } = await supabaseClient.from("stories")
-    .select("id, user_id, author_name, media_url, media_type, caption, created_at, expires_at")
-    .gt("expires_at", new Date().toISOString())
-    .order("created_at", { ascending: false });
+  if (!supabaseClient || !currentUser) { strip.innerHTML = `<div class="status-item" onclick="showSection('login')"><div class="status-ring add">+</div><div class="status-label">Sign in</div></div>`; return; }
+  const { data } = await supabaseClient.from("stories").select("id, user_id, author_name, media_url, media_type, caption, created_at, expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false });
   statusesCache = data || [];
   strip.innerHTML = `<div class="status-item" onclick="openStatusUpload()"><div class="status-ring add">+</div><div class="status-label">My Status</div></div>`;
   statusesCache.forEach((s) => {
-    const item = document.createElement("div");
-    item.className = "status-item";
-    item.onclick = () => openStatusViewer(s.id);
-    const thumb = s.media_type === "image"
-      ? `<img src="${escapeHtml(s.media_url)}" class="avatar-img" alt="Status">`
-      : `<div class="avatar-img">${s.media_type === "video" ? "▶" : "T"}</div>`;
+    const item = document.createElement("div"); item.className = "status-item"; item.onclick = () => openStatusViewer(s.id);
+    const thumb = s.media_type === "image" ? `<img src="${escapeHtml(s.media_url)}" class="avatar-img" alt="Status">` : `<div class="avatar-img">${s.media_type === "video" ? "▶" : "T"}</div>`;
     item.innerHTML = `<div class="status-ring">${thumb}</div><div class="status-label">${escapeHtml(s.author_name || "User")}</div>`;
     strip.appendChild(item);
   });
 }
 
-function openStatusUpload() {
-  if (!currentUser) return showSection("login");
-  document.getElementById("statusFile").value = "";
-  document.getElementById("statusCaption").value = "";
-  document.getElementById("statusUploadModal").classList.add("open");
-}
-function closeStatusUpload() { document.getElementById("statusUploadModal").classList.remove("open"); }
+function openStatusUpload() { if (!currentUser) return showSection("login"); clearStatusMedia(); document.getElementById("statusCaption").value = ""; document.getElementById("statusUploadModal").classList.add("open"); }
+function closeStatusUpload() { pauseAllVideos(); document.getElementById("statusUploadModal").classList.remove("open"); }
 
 async function uploadStatus() {
   if (!currentUser || !supabaseClient) return;
   const file = document.getElementById("statusFile").files && document.getElementById("statusFile").files[0];
   const caption = (document.getElementById("statusCaption").value || "").trim();
   if (!file && !caption) return alert("Add a photo, video, or text status.");
-  const btn = document.getElementById("statusUploadBtn");
-  btn.disabled = true; btn.textContent = "Posting...";
+  const btn = document.getElementById("statusUploadBtn"); btn.disabled = true; btn.textContent = "Posting...";
   let mediaUrl = "text://status", mediaType = "image";
   if (file) {
     const isVid = ["video/mp4", "video/webm"].includes(file.type);
-    const isImg = file.type.startsWith("image/");
-    if (!isVid && !isImg) { btn.disabled = false; btn.textContent = "Post Status"; return alert("Unsupported file."); }
+    if (!isVid && !file.type.startsWith("image/")) { btn.disabled = false; btn.textContent = "Post Status"; return alert("Unsupported file."); }
     if (file.size > 25 * 1024 * 1024) { btn.disabled = false; btn.textContent = "Post Status"; return alert("Max 25MB."); }
     const ext = (file.name.split(".").pop() || (isVid ? "mp4" : "jpg")).toLowerCase();
-    const path = `${currentUser.id}/${Date.now()}.${ext}`;
+    const path = `${currentUser.id}/status-${Date.now()}.${ext}`;
     const { error: upErr } = await supabaseClient.storage.from("stories").upload(path, file);
     if (upErr) { btn.disabled = false; btn.textContent = "Post Status"; return alert("Upload error: " + upErr.message); }
     mediaUrl = supabaseClient.storage.from("stories").getPublicUrl(path).data.publicUrl;
     mediaType = isVid ? "video" : "image";
   }
   const meta = currentUser.user_metadata || {};
-  const { error } = await supabaseClient.from("stories").insert({
-    user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email,
-    media_url: mediaUrl, media_type: mediaType, caption: caption || null
-  });
+  const { error } = await supabaseClient.from("stories").insert({ user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, media_url: mediaUrl, media_type: mediaType, caption: caption || null });
   btn.disabled = false; btn.textContent = "Post Status";
   if (error) return alert("Status error: " + error.message);
-  closeStatusUpload();
-  await loadStatuses();
+  closeStatusUpload(); await loadStatuses();
 }
 
 async function openStatusViewer(id) {
@@ -965,35 +969,26 @@ async function openStatusViewer(id) {
   if (!s || !currentUser || !supabaseClient) return;
   activeStatus = s;
   const meta = currentUser.user_metadata || {};
-  await supabaseClient.from("story_views").upsert({
-    story_id: s.id, viewer_id: currentUser.id, viewer_name: meta.full_name || meta.username || currentUser.email
-  }, { onConflict: "story_id,viewer_id" });
+  await supabaseClient.from("story_views").upsert({ story_id: s.id, viewer_id: currentUser.id, viewer_name: meta.full_name || meta.username || currentUser.email }, { onConflict: "story_id,viewer_id" });
   document.getElementById("statusViewerAuthor").textContent = s.author_name;
   document.getElementById("statusViewerTime").textContent = formatTime(s.created_at);
   document.getElementById("statusViewerCaption").textContent = s.media_url === "text://status" ? "" : (s.caption || "");
   document.getElementById("statusViewerMedia").innerHTML = s.media_url === "text://status"
     ? `<div class="status-text-box">${escapeHtml(s.caption || "")}</div>`
-    : (s.media_type === "image"
-        ? `<img src="${escapeHtml(s.media_url)}" class="post-media" style="max-height:60vh;">`
-        : `<video src="${escapeHtml(s.media_url)}" controls autoplay playsinline class="post-media" style="max-height:60vh;"></video>`);
+    : (s.media_type === "image" ? `<img src="${escapeHtml(s.media_url)}" class="post-media" style="max-height:60vh;">` : `<video src="${escapeHtml(s.media_url)}" controls autoplay playsinline class="post-media" style="max-height:60vh;"></video>`);
   document.getElementById("statusViewerModal").classList.add("open");
   await refreshStatusMeta(s);
 }
-
 function closeStatusViewer() { pauseAllVideos(); activeStatus = null; document.getElementById("statusViewerModal").classList.remove("open"); }
-
 async function reactStatus(emoji) {
-  if (!activeStatus || !currentUser || !supabaseClient) return;
+  if (!activeStatus || !currentUser) return;
   await supabaseClient.from("story_reactions").upsert({ story_id: activeStatus.id, user_id: currentUser.id, emoji }, { onConflict: "story_id,user_id" });
   await refreshStatusMeta(activeStatus);
 }
-
 async function refreshStatusMeta(s) {
   const { data: reactions } = await supabaseClient.from("story_reactions").select("emoji").eq("story_id", s.id);
-  const counts = {};
-  (reactions || []).forEach((r) => { counts[r.emoji] = (counts[r.emoji] || 0) + 1; });
-  document.getElementById("statusReactionSummary").textContent = Object.keys(counts).length
-    ? "Reactions: " + Object.entries(counts).map(([e, n]) => `${e} ${n}`).join(" • ") : "No reactions yet.";
+  const counts = {}; (reactions || []).forEach((r) => { counts[r.emoji] = (counts[r.emoji] || 0) + 1; });
+  document.getElementById("statusReactionSummary").textContent = Object.keys(counts).length ? "Reactions: " + Object.entries(counts).map(([e, n]) => `${e} ${n}`).join(" • ") : "No reactions yet.";
   const box = document.getElementById("statusViewersBox");
   if (s.user_id === currentUser.id) {
     const { data: views } = await supabaseClient.from("story_views").select("viewer_name").eq("story_id", s.id);
@@ -1005,9 +1000,7 @@ async function refreshStatusMeta(s) {
 async function loadPosts() {
   if (!supabaseClient) return;
   const postsList = document.getElementById("postsList");
-  const { data: posts, error } = await supabaseClient.from("posts")
-    .select("id, user_id, author_name, username, content, image_url, video_url, shared_from, category, is_sponsored, created_at")
-    .order("is_sponsored", { ascending: false }).order("created_at", { ascending: false });
+  const { data: posts, error } = await supabaseClient.from("posts").select("id, user_id, author_name, username, content, image_url, video_url, shared_from, category, is_sponsored, created_at").order("is_sponsored", { ascending: false }).order("created_at", { ascending: false });
   if (error) { postsList.innerHTML = "<div class='card' style='color:crimson;'>Failed to load posts: " + escapeHtml(error.message) + "</div>"; return; }
   const [{ data: likes }, { data: comments }] = await Promise.all([
     supabaseClient.from("post_likes").select("post_id, user_id"),
@@ -1023,25 +1016,17 @@ function renderFilteredPosts() {
   const savedSet = new Set(getSavedPostIds());
   const postsList = document.getElementById("postsList");
   const filtered = allPostsCache.filter((p) => {
-    const catMatch = activeCategory === "All" ? true
-      : activeCategory === "Sponsored" ? Boolean(p.is_sponsored)
-      : activeCategory === "Saved" ? savedSet.has(p.id)
-      : (p.category || "General") === activeCategory;
+    const catMatch = activeCategory === "All" ? true : activeCategory === "Sponsored" ? Boolean(p.is_sponsored) : activeCategory === "Saved" ? savedSet.has(p.id) : (p.category || "General") === activeCategory;
     const textMatch = !q || (p.content || "").toLowerCase().includes(q) || (p.author_name || "").toLowerCase().includes(q) || (p.username || "").toLowerCase().includes(q);
     return catMatch && textMatch;
   });
-  if (sortMode === "top") {
-    filtered.sort((a, b) => (likesCache.filter((l) => l.post_id === b.id).length - likesCache.filter((l) => l.post_id === a.id).length) || (new Date(b.created_at) - new Date(a.created_at)));
-  }
+  if (sortMode === "top") filtered.sort((a, b) => (likesCache.filter((l) => l.post_id === b.id).length - likesCache.filter((l) => l.post_id === a.id).length) || (new Date(b.created_at) - new Date(a.created_at)));
   postsList.innerHTML = "";
   if (!filtered.length) { postsList.innerHTML = "<div class='card' style='text-align:center;color:#64748b;'>No posts found.</div>"; setupVideoAutoPause(); return; }
   filtered.forEach((post) => {
-    const postLikes = likesCache.filter((l) => l.post_id === post.id);
-    const postComments = commentsCache.filter((c) => c.post_id === post.id);
-    const likedByMe = Boolean(currentUser && postLikes.some((l) => l.user_id === currentUser.id));
-    const savedByMe = savedSet.has(post.id);
-    const isOwner = Boolean(currentUser && post.user_id === currentUser.id);
-    const isFriend = getAcceptedFriends().some((f) => f.id === post.user_id);
+    const postLikes = likesCache.filter((l) => l.post_id === post.id), postComments = commentsCache.filter((c) => c.post_id === post.id);
+    const likedByMe = Boolean(currentUser && postLikes.some((l) => l.user_id === currentUser.id)), savedByMe = savedSet.has(post.id);
+    const isOwner = Boolean(currentUser && post.user_id === currentUser.id), isFriend = getAcceptedFriends().some((f) => f.id === post.user_id);
     const isCreator = (post.author_name || "").toLowerCase().includes("musa murtala salihu");
     const card = document.createElement("div"); card.className = "card"; card.id = "post-" + post.id; card.dataset.content = post.content || "";
     const handle = post.username ? " @" + escapeHtml(post.username) : "";
@@ -1056,11 +1041,7 @@ function renderFilteredPosts() {
     const dmBtn = (currentUser && !isOwner && isFriend) ? `<button type="button" onclick="openDmFromInbox('${post.user_id}')" style="background:#e0f2fe;color:#0369a1;padding:6px 12px;font-size:12px;">Message</button>` : "";
     const addFriendBtn = (currentUser && !isOwner && !isFriend) ? `<button type="button" class="add-friend-btn" data-id="${escapeHtml(post.user_id)}" data-name="${escapeHtml(post.author_name)}" style="background:#dcfce7;color:#166534;padding:6px 12px;font-size:12px;">Add Friend</button>` : "";
     const repostBtn = currentUser ? `<button type="button" onclick="repostPost('${post.id}')" style="background:#eef2ff;color:#1e3a8a;padding:6px 12px;font-size:12px;">Repost</button>` : "";
-    const commentsHtml = postComments.map((c) => {
-      const cHandle = c.username ? " @" + escapeHtml(c.username) : "";
-      const delComment = (currentUser && c.user_id === currentUser.id) ? `<button type="button" onclick="deleteComment('${c.id}')" style="background:none;color:#991b1b;padding:0 4px;font-size:12px;margin-left:6px;">x</button>` : "";
-      return `<div class="comment-item"><strong>${escapeHtml(c.author_name)}</strong><span style="color:#64748b;">${cHandle}</span>${delComment}<div style="margin-top:4px;">${escapeHtml(c.content)}</div></div>`;
-    }).join("");
+    const commentsHtml = postComments.map((c) => `<div class="comment-item"><strong>${escapeHtml(c.author_name)}</strong><span style="color:#64748b;">${c.username ? " @" + escapeHtml(c.username) : ""}</span>${(currentUser && c.user_id === currentUser.id) ? `<button type="button" onclick="deleteComment('${c.id}')" style="background:none;color:#991b1b;padding:0 4px;font-size:12px;margin-left:6px;">x</button>` : ""}<div style="margin-top:4px;">${escapeHtml(c.content)}</div></div>`).join("");
     const commentForm = currentUser ? `<div class="comment-row"><input type="text" id="commentInput-${post.id}" placeholder="Write a comment..."><button type="button" onclick="addComment('${post.id}')">Send</button></div>` : `<div style="font-size:12px;color:#64748b;">Sign in to like or comment.</div>`;
     card.innerHTML = `${sharedHtml}<strong>${escapeHtml(post.author_name)}</strong><span style="color:#64748b;font-size:13px;">${handle}</span>${creatorBadge}${catBadge}${sponsorBadge}<div class="meta-time">${escapeHtml(formatTime(post.created_at))}</div><p style="margin-top:8px;white-space:pre-wrap;">${escapeHtml(post.content)}</p>${imageHtml}${videoHtml}<div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><button type="button" onclick="toggleLike('${post.id}', ${likedByMe})" style="background:${likedByMe ? "#102642" : "#e6eef8"};color:${likedByMe ? "#fff" : "#102642"};padding:6px 14px;font-size:12px;">${likedByMe ? "Liked" : "Like"} (${postLikes.length})</button><button type="button" onclick="toggleSavePost('${post.id}')" style="background:${savedByMe ? "#fef3c7" : "#e6eef8"};color:${savedByMe ? "#92400e" : "#102642"};padding:6px 12px;font-size:12px;">${savedByMe ? "Saved" : "Save"}</button><button type="button" onclick="sharePost('${post.id}')" style="background:#e6eef8;color:#102642;padding:6px 12px;font-size:12px;">Share</button>${repostBtn}${addFriendBtn}${dmBtn}${editBtn}${deleteBtn}</div><div class="comments-box"><div style="font-size:13px;font-weight:bold;margin-bottom:8px;">Comments (${postComments.length})</div>${commentsHtml}${commentForm}</div>`;
     const fb = card.querySelector(".add-friend-btn");
@@ -1073,32 +1054,34 @@ function renderFilteredPosts() {
 async function addLocalPost() {
   if (!currentUser || !supabaseClient) return alert("Please sign in first.");
   const input = document.getElementById("postInput"), category = document.getElementById("postCategory").value || "General";
-  const imgFile = document.getElementById("postImage").files && document.getElementById("postImage").files[0];
-  const vidFile = document.getElementById("postVideo").files && document.getElementById("postVideo").files[0];
+  const file = document.getElementById("postMediaInput").files && document.getElementById("postMediaInput").files[0];
   const text = input.value.trim();
-  if (!text && !imgFile && !vidFile) return;
+  if (!text && !file) return;
   const btn = document.getElementById("postBtn"); btn.disabled = true; btn.textContent = "Uploading...";
   let imageUrl = null, videoUrl = null;
-  if (imgFile) {
-    const ext = (imgFile.name.split(".").pop() || "jpg").toLowerCase();
-    const path = `${currentUser.id}/${Date.now()}.${ext}`;
-    const { error } = await supabaseClient.storage.from("post-images").upload(path, imgFile);
-    if (error) { btn.disabled = false; btn.textContent = "Post Update"; return alert("Image error: " + error.message); }
-    imageUrl = supabaseClient.storage.from("post-images").getPublicUrl(path).data.publicUrl;
-  }
-  if (vidFile) {
-    const ext = (vidFile.name.split(".").pop() || "mp4").toLowerCase();
-    const path = `${currentUser.id}/${Date.now()}.${ext}`;
-    const { error } = await supabaseClient.storage.from("post-videos").upload(path, vidFile);
-    if (error) { btn.disabled = false; btn.textContent = "Post Update"; return alert("Video error: " + error.message); }
-    videoUrl = supabaseClient.storage.from("post-videos").getPublicUrl(path).data.publicUrl;
+  if (file) {
+    const isVid = ["video/mp4", "video/webm"].includes(file.type);
+    const bucket = isVid ? "post-videos" : "post-images";
+    const ext = (file.name.split(".").pop() || (isVid ? "mp4" : "jpg")).toLowerCase();
+    const path = `${currentUser.id}/post-${Date.now()}.${ext}`;
+    const { error: upErr } = await supabaseClient.storage.from(bucket).upload(path, file);
+    if (upErr) { btn.disabled = false; btn.textContent = "Post Update"; return alert("Upload error: " + upErr.message); }
+    const url = supabaseClient.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+    if (isVid) videoUrl = url; else imageUrl = url;
   }
   const meta = currentUser.user_metadata || {};
-  await supabaseClient.from("posts").insert({ user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: text || "", category, image_url: imageUrl, video_url: videoUrl });
+  const { error } = await supabaseClient.from("posts").insert({
+    user_id: currentUser.id,
+    author_name: meta.full_name || meta.username || currentUser.email,
+    username: meta.username || null,
+    content: text || "",
+    category,
+    image_url: imageUrl,
+    video_url: videoUrl
+  });
   btn.disabled = false; btn.textContent = "Post Update";
-  input.value = ""; document.getElementById("postImage").value = ""; document.getElementById("postVideo").value = "";
-  document.getElementById("photoPanel").classList.remove("open"); document.getElementById("videoPanel").classList.remove("open");
-  await loadPosts();
+  if (error) return alert("Post error: " + error.message);
+  input.value = ""; clearPostMedia(); await loadPosts();
 }
 
 /* FRIENDS, DM & GROUP PHOTO CHAT */
@@ -1118,36 +1101,21 @@ async function loadFriends() {
   if (!friendshipsCache.length) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>No requests or friends yet.</div>"; return; }
   box.innerHTML = friendshipsCache.map((f) => {
     const incoming = f.addressee_id === currentUser.id, peerId = incoming ? f.requester_id : f.addressee_id, peerName = incoming ? f.requester_name : f.addressee_name;
-    const actions = (f.status === "pending" && incoming)
-      ? `<button type="button" onclick="respondFriend('${f.id}','accepted')" style="background:#102642;color:#fff;padding:5px 10px;font-size:12px;">Accept</button><button type="button" onclick="respondFriend('${f.id}','rejected')" style="background:#fee2e2;color:#991b1b;padding:5px 10px;font-size:12px;">Decline</button>`
-      : (f.status === "accepted" ? `<button type="button" onclick="openDmFromInbox('${peerId}')" style="background:#e0f2fe;color:#0369a1;padding:5px 10px;font-size:12px;">Chat</button>` : `<span style="font-size:12px;color:#64748b;">${escapeHtml(f.status)}</span>`);
+    const actions = (f.status === "pending" && incoming) ? `<button type="button" onclick="respondFriend('${f.id}','accepted')" style="background:#102642;color:#fff;padding:5px 10px;font-size:12px;">Accept</button><button type="button" onclick="respondFriend('${f.id}','rejected')" style="background:#fee2e2;color:#991b1b;padding:5px 10px;font-size:12px;">Decline</button>` : (f.status === "accepted" ? `<button type="button" onclick="openDmFromInbox('${peerId}')" style="background:#e0f2fe;color:#0369a1;padding:5px 10px;font-size:12px;">Chat</button>` : `<span style="font-size:12px;color:#64748b;">${escapeHtml(f.status)}</span>`);
     return `<div class="comment-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span><strong>${escapeHtml(peerName)}</strong></span><span style="display:flex;gap:6px;">${actions}</span></div>`;
   }).join("");
 }
 
-async function respondFriend(id, status) {
-  await supabaseClient.from("friendships").update({ status }).eq("id", id).eq("addressee_id", currentUser.id);
-  await loadFriends(); await loadInboxMeta();
-}
-
-function populateChatUsers() {
-  const select = document.getElementById("chatPartnerSelect"), prev = select.value;
-  select.innerHTML = "";
-  getAcceptedFriends().forEach((f) => { const opt = document.createElement("option"); opt.value = f.id; opt.textContent = f.name; select.appendChild(opt); });
-  if (prev) select.value = prev;
-}
+async function respondFriend(id, status) { await supabaseClient.from("friendships").update({ status }).eq("id", id).eq("addressee_id", currentUser.id); await loadFriends(); await loadInboxMeta(); }
+function populateChatUsers() { const select = document.getElementById("chatPartnerSelect"), prev = select.value; select.innerHTML = ""; getAcceptedFriends().forEach((f) => { const opt = document.createElement("option"); opt.value = f.id; opt.textContent = f.name; select.appendChild(opt); }); if (prev) select.value = prev; }
 
 async function loadMessages() {
   const partnerId = document.getElementById("chatPartnerSelect").value, box = document.getElementById("chatMessages");
   if (!partnerId) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Accept a friend request to start private chat.</div>"; return; }
   await supabaseClient.from("messages").update({ is_read: true }).eq("sender_id", partnerId).eq("receiver_id", currentUser.id).eq("is_read", false);
   loadInboxMeta();
-  const { data } = await supabaseClient.from("messages").select("id, sender_id, receiver_id, sender_name, content, created_at, is_read")
-    .or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`).order("created_at", { ascending: true });
-  box.innerHTML = (data || []).map((m) => {
-    const mine = m.sender_id === currentUser.id;
-    return `<div class="msg-bubble ${mine ? "msg-me" : "msg-them"}"><div class="msg-label">${mine ? "You" : escapeHtml(m.sender_name || "Friend")}</div><div>${escapeHtml(m.content)}</div><div class="msg-time">${escapeHtml(formatTime(m.created_at))}${mine ? (m.is_read ? " • Seen" : " • Sent") : ""}</div></div>`;
-  }).join("") || "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet.</div>";
+  const { data } = await supabaseClient.from("messages").select("id, sender_id, receiver_id, sender_name, content, created_at, is_read").or(`and(sender_id.eq.${currentUser.id},receiver_id.eq.${partnerId}),and(sender_id.eq.${partnerId},receiver_id.eq.${currentUser.id})`).order("created_at", { ascending: true });
+  box.innerHTML = (data || []).map((m) => `<div class="msg-bubble ${m.sender_id === currentUser.id ? "msg-me" : "msg-them"}"><div class="msg-label">${m.sender_id === currentUser.id ? "You" : escapeHtml(m.sender_name || "Friend")}</div><div>${escapeHtml(m.content)}</div><div class="msg-time">${escapeHtml(formatTime(m.created_at))}${m.sender_id === currentUser.id ? (m.is_read ? " • Seen" : " • Sent") : ""}</div></div>`).join("") || "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet.</div>";
   box.scrollTop = box.scrollHeight;
 }
 
@@ -1166,57 +1134,22 @@ async function createGroup() {
   if (!name) return;
   const { data: group, error } = await supabaseClient.from("chat_groups").insert({ name, created_by: currentUser.id }).select("id, name, created_by").single();
   if (error) return alert("Group error: " + error.message);
-  input.value = ""; document.getElementById("createGroupPanel").classList.remove("open");
+  input.value = ""; document.getElementById("createGroupPanel").style.display = "none";
   activeGroupId = group.id; await loadInboxMeta(); switchChatMode("groups");
 }
 
-function populateAddMemberSelect() {
-  const select = document.getElementById("addMemberSelect");
-  select.innerHTML = "";
-  getAcceptedFriends().forEach((f) => { const opt = document.createElement("option"); opt.value = f.id; opt.dataset.name = f.name; opt.textContent = f.name; select.appendChild(opt); });
-}
-
-async function openGroupRoom(groupId) {
-  activeGroupId = groupId;
-  const activeGroup = groupsCache.find((g) => g.id === groupId);
-  document.getElementById("activeGroupTitle").textContent = activeGroup ? activeGroup.name : "Group";
-  await onGroupChanged();
-}
-
-async function requestJoinGroup() {
-  const meta = currentUser.user_metadata || {};
-  const { error } = await supabaseClient.from("chat_group_requests").insert({ group_id: activeGroupId, user_id: currentUser.id, requester_name: meta.full_name || meta.username || currentUser.email });
-  if (error) return alert(error.message.includes("duplicate") ? "Already requested." : "Error: " + error.message);
-  alert("Join request sent!"); await onGroupChanged();
-}
-
-async function addMemberToGroup() {
-  const select = document.getElementById("addMemberSelect"), userId = select.value, opt = select.options[select.selectedIndex];
-  if (!userId) return;
-  await supabaseClient.from("chat_group_members").insert({ group_id: activeGroupId, user_id: userId, member_name: opt ? (opt.dataset.name || opt.textContent) : "Friend" });
-  await onGroupChanged();
-}
-
-async function approveGroupRequest(reqId) {
-  const { data: req } = await supabaseClient.from("chat_group_requests").select("group_id, user_id, requester_name").eq("id", reqId).single();
-  if (!req) return;
-  await supabaseClient.from("chat_group_members").insert({ group_id: req.group_id, user_id: req.user_id, member_name: req.requester_name });
-  await supabaseClient.from("chat_group_requests").update({ status: "approved" }).eq("id", reqId);
-  await onGroupChanged();
-}
-
-async function rejectGroupRequest(reqId) {
-  await supabaseClient.from("chat_group_requests").update({ status: "rejected" }).eq("id", reqId);
-  await onGroupChanged();
-}
+function populateAddMemberSelect() { const select = document.getElementById("addMemberSelect"); select.innerHTML = ""; getAcceptedFriends().forEach((f) => { const opt = document.createElement("option"); opt.value = f.id; opt.dataset.name = f.name; opt.textContent = f.name; select.appendChild(opt); }); }
+async function openGroupRoom(groupId) { activeGroupId = groupId; const g = groupsCache.find((x) => x.id === groupId); document.getElementById("activeGroupTitle").textContent = g ? g.name : "Group"; await onGroupChanged(); }
+async function requestJoinGroup() { const meta = currentUser.user_metadata || {}; const { error } = await supabaseClient.from("chat_group_requests").insert({ group_id: activeGroupId, user_id: currentUser.id, requester_name: meta.full_name || meta.username || currentUser.email }); if (error) return alert(error.message.includes("duplicate") ? "Already requested." : "Error: " + error.message); alert("Join request sent!"); await onGroupChanged(); }
+async function addMemberToGroup() { const select = document.getElementById("addMemberSelect"), userId = select.value, opt = select.options[select.selectedIndex]; if (!userId) return; await supabaseClient.from("chat_group_members").insert({ group_id: activeGroupId, user_id: userId, member_name: opt ? (opt.dataset.name || opt.textContent) : "Friend" }); await onGroupChanged(); }
+async function approveGroupRequest(reqId) { const { data: req } = await supabaseClient.from("chat_group_requests").select("group_id, user_id, requester_name").eq("id", reqId).single(); if (!req) return; await supabaseClient.from("chat_group_members").insert({ group_id: req.group_id, user_id: req.user_id, member_name: req.requester_name }); await supabaseClient.from("chat_group_requests").update({ status: "approved" }).eq("id", reqId); await onGroupChanged(); }
+async function rejectGroupRequest(reqId) { await supabaseClient.from("chat_group_requests").update({ status: "rejected" }).eq("id", reqId); await onGroupChanged(); }
 
 async function loadGroupRequests(groupId, isAdmin) {
   const box = document.getElementById("groupRequestsList");
   if (!isAdmin) { box.innerHTML = ""; return; }
   const { data } = await supabaseClient.from("chat_group_requests").select("id, requester_name").eq("group_id", groupId).eq("status", "pending");
-  box.innerHTML = (!data || !data.length) ? "No pending requests." : data.map((r) =>
-    `<div class="comment-item" style="display:flex;justify-content:space-between;align-items:center;"><span>${escapeHtml(r.requester_name || "User")}</span><span style="display:flex;gap:6px;"><button type="button" onclick="approveGroupRequest('${r.id}')" style="background:#102642;color:#fff;padding:4px 9px;font-size:11px;">Accept</button><button type="button" onclick="rejectGroupRequest('${r.id}')" style="background:#fee2e2;color:#991b1b;padding:4px 9px;font-size:11px;">Decline</button></span></div>`
-  ).join("");
+  box.innerHTML = (!data || !data.length) ? "No pending requests." : data.map((r) => `<div class="comment-item" style="display:flex;justify-content:space-between;align-items:center;"><span>${escapeHtml(r.requester_name || "User")}</span><span style="display:flex;gap:6px;"><button type="button" onclick="approveGroupRequest('${r.id}')" style="background:#102642;color:#fff;padding:4px 9px;font-size:11px;">Accept</button><button type="button" onclick="rejectGroupRequest('${r.id}')" style="background:#fee2e2;color:#991b1b;padding:4px 9px;font-size:11px;">Decline</button></span></div>`).join("");
 }
 
 async function onGroupChanged() {
@@ -1230,8 +1163,7 @@ async function onGroupChanged() {
   document.getElementById("groupComposerRow").style.display = isMember ? "flex" : "none";
   document.getElementById("groupRoleInfo").textContent = (isAdmin ? "Admin" : (isMember ? "Member" : "Request join")) + " • " + currentGroupMembers.length + " members";
   document.getElementById("groupMembersList").textContent = "Members: " + (currentGroupMembers.map((m) => m.member_name).join(", ") || "None");
-  await loadGroupRequests(groupId, isAdmin);
-  await loadGroupMessages(groupId, isMember);
+  await loadGroupRequests(groupId, isAdmin); await loadGroupMessages(groupId, isMember);
 }
 
 async function loadGroupMessages(groupId, isMember) {
@@ -1239,104 +1171,47 @@ async function loadGroupMessages(groupId, isMember) {
   if (!isMember || !currentUser) { box.innerHTML = "<div style='color:#64748b;font-size:13px;'>Only approved members can view group messages.</div>"; return; }
   const { data } = await supabaseClient.from("group_messages").select("id, sender_id, sender_name, content, created_at").eq("group_id", groupId).order("created_at", { ascending: true });
   box.innerHTML = (data || []).map((m) => {
-    const mine = m.sender_id === currentUser.id;
-    const raw = m.content || "";
-    const match = raw.match(/\[img:(https?:\/\/[^\]]+)\]/i);
-    const imgUrl = match ? match[1] : "";
-    const textPart = raw.replace(/\[img:https?:\/\/[^\]]+\]/gi, "").trim();
-    const imgHtml = imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="Group photo" class="msg-img">` : "";
-    return `<div class="msg-bubble ${mine ? "msg-me" : "msg-them"}"><div class="msg-label">${mine ? "You" : escapeHtml(m.sender_name || "Member")}</div>${textPart ? `<div>${escapeHtml(textPart)}</div>` : ""}${imgHtml}<div class="msg-time">${escapeHtml(formatTime(m.created_at))}</div></div>`;
+    const mine = m.sender_id === currentUser.id, raw = m.content || "", match = raw.match(/\[img:(https?:\/\/[^\]]+)\]/i);
+    const imgUrl = match ? match[1] : "", textPart = raw.replace(/\[img:https?:\/\/[^\]]+\]/gi, "").trim();
+    return `<div class="msg-bubble ${mine ? "msg-me" : "msg-them"}"><div class="msg-label">${mine ? "You" : escapeHtml(m.sender_name || "Member")}</div>${textPart ? `<div>${escapeHtml(textPart)}</div>` : ""}${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="Group photo" class="msg-img">` : ""}<div class="msg-time">${escapeHtml(formatTime(m.created_at))}</div></div>`;
   }).join("") || "<div style='text-align:center;color:#64748b;font-size:13px;'>No messages yet.</div>";
   box.scrollTop = box.scrollHeight;
 }
 
-function updateGroupPhotoPreview() {
-  const f = document.getElementById("groupPhotoInput").files && document.getElementById("groupPhotoInput").files[0];
-  document.getElementById("groupPhotoPreview").textContent = f ? "Photo selected: " + f.name : "";
-}
-
 async function sendGroupMessage() {
-  const input = document.getElementById("groupInput"), fileInput = document.getElementById("groupPhotoInput");
-  const text = input.value.trim(), file = fileInput.files && fileInput.files[0];
+  const input = document.getElementById("groupInput"), file = document.getElementById("groupPhotoInput").files && document.getElementById("groupPhotoInput").files[0];
+  const text = input.value.trim();
   if ((!text && !file) || !activeGroupId) return;
   const btn = document.getElementById("groupSendBtn"); btn.disabled = true;
   let content = text;
   if (file) {
     if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) { btn.disabled = false; return alert("Select an image up to 5MB."); }
     const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
-    const path = `${activeGroupId}/${currentUser.id}-${Date.now()}.${ext}`;
-    let bucket = "group-images";
-    let { error } = await supabaseClient.storage.from(bucket).upload(path, file);
-    if (error) { bucket = "post-images"; ({ error } = await supabaseClient.storage.from(bucket).upload(path, file)); }
+    const path = `${currentUser.id}/group-${activeGroupId}-${Date.now()}.${ext}`;
+    const { error } = await supabaseClient.storage.from("group-images").upload(path, file);
     if (error) { btn.disabled = false; return alert("Photo upload failed: " + error.message); }
-    const url = supabaseClient.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+    const url = supabaseClient.storage.from("group-images").getPublicUrl(path).data.publicUrl;
     content = (text ? text + " " : "") + `[img:${url}]`;
   }
   const meta = currentUser.user_metadata || {};
   const { error } = await supabaseClient.from("group_messages").insert({ group_id: activeGroupId, sender_id: currentUser.id, sender_name: meta.full_name || meta.username || currentUser.email, content });
   btn.disabled = false;
   if (error) return alert("Group chat error: " + error.message);
-  input.value = ""; fileInput.value = ""; document.getElementById("groupPhotoPreview").textContent = "";
-  await onGroupChanged();
+  input.value = ""; clearGroupMedia(); await onGroupChanged();
 }
 
 function subscribeRealtimeGroups() {
   if (!supabaseClient || groupChannel) return;
-  groupChannel = supabaseClient.channel("meenat-groups")
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "group_messages" }, (payload) => {
-      if (payload.new && payload.new.group_id === activeGroupId) onGroupChanged();
-    }).subscribe();
+  groupChannel = supabaseClient.channel("meenat-groups").on("postgres_changes", { event: "INSERT", schema: "public", table: "group_messages" }, (payload) => { if (payload.new && payload.new.group_id === activeGroupId) onGroupChanged(); }).subscribe();
 }
 
-async function sharePost(postId) {
-  const post = allPostsCache.find((p) => p.id === postId);
-  if (!post) return;
-  const shareUrl = `${window.location.origin}${window.location.pathname}#post-${postId}`;
-  if (navigator.share) { try { await navigator.share({ title: "MEENAT", text: post.content || "", url: shareUrl }); return; } catch {} }
-  if (navigator.clipboard) { try { await navigator.clipboard.writeText(shareUrl); alert("Link copied!"); } catch {} }
-}
-
-async function repostPost(postId) {
-  const post = allPostsCache.find((p) => p.id === postId);
-  if (!post || !currentUser) return;
-  const meta = currentUser.user_metadata || {};
-  await supabaseClient.from("posts").insert({ user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: post.content || "", category: post.category || "General", image_url: post.image_url || null, video_url: post.video_url || null, shared_from: post.author_name });
-  await loadPosts();
-}
-
-async function editPost(postId) {
-  const card = document.getElementById("post-" + postId);
-  const updated = prompt("Edit your post:", card ? card.dataset.content : "");
-  if (updated === null || !updated.trim()) return;
-  await supabaseClient.from("posts").update({ content: updated.trim() }).eq("id", postId).eq("user_id", currentUser.id);
-  await loadPosts();
-}
-
-async function addComment(postId) {
-  const input = document.getElementById("commentInput-" + postId), text = input ? input.value.trim() : "";
-  if (!text || !currentUser) return;
-  const meta = currentUser.user_metadata || {};
-  await supabaseClient.from("post_comments").insert({ post_id: postId, user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: text });
-  await loadPosts();
-}
-
-async function deleteComment(commentId) {
-  if (!confirm("Delete this comment?")) return;
-  await supabaseClient.from("post_comments").delete().eq("id", commentId).eq("user_id", currentUser.id);
-  await loadPosts();
-}
-
-async function toggleLike(postId, alreadyLiked) {
-  if (!currentUser) return alert("Please sign in first.");
-  await (alreadyLiked ? supabaseClient.from("post_likes").delete().eq("post_id", postId).eq("user_id", currentUser.id) : supabaseClient.from("post_likes").insert({ post_id: postId, user_id: currentUser.id }));
-  await loadPosts();
-}
-
-async function deletePost(postId) {
-  if (!confirm("Delete this post?")) return;
-  await supabaseClient.from("posts").delete().eq("id", postId).eq("user_id", currentUser.id);
-  await loadPosts();
-}
+async function sharePost(postId) { const post = allPostsCache.find((p) => p.id === postId); if (!post) return; const url = `${window.location.origin}${window.location.pathname}#post-${postId}`; if (navigator.share) { try { await navigator.share({ title: "MEENAT", text: post.content || "", url }); return; } catch {} } if (navigator.clipboard) { try { await navigator.clipboard.writeText(url); alert("Link copied!"); } catch {} } }
+async function repostPost(postId) { const post = allPostsCache.find((p) => p.id === postId); if (!post || !currentUser) return; const meta = currentUser.user_metadata || {}; await supabaseClient.from("posts").insert({ user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: post.content || "", category: post.category || "General", image_url: post.image_url || null, video_url: post.video_url || null, shared_from: post.author_name }); await loadPosts(); }
+async function editPost(postId) { const card = document.getElementById("post-" + postId); const updated = prompt("Edit your post:", card ? card.dataset.content : ""); if (updated === null || !updated.trim()) return; await supabaseClient.from("posts").update({ content: updated.trim() }).eq("id", postId).eq("user_id", currentUser.id); await loadPosts(); }
+async function addComment(postId) { const input = document.getElementById("commentInput-" + postId), text = input ? input.value.trim() : ""; if (!text || !currentUser) return; const meta = currentUser.user_metadata || {}; await supabaseClient.from("post_comments").insert({ post_id: postId, user_id: currentUser.id, author_name: meta.full_name || meta.username || currentUser.email, username: meta.username || null, content: text }); await loadPosts(); }
+async function deleteComment(commentId) { if (!confirm("Delete this comment?")) return; await supabaseClient.from("post_comments").delete().eq("id", commentId).eq("user_id", currentUser.id); await loadPosts(); }
+async function toggleLike(postId, alreadyLiked) { if (!currentUser) return alert("Please sign in first."); await (alreadyLiked ? supabaseClient.from("post_likes").delete().eq("post_id", postId).eq("user_id", currentUser.id) : supabaseClient.from("post_likes").insert({ post_id: postId, user_id: currentUser.id })); await loadPosts(); }
+async function deletePost(postId) { if (!confirm("Delete this post?")) return; await supabaseClient.from("posts").delete().eq("id", postId).eq("user_id", currentUser.id); await loadPosts(); }
 
 window.addEventListener("hashchange", scrollToHashPost);
 showSection("home");
