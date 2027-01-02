@@ -49,11 +49,14 @@ button { background: #ffffff; color: #102642; padding: 10px 16px; border: none; 
 .media-panel { display: none; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 10px; }
 .media-panel.open { display: block; }
 .file-hint { font-size: 11px; color: #64748b; margin-top: -4px; }
+.feed-toolbar { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.feed-toolbar select { margin: 0; padding: 7px 10px; font-size: 12px; flex: 1; }
 .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 4px; }
 .chip { background: #e2e8f0; color: #102642; padding: 6px 12px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
 .chip.active { background: #102642; color: #fff; }
 .badge-pill { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-weight: bold; margin-left: 6px; }
 .sponsor-pill { background: #fef3c7; color: #92400e; }
+.creator-pill { background: #dcfce7; color: #166534; }
 .post-media { width: 100%; max-height: 390px; border-radius: 12px; margin-top: 10px; background: #000; }
 .post-img { object-fit: cover; }
 .meta-time { color: #64748b; font-size: 12px; margin-top: 2px; }
@@ -223,6 +226,12 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
 
     <div class="card" style="padding:10px 12px;">
       <input type="text" id="searchInput" placeholder="Search posts, topics, or authors..." oninput="renderFilteredPosts()" style="margin:0 0 8px;">
+      <div class="feed-toolbar">
+        <select id="sortSelect" onchange="renderFilteredPosts()">
+          <option value="latest">Sort: Latest</option>
+          <option value="top">Sort: Most Liked</option>
+        </select>
+      </div>
       <div class="chips" id="categoryChips">
         <button type="button" class="chip active" onclick="setCategoryFilter('All', this)">All</button>
         <button type="button" class="chip" onclick="setCategoryFilter('General', this)">General</button>
@@ -230,6 +239,7 @@ footer { background: #102642; color: white; text-align: center; padding: 24px 14
         <button type="button" class="chip" onclick="setCategoryFilter('Optical & Web', this)">Optical & Web</button>
         <button type="button" class="chip" onclick="setCategoryFilter('Tech', this)">Tech</button>
         <button type="button" class="chip" onclick="setCategoryFilter('Sponsored', this)">Featured</button>
+        <button type="button" class="chip" onclick="setCategoryFilter('Saved', this)">Saved</button>
       </div>
     </div>
 
@@ -351,9 +361,16 @@ window.addEventListener("error", (e) => {
 
 const SUPABASE_URL = "https://zpaklbefgyuhgqhjeupl.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Gl_7J8WBrTFXEQQZ83kvjg_wcwTKhNa";
-const supabaseClient = (window.supabase && window.supabase.createClient)
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-  : null;
+let supabaseClient = null;
+try {
+  if (window.supabase && typeof window.supabase.createClient === "function") {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+} catch (e) {
+  console.error("Supabase init error:", e);
+}
+
+const SAVED_POSTS_KEY = "meenat_saved_posts_v1";
 
 let currentUser = null;
 let allPostsCache = [];
@@ -370,6 +387,7 @@ let groupChannel = null;
 let alertsChannel = null;
 let toastTimer = null;
 let toastTarget = null;
+let videoObserver = null;
 
 function escapeHtml(text) {
   const div = document.createElement("div");
@@ -379,6 +397,50 @@ function escapeHtml(text) {
 
 function formatTime(iso) {
   try { return new Date(iso).toLocaleString(); } catch { return ""; }
+}
+
+function getSavedPostIds() {
+  try {
+    const raw = localStorage.getItem(SAVED_POSTS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+function toggleSavePost(postId) {
+  const saved = new Set(getSavedPostIds());
+  if (saved.has(postId)) saved.delete(postId);
+  else saved.add(postId);
+  try { localStorage.setItem(SAVED_POSTS_KEY, JSON.stringify(Array.from(saved))); } catch {}
+  renderFilteredPosts();
+}
+
+function pauseAllVideos(exceptVideo = null) {
+  document.querySelectorAll("#postsList video").forEach((vid) => {
+    if (vid !== exceptVideo && !vid.paused) vid.pause();
+  });
+}
+
+function setupVideoAutoPause() {
+  const videos = document.querySelectorAll("#postsList video");
+  videos.forEach((vid) => {
+    vid.addEventListener("play", () => pauseAllVideos(vid), { once: false });
+  });
+
+  if (videoObserver) videoObserver.disconnect();
+  if (!("IntersectionObserver" in window)) return;
+
+  videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.45) {
+        entry.target.pause();
+      }
+    });
+  }, { threshold: [0, 0.45, 0.75] });
+
+  videos.forEach((vid) => videoObserver.observe(vid));
 }
 
 function toggleComposer() {
@@ -472,6 +534,7 @@ async function enableBrowserNotifications() {
 }
 
 function openMenu() {
+  pauseAllVideos();
   if (!currentUser) return;
   const meta = currentUser.user_metadata || {};
   document.getElementById("menuUserInfo").textContent = (meta.full_name || currentUser.email) + (meta.username ? " (@" + meta.username + ")" : "");
@@ -523,6 +586,7 @@ function getAcceptedFriends() {
 }
 
 function showSection(sectionName) {
+  pauseAllVideos();
   const loggedIn = Boolean(currentUser);
   const inApp = sectionName === "app";
   document.getElementById("home").style.display = (!inApp && sectionName === "home") ? "block" : "none";
@@ -538,6 +602,7 @@ function showSection(sectionName) {
 }
 
 function switchTab(tab) {
+  pauseAllVideos();
   if (!currentUser && tab !== "feed") return showSection("login");
   document.getElementById("feedTab").style.display = tab === "feed" ? "block" : "none";
   document.getElementById("friendsTab").style.display = tab === "friends" ? "block" : "none";
@@ -573,6 +638,7 @@ function switchChatMode(mode) {
 }
 
 function setCategoryFilter(cat, el) {
+  pauseAllVideos();
   activeCategory = cat;
   document.querySelectorAll("#categoryChips .chip").forEach((c) => c.classList.remove("active"));
   if (el) el.classList.add("active");
@@ -740,13 +806,18 @@ async function loadPosts() {
 
 function renderFilteredPosts() {
   const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  const sortMode = (document.getElementById("sortSelect") && document.getElementById("sortSelect").value) || "latest";
+  const savedSet = new Set(getSavedPostIds());
   const postsList = document.getElementById("postsList");
+
   const filtered = allPostsCache.filter((p) => {
     const catMatch = activeCategory === "All"
       ? true
       : activeCategory === "Sponsored"
         ? Boolean(p.is_sponsored)
-        : (p.category || "General") === activeCategory;
+        : activeCategory === "Saved"
+          ? savedSet.has(p.id)
+          : (p.category || "General") === activeCategory;
     const textMatch = !q ||
       (p.content || "").toLowerCase().includes(q) ||
       (p.author_name || "").toLowerCase().includes(q) ||
@@ -755,15 +826,31 @@ function renderFilteredPosts() {
     return catMatch && textMatch;
   });
 
+  if (sortMode === "top") {
+    filtered.sort((a, b) => {
+      const aLikes = likesCache.filter((l) => l.post_id === a.id).length;
+      const bLikes = likesCache.filter((l) => l.post_id === b.id).length;
+      if (bLikes !== aLikes) return bLikes - aLikes;
+      return new Date(b.created_at) - new Date(a.created_at);
+    });
+  }
+
   postsList.innerHTML = "";
-  if (!filtered.length) { postsList.innerHTML = "<div class='card' style='text-align:center;color:#64748b;'>No posts found.</div>"; return; }
+  if (!filtered.length) {
+    postsList.innerHTML = "<div class='card' style='text-align:center;color:#64748b;'>No posts found.</div>";
+    setupVideoAutoPause();
+    return;
+  }
 
   filtered.forEach((post) => {
     const postLikes = likesCache.filter((l) => l.post_id === post.id);
     const postComments = commentsCache.filter((c) => c.post_id === post.id);
     const likedByMe = Boolean(currentUser && postLikes.some((l) => l.user_id === currentUser.id));
+    const savedByMe = savedSet.has(post.id);
     const isOwner = Boolean(currentUser && post.user_id === currentUser.id);
     const isFriend = getAcceptedFriends().some((f) => f.id === post.user_id);
+    const isCreator = (post.author_name || "").toLowerCase().includes("musa murtala salihu");
+
     const card = document.createElement("div");
     card.className = "card";
     card.id = "post-" + post.id;
@@ -772,6 +859,7 @@ function renderFilteredPosts() {
     const handle = post.username ? " @" + escapeHtml(post.username) : "";
     const catBadge = `<span class="badge-pill">${escapeHtml(post.category || "General")}</span>`;
     const sponsorBadge = post.is_sponsored ? `<span class="badge-pill sponsor-pill">Featured</span>` : "";
+    const creatorBadge = isCreator ? `<span class="badge-pill creator-pill">Creator</span>` : "";
     const sharedHtml = post.shared_from ? `<div class="shared-tag">Shared from ${escapeHtml(post.shared_from)}</div>` : "";
     const imageHtml = post.image_url ? `<img src="${escapeHtml(post.image_url)}" alt="Post photo" class="post-media post-img">` : "";
     const videoHtml = post.video_url ? `<video src="${escapeHtml(post.video_url)}" controls playsinline preload="metadata" class="post-media"></video>` : "";
@@ -795,7 +883,7 @@ function renderFilteredPosts() {
     card.innerHTML = `
       ${sharedHtml}
       <strong>${escapeHtml(post.author_name)}</strong>
-      <span style="color:#64748b;font-size:13px;">${handle}</span>${catBadge}${sponsorBadge}
+      <span style="color:#64748b;font-size:13px;">${handle}</span>${creatorBadge}${catBadge}${sponsorBadge}
       <div class="meta-time">${escapeHtml(formatTime(post.created_at))}</div>
       <p style="margin-top:8px;white-space:pre-wrap;">${escapeHtml(post.content)}</p>
       ${imageHtml}
@@ -803,6 +891,9 @@ function renderFilteredPosts() {
       <div style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <button type="button" onclick="toggleLike('${post.id}', ${likedByMe})" style="background:${likedByMe ? "#102642" : "#e6eef8"};color:${likedByMe ? "#fff" : "#102642"};padding:6px 14px;font-size:12px;">
           ${likedByMe ? "Liked" : "Like"} (${postLikes.length})
+        </button>
+        <button type="button" onclick="toggleSavePost('${post.id}')" style="background:${savedByMe ? "#fef3c7" : "#e6eef8"};color:${savedByMe ? "#92400e" : "#102642"};padding:6px 12px;font-size:12px;">
+          ${savedByMe ? "Saved" : "Save"}
         </button>
         <button type="button" onclick="sharePost('${post.id}')" style="background:#e6eef8;color:#102642;padding:6px 12px;font-size:12px;">Share</button>
         ${repostBtn}
@@ -823,6 +914,8 @@ function renderFilteredPosts() {
     }
     postsList.appendChild(card);
   });
+
+  setupVideoAutoPause();
 }
 
 async function sendFriendRequest(targetUserId, targetName) {
@@ -943,7 +1036,7 @@ async function loadMessages() {
     content.textContent = m.content;
     const time = document.createElement("div");
     time.className = "msg-time";
-    time.textContent = formatTime(m.created_at);
+    time.textContent = formatTime(m.created_at) + (mine ? (m.is_read ? " • Seen" : " • Sent") : "");
     bubble.append(label, content, time);
     box.appendChild(bubble);
   });
